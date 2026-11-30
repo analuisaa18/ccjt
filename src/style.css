@@ -724,3 +724,80 @@
     bottom: -16px;
   }
 }
+
+
+/* Rodapé: redes sociais oficiais */
+.footer-socials {
+  align-items: flex-start;
+  gap: 8px;
+}
+.footer-socials a {
+  min-height: 22px;
+  gap: 10px;
+}
+.footer-socials a svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* Composição do rodapé mobile conforme referência do Figma */
+@media (max-width: 760px) {
+  .footer {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 18px 13% 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .footer > div {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255,255,255,.85);
+    padding: 14px 0 16px;
+    margin: 0;
+    align-items: flex-start;
+  }
+  .footer > .footer-contact {
+    padding-top: 0;
+  }
+  .footer > .footer-address p {
+    align-items: flex-start;
+  }
+  .footer > .footer-socials {
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0 12px;
+  }
+  .footer-socials a {
+    justify-content: center;
+    min-height: 42px;
+    margin: 0;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .footer-socials a svg {
+    width: 22px;
+    height: 22px;
+    flex-basis: 22px;
+  }
+  .footer > .seal {
+    border: 0;
+    padding: 18px 0 0;
+    align-items: center;
+    justify-content: center !important;
+  }
+  .footer > .seal img {
+    width: 76px;
+    max-width: 100%;
+    height: auto;
+  }
+}
