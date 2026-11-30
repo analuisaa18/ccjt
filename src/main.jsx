@@ -95,6 +95,7 @@ function Admin({data,setData,save,session,setSession,events,setEvents,notify,onV
  const [savingEvent,setSavingEvent]=useState(false);
  const [mediaFiles,setMediaFiles]=useState([]);
  const [mediaBusy,setMediaBusy]=useState(false);
+ const [acervoUploadingIndex,setAcervoUploadingIndex]=useState(null);
  const [memoryEditing,setMemoryEditing]=useState(null);
  const [memoryDraft,setMemoryDraft]=useState({author_name:'',category:'',body:''});
  useEffect(()=>{
@@ -282,16 +283,69 @@ function Admin({data,setData,save,session,setSession,events,setEvents,notify,onV
  const storagePathFromUrl=url=>{const marker='/site-media/';const at=String(url||'').indexOf(marker);return at<0?null:decodeURIComponent(String(url).slice(at+marker.length).split('?')[0]);};
  async function uploadAcervoImage(file,index){
   if(!file)return;
-  if(!supabase){notify('Supabase não está configurado.');return;}
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){notify('Use uma imagem JPG, PNG ou WebP.');return;}
-  const safe=file.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'-');
-  const key=`site/${Date.now()}-${safe}`;
-  const {error}=await supabase.storage.from('site-media').upload(key,file,{upsert:false,contentType:file.type});
-  if(error){notify('Erro no upload: '+error.message);return;}
-  const url=supabase.storage.from('site-media').getPublicUrl(key).data.publicUrl;
-  updateAt(['acervo','items',index,'image'],url);
-  setMediaFiles(items=>[{name:key.split('/').pop(),path:key,url},...items]);
-  notify('Fotografia enviada. Salve para publicar.');
+  if(!supabase){notify('Não foi possível enviar: o Supabase não está configurado neste site.');return;}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+   notify('Formato não aceito. Escolha uma imagem JPG, PNG ou WebP.');return;
+  }
+  if(file.size>10*1024*1024){
+   notify('A imagem ultrapassa o limite de 10 MB. Reduza o arquivo e tente novamente.');return;
+  }
+  if(!acervoItems[index]){
+   notify('Este objeto não está mais disponível. Atualize o painel e tente novamente.');return;
+  }
+
+  setAcervoUploadingIndex(index);
+  try{
+   const {data:authData,error:authError}=await supabase.auth.getSession();
+   if(authError)throw authError;
+   if(!authData?.session){
+    throw new Error('Sua sessão expirou. Saia do painel, entre novamente e tente enviar a fotografia.');
+   }
+
+   const extension=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+   const unique=typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2)}`;
+   const key=`acervo/${authData.session.user.id}/${unique}.${extension}`;
+   const {error:uploadError}=await supabase.storage.from('site-media').upload(key,file,{
+    cacheControl:'3600',
+    upsert:false,
+    contentType:file.type
+   });
+   if(uploadError){
+    if(uploadError.message?.toLowerCase().includes('bucket not found')){
+     throw new Error('O armazenamento site-media não existe no Supabase. Execute a configuração de Storage indicada no arquivo supabase/admin-migration.sql.');
+    }
+    if(uploadError.message?.toLowerCase().includes('row-level security')||uploadError.message?.toLowerCase().includes('permission')){
+     throw new Error('O Supabase bloqueou o envio por falta de permissão. Execute novamente supabase/admin-migration.sql no SQL Editor e confirme que sua conta está cadastrada como administradora.');
+    }
+    throw uploadError;
+   }
+
+   const {data:publicData}=supabase.storage.from('site-media').getPublicUrl(key);
+   const imageUrl=publicData?.publicUrl;
+   if(!imageUrl)throw new Error('O arquivo foi enviado, mas não foi possível gerar o endereço público da fotografia.');
+
+   // Salva o endereço da imagem no mesmo registro usado pelo site público.
+   const nextData=JSON.parse(JSON.stringify(data));
+   nextData.acervo.items[index]={...nextData.acervo.items[index],image:imageUrl};
+   const {error:saveError}=await supabase.from('site_content').upsert({
+    id:'main',
+    content:nextData,
+    updated_at:new Date().toISOString()
+   });
+   if(saveError){
+    await supabase.storage.from('site-media').remove([key]);
+    throw new Error(`A fotografia foi enviada, mas não foi possível vinculá-la ao objeto: ${saveError.message}. Verifique as permissões da tabela site_content.`);
+   }
+
+   setData(nextData);
+   setMediaFiles(items=>[{name:file.name,path:key,url:imageUrl},...items]);
+   notify('Fotografia enviada e publicada no Acervo com sucesso.');
+  }catch(error){
+   console.error('Falha no upload da fotografia do Acervo:',error);
+   notify('Não foi possível enviar a fotografia: '+(error?.message||'erro inesperado.'));
+  }finally{
+   setAcervoUploadingIndex(null);
+  }
  }
  function removeAcervoImage(index){
   if(!acervoItems[index]?.image)return;
@@ -302,7 +356,7 @@ function Admin({data,setData,save,session,setSession,events,setEvents,notify,onV
   const item=acervoItems[index];if(!window.confirm(`Excluir o objeto “${item?.title||`Objeto ${index+1}`}”?`))return;
   updateAt(['acervo','items'],acervoItems.filter((_,i)=>i!==index));notify('Objeto removido. A fotografia, se houver, permanece na biblioteca de mídia. Salve para publicar.');
  }
- const acervoEditor=<><div className="wp-section-heading"><div><h2>Objetos do acervo</h2><p>Cadastre fotografias, legendas e textos. A ordem abaixo é a mesma da página pública.</p></div><span className="wp-count">{acervoItems.length} objeto(s)</span></div><fieldset className="cms-fieldset"><legend>Apresentação do acervo</legend><div className="cms-fields">{textField(['acervo','intro'],'Texto de apresentação',data.acervo.intro,3)}</div></fieldset><div className="cms-array"><div className="cms-array-head"><div><h4>Objetos cadastrados</h4><small>Adicione, edite, remova ou reorganize os objetos</small></div><button type="button" onClick={()=>updateAt(['acervo','items'],[...acervoItems,{title:'',meta:'',text:'',image:''}])}><Plus size={15}/> Adicionar objeto</button></div>{acervoItems.map((it,i)=><div className="cms-array-item" key={i}><div className="cms-array-title"><b>Objeto {i+1}{it.title?' — '+it.title:''}</b><div className="cms-array-actions"><button type="button" disabled={i===0} onClick={()=>moveIn(['acervo','items'],acervoItems,i,-1)}>↑ Subir</button><button type="button" disabled={i===acervoItems.length-1} onClick={()=>moveIn(['acervo','items'],acervoItems,i,1)}>↓ Descer</button><button type="button" className="icon-danger" onClick={()=>removeAcervoItem(i)}><Trash2 size={15}/> Excluir</button></div></div><div className="cms-fields">{textField(['acervo','items',i,'title'],'Título / legenda',it.title)}{textField(['acervo','items',i,'meta'],'Crédito / informação complementar',it.meta)}</div><label className="cms-field"><span>Fotografia do objeto</span><div className="cms-upload"><input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>uploadAcervoImage(e.target.files?.[0],i)}/><Upload size={15}/> Enviar ou substituir fotografia</div>{it.image&&<><img className="cms-image-preview" src={it.image} alt={`Prévia do objeto ${i+1}`}/><button type="button" className="cms-remove-image" onClick={()=>removeAcervoImage(i)}>Remover fotografia</button></>}</label>{textField(['acervo','items',i,'text'],'Texto explicativo',it.text,5)}</div>)}</div><p className="cms-editor-help">As fotografias ficam armazenadas no Supabase Storage. Clique em “Salvar alterações” para publicar títulos, legendas, textos e a ordem dos objetos.</p></>;
+ const acervoEditor=<><div className="wp-section-heading"><div><h2>Objetos do acervo</h2><p>Cadastre fotografias, legendas e textos. A ordem abaixo é a mesma da página pública.</p></div><span className="wp-count">{acervoItems.length} objeto(s)</span></div><fieldset className="cms-fieldset"><legend>Apresentação do acervo</legend><div className="cms-fields">{textField(['acervo','intro'],'Texto de apresentação',data.acervo.intro,3)}</div></fieldset><div className="cms-array"><div className="cms-array-head"><div><h4>Objetos cadastrados</h4><small>Adicione, edite, remova ou reorganize os objetos</small></div><button type="button" onClick={()=>updateAt(['acervo','items'],[...acervoItems,{title:'',meta:'',text:'',image:''}])}><Plus size={15}/> Adicionar objeto</button></div>{acervoItems.map((it,i)=><div className="cms-array-item" key={i}><div className="cms-array-title"><b>Objeto {i+1}{it.title?' — '+it.title:''}</b><div className="cms-array-actions"><button type="button" disabled={i===0} onClick={()=>moveIn(['acervo','items'],acervoItems,i,-1)}>↑ Subir</button><button type="button" disabled={i===acervoItems.length-1} onClick={()=>moveIn(['acervo','items'],acervoItems,i,1)}>↓ Descer</button><button type="button" className="icon-danger" onClick={()=>removeAcervoItem(i)}><Trash2 size={15}/> Excluir</button></div></div><div className="cms-fields">{textField(['acervo','items',i,'title'],'Título / legenda',it.title)}{textField(['acervo','items',i,'meta'],'Crédito / informação complementar',it.meta)}</div><label className="cms-field"><span>Fotografia do objeto</span><div className="cms-upload"><input type="file" accept="image/jpeg,image/png,image/webp" disabled={acervoUploadingIndex===i} onChange={e=>{const file=e.target.files?.[0];uploadAcervoImage(file,i);e.target.value="";}}/><Upload size={15}/> {acervoUploadingIndex===i?"Enviando fotografia…":"Selecionar fotografia (JPG, PNG ou WebP · até 10 MB)"}</div>{it.image&&<><img className="cms-image-preview" src={it.image} alt={`Prévia do objeto ${i+1}`}/><button type="button" className="cms-remove-image" onClick={()=>removeAcervoImage(i)}>Remover fotografia</button></>}</label>{textField(['acervo','items',i,'text'],'Texto explicativo',it.text,5)}</div>)}</div><p className="cms-editor-help">As fotografias ficam armazenadas no Supabase Storage. Clique em “Salvar alterações” para publicar títulos, legendas, textos e a ordem dos objetos.</p></>;
  const editorContent=tab==='home'?<><h2>Página inicial e Nossa História</h2><p className="cms-editor-help">Gerencie as imagens, título, quatro parágrafos, legenda e faixa de destaque da seção Nossa História. As mesmas informações são usadas no desktop e no mobile.</p>{editor(homeRest,['home'],'Conteúdo da página inicial')}<p className="cms-editor-help">Equipe, galeria e linha do tempo têm menus próprios: “Sobre Nós — Equipe”, “Galeria” e “Linha do tempo”.</p></>:tab==='sobre-equipe'?teamEditor:tab==='sobre-galeria'?galleryEditor:tab==='sobre-timeline'?timelineEditor:tab==='acervo'?acervoEditor:tab==='nav'?<><h2>Nome e navegação do site</h2>{editor(data.brand,['brand'],'Nome institucional')}{editor(data.nav,['nav'],'Itens do menu')}</>:tab==='theme'?<><h2>Identidade visual</h2>{editor(data.theme,['theme'],'Cores e tipografia')}</>:tab==='support'?<><h2>Conteúdo de apoio e rodapé</h2>{editor(data.support,['support'],'Blocos de apoio')}{editor(data.footer,['footer'],'Rodapé e contatos')}</>:current?editor(current,[tab],sections.find(x=>x[0]===tab)?.[1]):null;
  return <div className="cms wp-admin">
   <div className="wp-adminbar"><div className="wp-adminbar-brand"><div className="wp-adminbar-logo official-logo-crop"><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira"/></div> <span className="wp-adminbar-label">Administração</span></div><div className="wp-adminbar-actions"><button type="button" onClick={onViewSite}>↗ Visualizar site</button><button type="button" onClick={()=>supabase.auth.signOut()}>Sair</button></div></div>
