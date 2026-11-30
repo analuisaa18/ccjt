@@ -706,3 +706,21 @@
 .milestones-desktop .milestone-block:first-child .milestone-columns p {
   text-align: left;
 }
+
+/* Ajustes exclusivos para a linha do tempo no mobile */
+@media (max-width: 760px) {
+  .milestones-desktop {
+    gap: 32px; /* 16px acima e abaixo de cada divisor */
+  }
+
+  .milestones-desktop .milestone-year {
+    display: inline-block;
+    width: max-content;
+    min-width: 0;
+    padding: 2px 8px;
+  }
+
+  .milestones-desktop .milestone-block:not(:last-child)::after {
+    bottom: -16px;
+  }
+}
