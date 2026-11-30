@@ -803,13 +803,12 @@
 }
 
 
-/* Correcoes exclusivas do rodape mobile: divisor apos endereco e redes alinhadas a esquerda */
+/* Correcoes exclusivas do rodape mobile: divisor visivel antes das redes e alinhamento a esquerda */
 @media (max-width: 760px) {
-  .footer > .footer-address {
-    border-bottom: 1px solid rgba(255,255,255,.85);
-  }
-
-  .footer > .footer-socials {
+  /* Linha horizontal imediatamente acima do Instagram, abaixo do endereco. */
+  .footer > div.footer-socials {
+    border-top: 1px solid rgba(255,255,255,.85);
+    padding-top: 14px;
     align-items: flex-start;
   }
 
