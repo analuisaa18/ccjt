@@ -662,3 +662,22 @@
   }
   .milestones-desktop .milestone-columns p { margin: 0; text-align: left; }
 }
+
+/* Hero da página inicial em tela cheia (primeira tela = apresentação institucional) */
+:root{--header-h:82px}
+.home-hero{min-height:calc(100vh - var(--header-h));min-height:calc(100svh - var(--header-h))}
+.home-hero .home-building{min-height:0}
+#historia{scroll-margin-top:var(--header-h)}
+@media(max-width:760px){
+  :root{--header-h:68px}
+  .home-hero{grid-template-columns:1fr;grid-template-rows:minmax(150px,1fr) auto;min-height:calc(100vh - var(--header-h));min-height:calc(100svh - var(--header-h))}
+  .home-hero .home-building{grid-row:1;min-height:0;background-position:center 40%}
+  .home-hero .home-intro{grid-row:2;padding:clamp(18px,3.4svh,34px) 10% clamp(22px,4svh,40px)}
+  .home-hero .big-logo.official-logo-crop{width:min(100%,360px);height:clamp(110px,21svh,190px)}
+  .home-hero .home-intro p{margin:clamp(12px,2.2svh,22px) 0;font-size:clamp(13.5px,2svh,15px)}
+}
+
+/* Selo oficial de Ponto de Cultura no rodapé (PNG original) */
+.footer>.seal{width:auto;height:auto;border:0;border-radius:0;background:none;margin:0;padding:0 0 0 20px;align-items:flex-end;justify-content:center}
+.footer>.seal img{display:block;width:100px;max-width:100%;height:auto}
+@media(max-width:760px){.footer>.seal{padding-left:4px}.footer>.seal img{width:96px}}
