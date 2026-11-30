@@ -801,3 +801,19 @@
     height: auto;
   }
 }
+
+
+/* Correcoes exclusivas do rodape mobile: divisor apos endereco e redes alinhadas a esquerda */
+@media (max-width: 760px) {
+  .footer > .footer-address {
+    border-bottom: 1px solid rgba(255,255,255,.85);
+  }
+
+  .footer > .footer-socials {
+    align-items: flex-start;
+  }
+
+  .footer > .footer-socials a {
+    justify-content: flex-start;
+  }
+}
