@@ -1327,3 +1327,24 @@
 .cms-thumb-actions .cms-upload{padding:4px 8px;font-size:12px}
 .cms-upload-inline{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 .cms-thumbs{margin-top:10px}
+
+/* ===== DESKTOP APENAS (min-width:761px) — ajustes de alinhamento e tamanho =====
+   1) Sobre Nós · Principais Marcos: imagens com o mesmo tamanho das de Projetos Especiais
+      (largura da galeria = min(83%,1000px) e altura = 42% dessa largura, igual a .special-gallery).
+   2) Projetos Especiais: títulos e textos começam na mesma margem esquerda das imagens,
+      como na página Sobre Nós. O mobile (max-width:760px) não é afetado. */
+@media (min-width: 761px) {
+  .milestone-gallery {
+    width: min(83%, 1000px);
+    grid-template-rows: auto auto;
+    row-gap: 10px;
+  }
+  .milestone-gallery-1 { aspect-ratio: 57 / 42; }
+  .milestone-gallery-2 { aspect-ratio: 40 / 42; }
+  .milestone-gallery-3 { aspect-ratio: 34 / 42; }
+  .milestone-gallery-4 { aspect-ratio: 63 / 42; }
+
+  .special-project > .special-wrap > h2,
+  .special-project-subtitle { padding-left: 0; }
+  .special-project-copy { padding: 0; column-gap: 5.5%; }
+}
