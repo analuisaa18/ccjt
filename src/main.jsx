@@ -82,22 +82,49 @@ function Home({data:d,go}){return <><section className="home-hero"><div classNam
  </div></article>})}</div></section><Support data={d}/></>}
 function Acervo({data:d}){return <><Hero title={d.acervo.title} image={d.acervo.heroImage}/><section className="section-pad acervo-section"><p className="lead">{d.acervo.intro}</p><div className="collection-grid">{(d.acervo.items||[]).map((it,i)=><article className="collection-card" key={it.id||i}><div className="collection-visual">{it.image?<img className="collection-photo" src={it.image} alt={it.title||`Fotografia do objeto ${i+1}`} loading="lazy"/>:<div className="collection-photo-placeholder" role="img" aria-label="Espaço reservado para fotografia do objeto"/>}<div className="caption-card"><b>{it.title}</b>{it.meta&&<span>{it.meta}</span>}</div></div><p>{it.text}</p></article>)}</div></section><Support data={d}/></>}
 function Programacao({data:d,events}){return <><Hero title={d.programacao.title} image={d.programacao.heroImage}/><section className="section-pad"><h2 className="program-note">{d.programacao.intro}</h2>{events.filter(ev=>(ev.status||'published')==='published').map(ev=><article className="event" key={ev.id}><img src={ev.image_url||d.programacao.eventImage} alt={ev.title}/><div className="ribbon-title">{ev.title}</div><div className="event-copy"><div><b>{ev.title}</b><p>{ev.description}</p>{ev.category&&<p><b>Categoria:</b> {ev.category}</p>}{ev.additional_info&&<p>{ev.additional_info}</p>}</div><div><p><b>Data:</b> {new Date(ev.event_date).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}</p><p><b>Horário:</b> {new Date(ev.event_date).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</p><p><b>Local:</b> {ev.location}</p><p><b>Ingressos:</b> {ev.price}</p></div></div></article>)}</section><Support data={d}/></>}
+const SPECIAL_ROW_CAP=0.42;
+function SpecialGallery({items,title}){
+ const imgs=(items||[]).filter(i=>i&&i.image);
+ const [ratios,setRatios]=useState({});
+ if(!imgs.length)return null;
+ const measure=(el,url)=>{if(el&&el.naturalWidth&&el.naturalHeight){const r=el.naturalWidth/el.naturalHeight;setRatios(p=>p[url]===r?p:{...p,[url]:r});}};
+ const ratioOf=item=>ratios[item.image]||1.5;
+ const rows=[];for(let k=0;k<imgs.length;k+=2)rows.push(imgs.slice(k,k+2));
+ return <div className="special-gallery">{rows.map((row,r)=>{
+  const sum=row.reduce((t,item)=>t+ratioOf(item),0);
+  return <div className="special-row" key={r} style={{maxWidth:`calc(${(sum*SPECIAL_ROW_CAP*100).toFixed(3)}% + ${row.length-1} * var(--special-gap))`}}>
+   {row.map((item,k)=>{const rt=ratioOf(item),g=(rt*10).toFixed(3);return <figure className="special-gallery-slot" key={`${item.image}-${k}`} style={{flex:`${g} ${g} 0%`}}>
+    <img src={item.image} alt={item.caption||`${title} — imagem ${r*2+k+1}`} ref={el=>measure(el,item.image)} onLoad={e=>measure(e.currentTarget,item.image)}/>
+   </figure>})}
+  </div>})}</div>;
+}
+function SpecialCopy({text}){
+ const lines=String(text||'').split('\n'),blocks=[];
+ lines.forEach(line=>{
+  const bullet=/^\s*[•\-–*]\s+/.test(line),last=blocks[blocks.length-1];
+  if(bullet){const t=line.replace(/^\s*[•\-–*]\s+/,'');if(last&&last.type==='ul')last.items.push(t);else blocks.push({type:'ul',items:[t]});}
+  else if(line.trim()===''){blocks.push({type:'gap'});}
+  else if(last&&last.type==='p')last.text+='\n'+line;
+  else blocks.push({type:'p',text:line});
+ });
+ return <>{blocks.filter(b=>b.type!=='gap'||false).map((b,k)=>b.type==='ul'?<ul key={k}>{b.items.map((t,n)=><li key={n}>{t}</li>)}</ul>:<p key={k}>{b.text}</p>)}</>;
+}
 function Projetos({data:d}){
  const projects=d.projetos.projects||[];
- return <><section className="projects-hero" aria-label={d.projetos.title} style={d.projetos.heroImage?{backgroundImage:`url(\"${d.projetos.heroImage}\")`}:{}}><div className="projects-hero-title">{d.projetos.title}</div></section><section className="projects-content">
+ return <><section className="projects-hero" aria-label={d.projetos.title} style={d.projetos.heroImage?{backgroundImage:`url("${d.projetos.heroImage}")`}:{}}><div className="projects-hero-title">{d.projetos.title}</div></section><section className="projects-content">
  {projects.map((project,index)=><article className="special-project" key={project.id||index}>
-  <h2>{project.title}</h2>
-  {project.subtitle&&<h3 className="special-project-subtitle">{project.subtitle}</h3>}
-  <div className={`special-gallery special-gallery-${index+1}`}>
-   {(project.gallery||[]).map((item,i)=><div className="special-gallery-slot" key={i} aria-label={item.caption||`Espaço para imagem ${i+1} de ${project.title}`}>{item.image?<img src={item.image} alt={item.caption||''}/>:null}</div>)}
-  </div>
-  <div className="special-project-copy">
-   {project.textLeft&&<p>{project.textLeft}</p>}
-   <div className="special-project-right-copy">
-    {project.detailsTitle&&<h3 className="special-project-details-title">{project.detailsTitle}</h3>}
-    {project.textRight&&<p>{project.textRight}</p>}
-    {project.detailsText&&<p className="special-project-details">{project.detailsText}</p>}
-   </div>
+  <div className="special-wrap">
+   <h2>{project.title}</h2>
+   {project.subtitle&&<h3 className="special-project-subtitle">{project.subtitle}</h3>}
+   <SpecialGallery items={project.gallery} title={project.title}/>
+   {(project.textLeft||project.textRight||project.detailsTitle||project.detailsText)&&<div className="special-project-copy">
+    <div className="special-project-left-copy">{project.textLeft&&<SpecialCopy text={project.textLeft}/>}</div>
+    <div className="special-project-right-copy">
+     {project.detailsTitle&&<h3 className="special-project-details-title">{project.detailsTitle}</h3>}
+     {project.textRight&&<SpecialCopy text={project.textRight}/>}
+     {project.detailsText&&<SpecialCopy text={project.detailsText}/>}
+    </div>
+   </div>}
   </div>
   {project.banner&&<div className="special-project-banner">{project.banner}</div>}
  </article>)}
@@ -325,6 +352,72 @@ function Admin({data,setData,save,session,setSession,events,setEvents,notify,onV
   </div></details>)}
   <div className="cms-array-head"><button type="button" onClick={()=>updateAt(yp,[...years,{year:'',title:'',text:'',columns:[],items:[]}])}><Plus size={15}/> Adicionar ano</button></div></>;
  const {teamTitle:_a,teamImage:_b,teamDesktop:_c,milestonesTitle:_d,milestoneGallery:_e,milestonesDesktop:_f,...homeRest}=data.home;
+
+ const [projOpen,setProjOpen]=useState(null),[projDrag,setProjDrag]=useState(null),[imgDrag,setImgDrag]=useState(null),[projBusy,setProjBusy]=useState(null);
+ const projects=Array.isArray(data.projetos?.projects)?data.projetos.projects:[];
+ const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ useEffect(()=>{
+  if(projects.some(x=>!x.id))setData(prev=>({...prev,projetos:{...prev.projetos,projects:(prev.projetos.projects||[]).map(x=>x.id?x:{...x,id:newId()})}}));
+ },[projects.length,data.projetos?.projects]);
+ const pPath=['projetos','projects'];
+ const moveItem=(path,list,from,to)=>{if(from===to||from==null||to<0||to>=list.length)return;const n=[...list];const [it]=n.splice(from,1);n.splice(to,0,it);updateAt(path,n);};
+ const addProject=()=>{const id=newId();updateAt(pPath,[...projects,{id,title:'NOVO PROJETO',subtitle:'',gallery:[],textLeft:'',textRight:'',detailsTitle:'',detailsText:'',banner:''}]);setProjOpen(id);notify('Projeto adicionado ao final da lista. Preencha os campos e clique em “Salvar e publicar”.');};
+ const removeProject=(project,index)=>{if(!window.confirm(`Excluir o projeto “${project.title||'sem título'}”? Ele sairá do site depois de “Salvar e publicar”.`))return;updateAt(pPath,projects.filter((_,k)=>k!==index));notify('Projeto removido da lista. Clique em “Salvar e publicar” para confirmar.');};
+ async function uploadProjectImages(index,files,replaceAt=null){
+  const list=Array.from(files||[]);if(!list.length)return;
+  if(!supabase){notify('Supabase não está configurado.');return;}
+  setProjBusy(`${index}`);
+  const urls=[];
+  for(const file of list){
+   if(!['image/jpeg','image/png','image/webp'].includes(file.type)){notify(`“${file.name}”: formato inválido. Use JPG, PNG ou WEBP.`);continue;}
+   if(file.size>10*1024*1024){notify(`“${file.name}” passa de 10 MB.`);continue;}
+   const safe=file.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'-');
+   const key=`site/projetos-${Date.now()}-${urls.length}-${safe}`;
+   const {error}=await supabase.storage.from('site-media').upload(key,file,{upsert:false,contentType:file.type});
+   if(error){notify('Erro no upload: '+error.message);continue;}
+   const url=supabase.storage.from('site-media').getPublicUrl(key).data.publicUrl;
+   urls.push(url);setMediaFiles(items=>[{name:key.split('/').pop(),path:key,url},...items]);
+  }
+  setProjBusy(null);
+  if(!urls.length)return;
+  setData(prev=>{const next=JSON.parse(JSON.stringify(prev));const g=next.projetos.projects[index].gallery||[];
+   if(replaceAt!=null&&g[replaceAt])g[replaceAt]={...g[replaceAt],image:urls[0]};else urls.forEach(u=>g.push({image:u,caption:''}));
+   next.projetos.projects[index].gallery=g;return next;});
+  notify(`${urls.length} imagem(ns) enviada(s). Clique em “Salvar e publicar” para aplicar no site.`);
+ }
+ const projectField=(index,key,label,rows)=><label className="cms-field" key={key}><span>{label}</span>{rows?<textarea rows={rows} value={projects[index][key]??''} onChange={e=>updateAt([...pPath,index,key],e.target.value)}/>:<input value={projects[index][key]??''} onChange={e=>updateAt([...pPath,index,key],e.target.value)}/>}</label>;
+ const projectsEditor=<><h2>Projetos Especiais</h2>
+  <p className="cms-editor-help">Adicione, edite, exclua e reordene os projetos (arraste pelo cabeçalho do cartão ou use ↑ ↓). A ordem desta lista é a ordem exibida no site. Cada imagem aparece na proporção original: as fotos são organizadas em linhas de duas, e fotos verticais ou horizontais se ajustam sozinhas. Nos textos, linhas iniciadas por “•” viram lista. Depois de alterar, clique em <b>Salvar e publicar</b>.</p>
+  <fieldset className="cms-fieldset"><legend>Cabeçalho da página</legend><div className="cms-fields">{editor(data.projetos.title,['projetos','title'],'Título da página')}{editor(data.projetos.heroImage,['projetos','heroImage'],'Imagem do cabeçalho (faixa superior)')}</div></fieldset>
+  <div className="cms-array"><div className="cms-array-head"><div><h4>Projetos</h4><small>{projects.length} projeto(s)</small></div><button type="button" onClick={addProject}><Plus size={15}/> Adicionar projeto</button></div>
+  {projects.map((project,index)=>{const open=projOpen===project.id;const gallery=Array.isArray(project.gallery)?project.gallery:[];
+   return <div className={`cms-project${open?' open':''}${projDrag===index?' dragging':''}`} key={project.id||index} onDragOver={e=>{if(projDrag!=null)e.preventDefault();}} onDrop={e=>{if(projDrag!=null){e.preventDefault();moveItem(pPath,projects,projDrag,index);setProjDrag(null);}}}>
+    <div className="cms-project-head" draggable onDragStart={()=>setProjDrag(index)} onDragEnd={()=>setProjDrag(null)}>
+     <span className="cms-drag" title="Arraste para reordenar">⠿</span>
+     <button type="button" className="cms-project-title" onClick={()=>setProjOpen(open?null:project.id)}><b>{index+1}. {project.title||'Projeto sem título'}</b><small>{gallery.filter(g=>g.image).length} imagem(ns) {open?'▲':'▼'}</small></button>
+     <div className="cms-array-actions"><button type="button" disabled={index===0} onClick={()=>moveItem(pPath,projects,index,index-1)}>↑ Subir</button><button type="button" disabled={index===projects.length-1} onClick={()=>moveItem(pPath,projects,index,index+1)}>↓ Descer</button><button type="button" className="icon-danger" onClick={()=>removeProject(project,index)}><Trash2 size={15}/> Excluir</button></div>
+    </div>
+    {open&&<div className="cms-project-body">
+     <div className="cms-fields">{projectField(index,'title','Título do projeto')}{projectField(index,'subtitle','Subtítulo (opcional)')}</div>
+     <div className="cms-array"><div className="cms-array-head"><div><h4>Imagens do projeto</h4><small>{gallery.length} imagem(ns) — arraste para reordenar; a ordem define as linhas de duas imagens</small></div>
+      <label className="cms-upload cms-upload-inline"><input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={e=>{uploadProjectImages(index,e.target.files);e.target.value='';}}/><Upload size={15}/> {projBusy===`${index}`?'Enviando…':'Adicionar imagens (uma ou várias)'}</label></div>
+      <div className="cms-thumbs">{gallery.map((g,gi)=><div className={`cms-thumb${imgDrag&&imgDrag.p===index&&imgDrag.i===gi?' dragging':''}`} key={gi} draggable onDragStart={()=>setImgDrag({p:index,i:gi})} onDragEnd={()=>setImgDrag(null)} onDragOver={e=>{if(imgDrag&&imgDrag.p===index)e.preventDefault();}} onDrop={e=>{if(imgDrag&&imgDrag.p===index){e.preventDefault();moveItem([...pPath,index,'gallery'],gallery,imgDrag.i,gi);setImgDrag(null);}}}>
+       <div className="cms-thumb-img">{g.image?<img src={g.image} alt={g.caption||`Imagem ${gi+1}`}/>:<span>Sem imagem</span>}</div>
+       <input value={g.image||''} placeholder="URL da imagem" onChange={e=>updateAt([...pPath,index,'gallery',gi,'image'],e.target.value)}/>
+       <input value={g.caption||''} placeholder="Legenda / texto alternativo" onChange={e=>updateAt([...pPath,index,'gallery',gi,'caption'],e.target.value)}/>
+       <div className="cms-thumb-actions"><label className="cms-upload"><input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{uploadProjectImages(index,e.target.files,gi);e.target.value='';}}/>Trocar</label>
+        <button type="button" disabled={gi===0} onClick={()=>moveItem([...pPath,index,'gallery'],gallery,gi,gi-1)}>←</button><button type="button" disabled={gi===gallery.length-1} onClick={()=>moveItem([...pPath,index,'gallery'],gallery,gi,gi+1)}>→</button>
+        <button type="button" className="icon-danger" onClick={()=>{if(window.confirm(`Remover a imagem ${gi+1}?`))updateAt([...pPath,index,'gallery'],gallery.filter((_,k)=>k!==gi));}}><Trash2 size={14}/></button></div>
+      </div>)}</div>
+      {!gallery.length&&<small>Nenhuma imagem. Use “Adicionar imagens”.</small>}
+     </div>
+     <div className="cms-fields">{projectField(index,'textLeft','Texto — coluna esquerda',6)}{projectField(index,'textRight','Texto — coluna direita (use “•” para listas)',6)}</div>
+     <div className="cms-fields">{projectField(index,'detailsTitle','Título da seção na coluna direita (opcional)')}{projectField(index,'detailsText','Texto complementar na coluna direita (opcional)',3)}</div>
+     {projectField(index,'banner','Faixa vermelha abaixo do projeto (opcional)')}
+    </div>}
+   </div>})}
+  {!projects.length&&<small>Nenhum projeto cadastrado.</small>}
+  <div className="cms-array-head"><button type="button" onClick={addProject}><Plus size={15}/> Adicionar projeto</button></div></div></>;
  const sections=[['dashboard','Visão geral',LayoutDashboard],['home','Página inicial',FileText],['sobre-equipe','Sobre Nós — Equipe',FileText],['sobre-galeria','Sobre Nós — Galeria',Images],['sobre-timeline','Sobre Nós — Linha do tempo',CalendarDays],['acervo','Acervo',Images],['programacao','Programação',CalendarDays],['projetos','Projetos especiais',FileText],['memorias','Memórias — Moderação',Images],['memorias-fundo','Memórias — Fundo do formulário',ImageIcon],['support','Apoio e rodapé',Settings],['nav','Menu e identidade',Settings],['theme','Aparência e cores',Settings],['media','Biblioteca de mídia',ImageIcon]];
  const current=tab==='home'?data.home:tab==='acervo'?data.acervo:tab==='programacao'?data.programacao:tab==='projetos'?data.projetos:tab==='memorias'||tab==='memorias-fundo'?data.memorias:tab==='support'?{support:data.support,footer:data.footer}:tab==='nav'?{brand:data.brand,nav:data.nav}:tab==='theme'?{theme:data.theme}:null;
  if(!session)return <section className="admin-login wp-login"><div className="wp-login-brand"><div className="wp-login-logo official-logo-crop"><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira"/></div><span>PAINEL DE ADMINISTRAÇÃO</span></div><form onSubmit={login}><LogIn/><h1>Acessar o painel</h1><p>Entre com o e-mail e a senha da conta autorizada da Casa de Cultura.</p><input type="email" placeholder="E-mail" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/><input type="password" placeholder="Senha" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/><button className="red-btn" type="submit">Entrar no painel</button><button type="button" className="wp-forgot" onClick={recoverPassword}>Esqueci minha senha</button><a className="wp-back-site" href="/">Voltar ao site</a></form></section>;
@@ -433,7 +526,7 @@ function Admin({data,setData,save,session,setSession,events,setEvents,notify,onV
   <button type="button" className="red-btn" onClick={save}><Save size={16}/> Salvar e publicar</button>
  </>;
 
- const editorContent=tab==='projetos'?<><h2>Projetos Especiais</h2><p className="cms-editor-help">Edite o título e a imagem de fundo do cabeçalho. Em cada projeto, você pode alterar título, subtítulo, textos, faixa de destaque e imagens. Use Adicionar item, Remover e Subir/Descer para administrar a quantidade e a ordem dos projetos e das imagens. As imagens ficam vazias até você enviá-las pelo painel.</p>{editor(data.projetos,['projetos'],'Conteúdo da página Projetos Especiais')}</>:tab==='home'?<><h2>Página inicial e Nossa História</h2><p className="cms-editor-help">Gerencie as imagens, título, quatro parágrafos, legenda e faixa de destaque da seção Nossa História. As mesmas informações são usadas no desktop e no mobile.</p>{editor(homeRest,['home'],'Conteúdo da página inicial')}<p className="cms-editor-help">Equipe, galeria e linha do tempo têm menus próprios: “Sobre Nós — Equipe”, “Galeria” e “Linha do tempo”.</p></>:tab==='sobre-equipe'?teamEditor:tab==='sobre-galeria'?galleryEditor:tab==='sobre-timeline'?timelineEditor:tab==='acervo'?acervoEditor:tab==='memorias-fundo'?memoryBackgroundEditor:tab==='nav'?<><h2>Nome e navegação do site</h2>{editor(data.brand,['brand'],'Nome institucional')}{editor(data.nav,['nav'],'Itens do menu')}</>:tab==='theme'?<><h2>Identidade visual</h2>{editor(data.theme,['theme'],'Cores e tipografia')}</>:tab==='support'?<><h2>Conteúdo de apoio e rodapé</h2>{editor(data.support,['support'],'Blocos de apoio')}{editor(data.footer,['footer'],'Rodapé e contatos')}</>:current?editor(current,[tab],sections.find(x=>x[0]===tab)?.[1]):null;
+ const editorContent=tab==='projetos'?projectsEditor:tab==='home'?<><h2>Página inicial e Nossa História</h2><p className="cms-editor-help">Gerencie as imagens, título, quatro parágrafos, legenda e faixa de destaque da seção Nossa História. As mesmas informações são usadas no desktop e no mobile.</p>{editor(homeRest,['home'],'Conteúdo da página inicial')}<p className="cms-editor-help">Equipe, galeria e linha do tempo têm menus próprios: “Sobre Nós — Equipe”, “Galeria” e “Linha do tempo”.</p></>:tab==='sobre-equipe'?teamEditor:tab==='sobre-galeria'?galleryEditor:tab==='sobre-timeline'?timelineEditor:tab==='acervo'?acervoEditor:tab==='memorias-fundo'?memoryBackgroundEditor:tab==='nav'?<><h2>Nome e navegação do site</h2>{editor(data.brand,['brand'],'Nome institucional')}{editor(data.nav,['nav'],'Itens do menu')}</>:tab==='theme'?<><h2>Identidade visual</h2>{editor(data.theme,['theme'],'Cores e tipografia')}</>:tab==='support'?<><h2>Conteúdo de apoio e rodapé</h2>{editor(data.support,['support'],'Blocos de apoio')}{editor(data.footer,['footer'],'Rodapé e contatos')}</>:current?editor(current,[tab],sections.find(x=>x[0]===tab)?.[1]):null;
  return <div className="cms wp-admin">
   <div className="wp-adminbar"><div className="wp-adminbar-brand"><div className="wp-adminbar-logo official-logo-crop"><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira"/></div> <span className="wp-adminbar-label">Administração</span></div><div className="wp-adminbar-actions"><button type="button" onClick={onViewSite}>↗ Visualizar site</button><button type="button" onClick={()=>supabase.auth.signOut()}>Sair</button></div></div>
   <aside className="cms-sidebar"><div className="cms-logo"><div className="cms-logo-mark official-logo-crop"><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira"/></div><small>PAINEL DO SITE</small></div><div className="wp-menu-label">GERENCIAR</div>{sections.map(([id,name,Icon])=><button type="button" className={tab===id?'selected':''} onClick={()=>setTab(id)} key={id}><Icon size={17}/>{name}</button>)}<div className="wp-menu-label wp-tools-label">CONTA</div><button type="button" className="cms-logout" onClick={()=>supabase.auth.signOut()}><LogOut size={17}/> Sair</button></aside>
