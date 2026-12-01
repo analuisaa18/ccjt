@@ -1252,7 +1252,8 @@
 
 /* Projetos especiais — composição fiel às referências Desktop e Mobile */
 .projects-hero{
-  min-height:clamp(190px,19vw,280px);
+  height:420px;
+  min-height:0;
   display:flex;
   align-items:flex-end;
   position:relative;
@@ -1325,7 +1326,7 @@
 .special-project:nth-child(2){margin-top:0}
 .special-project:nth-child(3){margin-top:24px}
 @media(max-width:760px){
- .projects-hero{min-height:150px;background-color:#e6ed8c;background-position:center;background-size:cover}
+ .projects-hero{height:260px;min-height:0;background-color:#e6ed8c;background-position:center;background-size:cover}
  .projects-hero-title{font-size:19px;min-width:0;width:100%;padding:10px 18px}
  .projects-content{width:100%;padding:16px 0 34px}
  .special-project{margin-bottom:20px}
@@ -1355,7 +1356,7 @@
 .special-gallery-slot{min-width:0;min-height:0}
 .special-gallery-slot img{object-position:center}
 @media(max-width:760px){
-  .projects-hero{height:150px;min-height:150px;align-items:flex-end}
+  .projects-hero{height:260px;min-height:0;align-items:flex-end}
   .projects-hero-title{display:block}
   .projects-content{padding-top:16px}
   .special-project-banner{width:100%;box-sizing:border-box}
