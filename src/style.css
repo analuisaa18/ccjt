@@ -929,3 +929,82 @@
     line-height:1.35;
   }
 }
+
+
+/* ACERVO — correção visual final: foto e legenda compartilham a mesma base */
+.acervo-section .collection-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  column-gap:24px !important;
+  row-gap:24px !important;
+  align-items:start !important;
+}
+.acervo-section .collection-card{
+  display:block !important;
+  min-width:0 !important;
+}
+.acervo-section .collection-visual{
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  align-items:flex-end !important;
+  justify-content:flex-start !important;
+  gap:0 !important;
+  width:100% !important;
+  height:298px !important;
+  min-height:298px !important;
+  overflow:hidden !important;
+}
+.acervo-section .collection-visual > .collection-photo,
+.acervo-section .collection-visual > .collection-photo-placeholder{
+  position:static !important;
+  display:block !important;
+  flex:0 0 49% !important;
+  width:49% !important;
+  max-width:49% !important;
+  height:298px !important;
+  min-height:298px !important;
+  margin:0 !important;
+  object-fit:cover !important;
+  object-position:center center !important;
+  background:#e2dfe0 !important;
+}
+.acervo-section .collection-visual > .caption-card{
+  position:static !important;
+  flex:0 0 51% !important;
+  width:51% !important;
+  max-width:51% !important;
+  height:108px !important;
+  min-height:108px !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  align-self:flex-end !important;
+}
+.acervo-section .collection-card > p{
+  margin:11px 0 0 !important;
+}
+@media(max-width:760px){
+  .acervo-section .collection-grid{
+    grid-template-columns:minmax(0,1fr) !important;
+    row-gap:24px !important;
+  }
+  .acervo-section .collection-visual{
+    height:245px !important;
+    min-height:245px !important;
+  }
+  .acervo-section .collection-visual > .collection-photo,
+  .acervo-section .collection-visual > .collection-photo-placeholder{
+    flex-basis:46% !important;
+    width:46% !important;
+    max-width:46% !important;
+    height:245px !important;
+    min-height:245px !important;
+    object-fit:cover !important;
+  }
+  .acervo-section .collection-visual > .caption-card{
+    flex-basis:54% !important;
+    width:54% !important;
+    max-width:54% !important;
+    height:auto !important;
+    min-height:92px !important;
+  }
+}
