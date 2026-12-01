@@ -1400,3 +1400,14 @@
     object-fit: contain;
   }
 }
+
+
+/* Projetos Especiais — reduzir o conjunto de fotografias no desktop */
+@media (min-width: 761px) {
+  .special-gallery {
+    width: min(100%, 1220px);
+    max-width: 1220px;
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
