@@ -1250,223 +1250,79 @@
 }
 
 
-/* Projetos especiais — composição fiel às referências Desktop e Mobile */
+/* Projetos Especiais — composição conforme Figma (desktop e mobile) */
 .projects-hero{
-  min-height:clamp(190px,19vw,280px);
-  display:flex;
-  align-items:flex-end;
-  position:relative;
-  background:#e6ed8c;
-  background-image:none;
+  position:relative;display:block;
+  height:clamp(220px,34vw,480px);min-height:0;
+  background:#e6ed8c center/cover no-repeat;background-image:none;
 }
 .projects-hero-title{
-  background:#fff;
-  color:#171515;
-  padding:13px max(4%,calc((100% - 1320px)/2));
-  min-width:260px;
-  font:700 24px var(--serif);
-  text-transform:uppercase;
+  position:absolute;left:0;bottom:0;
+  background:#e3dee2;color:#171515;
+  padding:13px 30px 13px calc(max(4%,(100% - 1320px)/2) + 1.4%);
+  font:700 clamp(17px,1.7vw,24px)/1.2 var(--serif);text-transform:uppercase;
 }
-.projects-content{
-  width:min(1320px,92%);
-  margin:0 auto;
-  padding:22px 0 54px;
-}
-.special-project{margin:0 0 24px}
-.special-project>h2{
-  font:700 20px var(--serif);
-  margin:0 0 14px;
-  text-transform:uppercase;
+.projects-content{width:100%;margin:0;padding:26px 0 0;min-width:0}
+.special-project{min-width:0;margin:0 0 30px}
+.special-wrap{width:min(1320px,92%);margin:0 auto;min-width:0}
+.special-project>.special-wrap>h2{
+  font:700 20px/1.25 var(--serif);text-transform:uppercase;
+  margin:0 0 14px;padding-left:3.2%;
 }
 .special-project-subtitle{
-  font:700 14px var(--serif);
-  margin:0 0 14px;
-  text-transform:uppercase;
+  font:400 14px/1.35 var(--serif);text-transform:uppercase;
+  margin:-6px 0 14px;padding-left:3.2%;
 }
-.special-gallery{
-  display:grid;
-  grid-template-columns:minmax(0,1.65fr) minmax(0,.9fr);
-  grid-template-rows:clamp(150px,16vw,230px) clamp(150px,16vw,230px);
-  gap:8px;
-  margin-bottom:14px;
-}
-.special-gallery-slot{min-width:0;min-height:0;background:transparent;overflow:hidden}
-.special-gallery-slot img{display:block;width:100%;height:100%;object-fit:cover}
-.special-gallery-slot:nth-child(3){grid-column:1}
-.special-gallery-slot:nth-child(4){grid-column:2}
-.special-gallery-2{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:clamp(170px,17vw,245px) clamp(170px,17vw,245px)}
-.special-gallery-2 .special-gallery-slot:nth-child(3){grid-column:1}
-.special-gallery-2 .special-gallery-slot:nth-child(4){grid-column:2}
-.special-gallery-3{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);grid-template-rows:clamp(190px,18vw,260px)}
-.special-gallery-3 .special-gallery-slot{grid-column:1}
+.special-gallery{--special-gap:10px;width:min(83%,1000px);margin:0 0 18px;display:flex;flex-direction:column;gap:var(--special-gap)}
+.special-row{display:flex;align-items:flex-start;gap:var(--special-gap);width:100%;min-width:0}
+.special-gallery-slot{margin:0;min-width:0}
+.special-gallery-slot img{display:block;width:100%;height:auto}
 .special-project-copy{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:30px;
-  font-size:13px;
-  line-height:1.45;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3%;
+  padding:0 3.2%;font-size:14px;line-height:1.5;color:#171515;
 }
-.special-project-copy p{margin:0;white-space:pre-line}.special-project-right-copy{min-width:0}.special-project-right-copy .special-project-details-title{margin:0 0 4px}.special-project-right-copy .special-project-details{margin-top:8px}
-.special-project-details-title{
-  font:700 16px var(--serif);
-  text-transform:uppercase;
-  margin:12px 0 4px;
-}
-.special-project-details{font-size:13px;line-height:1.45;white-space:pre-line;margin:0}
+.special-project-copy p{margin:0 0 8px;white-space:pre-line}
+.special-project-copy ul{margin:4px 0 8px;padding-left:20px;list-style:disc}
+.special-project-copy li{margin:0}
+.special-project-copy>div{min-width:0}
+.special-project-copy>div> :last-child{margin-bottom:0}
+.special-project-details-title{font:700 16px/1.3 var(--serif);text-transform:uppercase;margin:0 0 6px}
 .special-project-banner{
-  margin:14px calc((100vw - min(1320px,92vw))/ -2) 0;
-  padding:10px 4%;
-  background:#c9000b;
-  color:#fff;
-  text-align:center;
-  font:700 13px var(--serif);
-  text-transform:uppercase;
+  margin:26px 0 0;padding:12px 4%;background:#c9000b;color:#fff;
+  text-align:center;font:700 13px/1.3 var(--serif);text-transform:uppercase;
 }
-.special-project:nth-child(2){margin-top:0}
-.special-project:nth-child(3){margin-top:24px}
+.special-project:last-child{margin-bottom:0}
+.projects-content+.support{margin-top:40px}
 @media(max-width:760px){
- .projects-hero{min-height:150px;background-color:#e6ed8c;background-position:center;background-size:cover}
- .projects-hero-title{font-size:19px;min-width:0;width:100%;padding:10px 18px}
- .projects-content{width:100%;padding:16px 0 34px}
- .special-project{margin-bottom:20px}
- .special-project>h2{font-size:16px;margin:0 18px 12px}
- .special-project-subtitle{font-size:12px;margin:0 18px 12px}
- .special-gallery{
-   grid-template-columns:minmax(0,1.25fr) minmax(0,.72fr);
-   grid-template-rows:clamp(110px,31vw,150px) clamp(110px,31vw,150px);
-   gap:6px;
-   margin-bottom:14px;
- }
- .special-gallery-2{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:clamp(120px,34vw,165px) clamp(120px,34vw,165px)}
- .special-gallery-3{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(150px,40vw,210px)}
- .special-gallery-3 .special-gallery-slot{grid-column:1}
- .special-project-copy{display:grid;grid-template-columns:1fr;gap:14px;padding:0 18px;font-size:14px;line-height:1.35}
- .special-project-right-copy .special-project-details-title{font-size:14px;margin:0 0 4px}
- .special-project-right-copy .special-project-details{font-size:14px;line-height:1.35;margin:8px 0 0}
- .special-project-banner{margin:18px 0 0;padding:9px 10px;font-size:12px;line-height:1.25}
- .special-project:nth-child(3){margin-top:18px}
+  .projects-hero{height:42vw;min-height:150px}
+  .projects-hero-title{font-size:16px;padding:7px 4% 7px 4%}
+  .projects-content{padding:18px 0 0}
+  .special-wrap{width:100%}
+  .special-project{margin-bottom:22px}
+  .special-project>.special-wrap>h2{font-size:16px;padding:0 4%;margin-bottom:12px}
+  .special-project-subtitle{font-size:12px;padding:0 4%;margin:-4px 0 12px}
+  .special-gallery{--special-gap:6px;width:92%;margin-bottom:16px}
+  .special-project-copy{grid-template-columns:minmax(0,1fr);row-gap:12px;padding:0 5%;font-size:14px;line-height:1.5}
+  .special-project-details-title{font-size:14px}
+  .special-project-banner{margin-top:18px;padding:10px 5%;font-size:12px}
 }
 
-
-/* Projetos Especiais — refinamento responsivo conforme os frames do Figma */
-.projects-hero{background-position:center;background-size:cover}
-.projects-content{min-width:0}
-.special-project{min-width:0}
-.special-gallery-slot{min-width:0;min-height:0}
-.special-gallery-slot img{object-position:center}
-@media(max-width:760px){
-  .projects-hero{height:150px;min-height:150px;align-items:flex-end}
-  .projects-hero-title{display:block}
-  .projects-content{padding-top:16px}
-  .special-project-banner{width:100%;box-sizing:border-box}
-}
-
-
-/* Projetos Especiais — grid desktop proporcional e imagens com altura natural */
-@media (min-width: 761px) {
-  .special-gallery {
-    display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, .9fr);
-    grid-template-rows: auto;
-    grid-auto-rows: auto;
-    align-items: start;
-    gap: 8px;
-  }
-
-  .special-gallery-2 {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, .9fr);
-    grid-template-rows: auto;
-  }
-
-  .special-gallery-3 {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, .9fr);
-    grid-template-rows: auto;
-  }
-
-  .special-gallery-slot {
-    display: block;
-    align-self: start;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    overflow: visible;
-  }
-
-  .special-gallery-slot img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    object-fit: contain;
-  }
-}
-
-
-/* Projetos Especiais — reduzir o conjunto de fotografias no desktop */
-@media (min-width: 761px) {
-  .special-gallery {
-    width: min(100%, 1220px);
-    max-width: 1220px;
-    margin-left: 0;
-    margin-right: auto;
-  }
-}
-
-
-/* Projetos Especiais — composição do grid conforme referência do Figma */
-@media (min-width: 761px) {
-  .special-gallery {
-    width: min(82%, 780px);
-    max-width: 780px;
-    margin-left: 0;
-    margin-right: auto;
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
-    grid-auto-rows: auto;
-    align-items: start;
-    gap: 8px;
-  }
-
-  /* Primeira linha: foto principal larga + foto menor à direita */
-  .special-gallery .special-gallery-slot:nth-child(1) {
-    grid-column: 1 / span 2;
-    grid-row: 1;
-  }
-  .special-gallery .special-gallery-slot:nth-child(2) {
-    grid-column: 3;
-    grid-row: 1;
-  }
-
-  /* Segunda linha: duas fotos menores, deixando a terceira coluna livre */
-  .special-gallery .special-gallery-slot:nth-child(3) {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .special-gallery .special-gallery-slot:nth-child(4) {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  .special-gallery .special-gallery-slot {
-    display: block;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    overflow: visible;
-    align-self: start;
-  }
-
-  .special-gallery .special-gallery-slot img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    object-fit: contain;
-  }
-
-  /* Projetos com uma única imagem mantêm uma largura contida */
-  .special-gallery-3 .special-gallery-slot:first-child {
-    grid-column: 1 / span 2;
-    grid-row: 1;
-  }
-}
+/* Painel — Projetos Especiais */
+.cms-project{border:1px solid #dcdcde;background:#fff;margin:0 0 10px;border-radius:4px}
+.cms-project.dragging{opacity:.5}
+.cms-project-head{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f6f7f7;flex-wrap:wrap}
+.cms-project.open .cms-project-head{border-bottom:1px solid #dcdcde}
+.cms-drag{cursor:grab;font-size:20px;color:#787c82;user-select:none}
+.cms-project-title{flex:1;min-width:180px;text-align:left;background:none;border:0;cursor:pointer;display:grid;gap:2px;padding:0;font:inherit}
+.cms-project-title small{color:#646970}
+.cms-project-body{padding:14px;display:grid;gap:16px}
+.cms-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.cms-thumb{border:1px solid #dcdcde;padding:8px;display:grid;gap:6px;background:#fafafa;cursor:grab}
+.cms-thumb.dragging{opacity:.4}
+.cms-thumb-img{height:120px;display:flex;align-items:center;justify-content:center;background:#eee;overflow:hidden}
+.cms-thumb-img img{max-width:100%;max-height:100%;object-fit:contain}
+.cms-thumb input:not([type=file]){width:100%;box-sizing:border-box;padding:5px;font-size:12px}
+.cms-thumb-actions{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.cms-thumb-actions .cms-upload{padding:4px 8px;font-size:12px}
+.cms-upload-inline{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.cms-thumbs{margin-top:10px}
