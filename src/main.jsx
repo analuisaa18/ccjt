@@ -99,15 +99,13 @@ function SpecialGallery({items,title}){
   </div>})}</div>;
 }
 function SpecialCopy({text}){
- const lines=String(text||'').split('\n'),blocks=[];
- lines.forEach(line=>{
+ const blocks=[];
+ String(text||'').split('\n').forEach(line=>{
   const bullet=/^\s*[•\-–*]\s+/.test(line),last=blocks[blocks.length-1];
   if(bullet){const t=line.replace(/^\s*[•\-–*]\s+/,'');if(last&&last.type==='ul')last.items.push(t);else blocks.push({type:'ul',items:[t]});}
-  else if(line.trim()===''){blocks.push({type:'gap'});}
-  else if(last&&last.type==='p')last.text+='\n'+line;
-  else blocks.push({type:'p',text:line});
+  else if(line.trim()!=='')blocks.push({type:'p',text:line.trim()});
  });
- return <>{blocks.filter(b=>b.type!=='gap'||false).map((b,k)=>b.type==='ul'?<ul key={k}>{b.items.map((t,n)=><li key={n}>{t}</li>)}</ul>:<p key={k}>{b.text}</p>)}</>;
+ return <>{blocks.map((b,k)=>b.type==='ul'?<ul key={k}>{b.items.map((t,n)=><li key={n}>{t}</li>)}</ul>:<p key={k}>{b.text}</p>)}</>;
 }
 function Projetos({data:d}){
  const projects=d.projetos.projects||[];
