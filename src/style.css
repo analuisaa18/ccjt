@@ -1348,3 +1348,20 @@
   .special-project-subtitle { padding-left: 0; }
   .special-project-copy { padding: 0; column-gap: 5.5%; }
 }
+
+/* ===== MOBILE APENAS (max-width:760px) — Sobre Nós: fotografias rentes à borda esquerda =====
+   Mesma lógica de Projetos Especiais: a imagem começa na borda da tela e mantém a borda direita
+   e as proporções de antes. Textos, títulos e legenda continuam com as margens atuais. */
+@media (max-width: 760px) {
+  .photo-story { grid-template-columns: minmax(0, 1fr); }
+  .photo-story img {
+    width: calc(100% + 5.5556%);
+    max-width: none;
+    margin-left: -5.5556%;
+  }
+  .history-section > .milestone-gallery {
+    --w: calc(100vw * .94);
+    width: 94%;
+    margin-left: 0;
+  }
+}
