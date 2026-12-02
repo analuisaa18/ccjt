@@ -3,7 +3,7 @@ import{Plus,Trash2,Upload,Save}from'lucide-react';
 
 /* ===== Página Programação: componentes públicos e gerenciador administrativo ===== */
 
-const ROW_CAP=0.6; // altura máxima de uma fileira = 60% da largura da área de imagens
+const ROW_CAP=0.68; // aumenta discretamente a largura das imagens dos eventos
 const pad=n=>String(n).padStart(2,'0');
 const num=(v,d)=>v===''||v==null||!Number.isFinite(Number(v))?d:Number(v);
 const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'';
