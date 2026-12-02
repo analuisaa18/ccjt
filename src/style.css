@@ -1359,6 +1359,10 @@
     max-width: none;
     margin-left: -5.5556%;
   }
+  .photo-story p {
+    width: calc(100% + 5.5556%);
+    margin-left: -5.5556%;
+  }
   .history-section > .milestone-gallery {
     --w: calc(100vw * .94);
     width: 94%;
