@@ -87,3 +87,29 @@ drop policy if exists "authenticated team deletes memory media" on storage.objec
 drop policy if exists "site admins delete memory media" on storage.objects;
 create policy "site admins delete memory media" on storage.objects
   for delete to authenticated using (bucket_id = 'memories' and public.is_site_admin());
+
+
+-- 8) Campos complementares da Programação (compatíveis com eventos já cadastrados).
+alter table public.events add column if not exists image_urls jsonb not null default '[]'::jsonb;
+alter table public.events add column if not exists start_time text;
+alter table public.events add column if not exists end_time text;
+alter table public.events add column if not exists ticket_url text;
+alter table public.events add column if not exists display_order integer not null default 0;
+
+-- Migra a imagem antiga para a nova lista de imagens sem apagar os registros existentes.
+update public.events
+set image_urls = jsonb_build_array(image_url)
+where image_url is not null
+  and image_url <> ''
+  and (image_urls is null or image_urls = '[]'::jsonb);
+
+-- Define uma ordem inicial estável para eventos já existentes (sem alterar os dados de conteúdo).
+with ranked_events as (
+  select id, row_number() over (order by event_date asc, created_at asc) - 1 as new_order
+  from public.events
+)
+update public.events as e
+set display_order = ranked_events.new_order
+from ranked_events
+where e.id = ranked_events.id
+  and e.display_order = 0;
