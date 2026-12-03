@@ -47,6 +47,30 @@ function App(){
  const notify=t=>{setToast(t);setTimeout(()=>setToast(''),4000)};
  useEffect(()=>{const r=document.documentElement;r.style.setProperty('--red',data.theme.primary);r.style.setProperty('--gold',data.theme.gold);r.style.setProperty('--paper',data.theme.paper);r.style.setProperty('--ink',data.theme.ink);r.style.setProperty('--serif',`'${data.theme.headingFont}', Georgia, serif`);r.style.setProperty('--sans',`'${data.theme.bodyFont}', Arial, sans-serif`)},[data.theme]);
  useEffect(()=>{if(page!=='sobre'){setHomeNavVisible(false);return}const onScroll=()=>setHomeNavVisible(window.scrollY>30);window.addEventListener('scroll',onScroll,{passive:true});onScroll();return()=>window.removeEventListener('scroll',onScroll)},[page]);
+ useEffect(()=>{
+  if(page!=='sobre')return;
+  const ua=navigator.userAgent||'';
+  const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!isIOS)return;
+  const viewport=window.visualViewport;
+  const updateViewportHeight=()=>{
+   const height=viewport?.height||window.innerHeight;
+   document.documentElement.style.setProperty('--ios-home-viewport-height',`${height}px`);
+  };
+  updateViewportHeight();
+  window.addEventListener('resize',updateViewportHeight);
+  window.addEventListener('orientationchange',updateViewportHeight);
+  viewport?.addEventListener('resize',updateViewportHeight);
+  viewport?.addEventListener('scroll',updateViewportHeight);
+  return()=>{
+   window.removeEventListener('resize',updateViewportHeight);
+   window.removeEventListener('orientationchange',updateViewportHeight);
+   viewport?.removeEventListener('resize',updateViewportHeight);
+   viewport?.removeEventListener('scroll',updateViewportHeight);
+   document.documentElement.style.removeProperty('--ios-home-viewport-height');
+  };
+ },[page]);
+
  useEffect(()=>{const f=()=>{setPage(location.pathname.replace(/\/$/,'')==='/admin'?'admin':(location.hash.slice(1)||'sobre'));window.scrollTo(0,0)};addEventListener('hashchange',f);addEventListener('popstate',f);return()=>{removeEventListener('hashchange',f);removeEventListener('popstate',f)}},[]);
   useEffect(()=>{
    if(!supabase)return;
