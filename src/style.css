@@ -1628,3 +1628,21 @@
     box-sizing: border-box;
   }
 }
+
+/* Linha divisória dos eventos: recuo lateral igual ao conteúdo textual — somente mobile. */
+@media (max-width: 760px) {
+  .prog-event {
+    position: relative;
+    border-bottom: 0;
+  }
+
+  .prog-event:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 5vw;
+    right: 0;
+    bottom: 0;
+    border-bottom: 1px solid #8d8886;
+    pointer-events: none;
+  }
+}
