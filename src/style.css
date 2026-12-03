@@ -1670,7 +1670,8 @@
     justify-content:center;
     position:absolute;
     top:17px;
-    left:13px;
+    right:13px;
+    left:auto;
     width:38px;
     height:38px;
     padding:4px;
@@ -1733,4 +1734,24 @@
     background-size:cover;
     background-repeat:no-repeat;
   }
+
+  /* Navbar reaparece sobre o conteúdo depois que a pessoa começa a rolar a HOME. */
+  .header.home-header.home-nav-visible{
+    position:fixed;
+    inset:0 0 auto 0;
+    width:100%;
+    height:68px;
+    min-height:68px;
+    padding:0 18px;
+    background:rgba(248,246,245,.97);
+    border-bottom:1px solid #e8e4e2;
+    pointer-events:auto;
+    z-index:50;
+  }
+  .header.home-header.home-nav-visible .hamb{
+    top:15px;
+    right:13px;
+    left:auto;
+  }
+  #historia{scroll-margin-top:78px}
 }
