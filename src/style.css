@@ -1684,8 +1684,8 @@
     grid-template-columns:minmax(0,1fr);
     grid-template-rows:46% 54%;
     width:100%;
-    height:100vh;
-    height:100svh;
+    height:100vh; /* fallback para navegadores antigos */
+    height:100dvh;
     min-height:0;
     margin:0;
     padding:0;
@@ -1697,21 +1697,21 @@
     width:100%;
     min-width:0;
     min-height:0;
-    padding:clamp(53px,9svh,72px) 8% clamp(13px,2.5svh,22px);
+    padding:clamp(53px,9dvh,72px) 8% clamp(13px,2.5svh,22px);
     justify-content:center;
     align-items:center;
     background:#e6e1df;
   }
   .home-hero .big-logo.official-logo-crop{
     width:min(58%,210px);
-    height:clamp(76px,15svh,112px);
+    height:clamp(76px,15dvh,112px);
     flex:0 0 auto;
     margin:0 auto;
   }
   .home-hero .home-intro p{
     width:min(100%,300px);
     max-width:300px;
-    margin:clamp(7px,1.5svh,13px) 0 clamp(10px,2svh,17px);
+    margin:clamp(7px,1.5dvh,13px) 0 clamp(10px,2dvh,17px);
     font-size:clamp(11px,3.2vw,13px);
     line-height:1.2;
     text-align:center;
