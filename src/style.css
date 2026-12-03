@@ -1557,3 +1557,25 @@
     transform:scale(var(--memory-bg-mobile-zoom,var(--memory-bg-zoom,1)));
   }
 }
+
+/* ===== Ajustes pontuais de alinhamento — somente mobile ===== */
+@media (max-width: 760px) {
+  /* Programação: título, datas e imagens começam na mesma borda esquerda. */
+  .prog-section {
+    padding-left: 0;
+    padding-right: 5%;
+  }
+
+  .prog-heading,
+  .prog-date,
+  .prog-media,
+  .prog-slot,
+  .prog-slot img {
+    margin-left: 0;
+  }
+
+  /* Sobre Nós: somente as etiquetas dos anos avançam até a borda esquerda. */
+  .milestones-desktop .milestone-year-wrap {
+    margin-left: calc(-1 * var(--m));
+  }
+}
