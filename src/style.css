@@ -1608,3 +1608,23 @@
     box-sizing: border-box;
   }
 }
+
+/* Memórias compartilhadas: título em retângulo exclusivo para desktop. */
+@media (min-width: 761px) {
+  .memories-page-background > .section-pad > .memory-shared-title {
+    display: table;
+    width: max-content;
+    max-width: 100%;
+    min-width: 245px;
+    margin: 0 0 18px 0;
+    padding: 17px 32px;
+    background: #e5e1df;
+    color: #171515;
+    font-family: 'Playfair Display SC', Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-transform: uppercase;
+    box-sizing: border-box;
+  }
+}
