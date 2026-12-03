@@ -35,7 +35,7 @@ export function ProgramHero({title,cfg,preview}){
   '--hp-d':`${num(c.heroDesktopX,50)}% ${num(c.heroDesktopY,50)}%`,'--hz-d':num(c.heroDesktopZoom,100)/100,'--hf-d':c.heroDesktopFit==='contain'?'contain':'cover',
   '--hp-m':`${num(c.heroMobileX,50)}% ${num(c.heroMobileY,50)}%`,'--hz-m':num(c.heroMobileZoom,100)/100,'--hf-m':c.heroMobileFit==='contain'?'contain':'cover'
  };
- const cls=`inner-hero program-hero-custom${preview?' prog-hero-preview'+(preview==='mobile'?' prog-hero-preview-m':''):''}`;
+ const cls=`page-banner inner-hero program-hero-custom${preview?' prog-hero-preview'+(preview==='mobile'?' prog-hero-preview-m':''):''}`;
  return <section className={cls} style={style}><div className="hero-title">{title}</div></section>;
 }
 
