@@ -1646,3 +1646,91 @@
     pointer-events: none;
   }
 }
+
+
+/* HOME MOBILE — composição de apresentação em tela cheia.
+   Regras isoladas para não interferir no layout desktop nem nas páginas internas. */
+@media (max-width:760px){
+  .header.home-header{
+    position:absolute;
+    inset:0 0 auto 0;
+    width:100%;
+    height:0;
+    min-height:0;
+    padding:0;
+    border:0;
+    background:transparent;
+    z-index:35;
+    pointer-events:none;
+  }
+  .header.home-header .brand{display:none}
+  .header.home-header .hamb{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:absolute;
+    top:17px;
+    left:13px;
+    width:38px;
+    height:38px;
+    padding:4px;
+    color:var(--red);
+    pointer-events:auto;
+  }
+  .header.home-header .hamb svg{width:30px;height:30px;stroke-width:1.25}
+  .home-hero{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:46% 54%;
+    width:100%;
+    height:100vh;
+    height:100svh;
+    min-height:0;
+    margin:0;
+    padding:0;
+    overflow:hidden;
+  }
+  .home-hero .home-intro{
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    padding:clamp(53px,9svh,72px) 8% clamp(13px,2.5svh,22px);
+    justify-content:center;
+    align-items:center;
+    background:#e6e1df;
+  }
+  .home-hero .big-logo.official-logo-crop{
+    width:min(58%,210px);
+    height:clamp(76px,15svh,112px);
+    flex:0 0 auto;
+    margin:0 auto;
+  }
+  .home-hero .home-intro p{
+    width:min(100%,300px);
+    max-width:300px;
+    margin:clamp(7px,1.5svh,13px) 0 clamp(10px,2svh,17px);
+    font-size:clamp(11px,3.2vw,13px);
+    line-height:1.2;
+    text-align:center;
+  }
+  .home-hero .home-intro .red-btn{
+    min-height:32px;
+    padding:8px 20px;
+    gap:7px;
+    font-size:11px;
+  }
+  .home-hero .home-intro .red-btn svg{width:12px;height:12px}
+  .home-hero .home-building{
+    grid-column:1;
+    grid-row:2;
+    width:100%;
+    height:100%;
+    min-height:0;
+    margin:0;
+    background-position:center 40%;
+    background-size:cover;
+    background-repeat:no-repeat;
+  }
+}
