@@ -1382,6 +1382,9 @@
 .prog-band p{margin:0;font:400 clamp(12px,1.05vw,15px)/1.4 var(--sans);color:#fff}
 .prog-band .prog-band-extra{white-space:pre-line}
 
+/* Espaço entre o painel principal e a faixa (mesmo padrão de topo de seção: .section-pad = 36px) */
+.program-hero-custom+.prog-band{margin-top:36px}
+
 /* Título EVENTOS + lista */
 .prog-heading{display:inline-block;margin:0 0 24px;background:#e3dee2;color:#171515;padding:8px 34px;font:700 clamp(18px,1.9vw,26px)/1.2 var(--serif);text-transform:uppercase}
 .prog-section{padding-top:clamp(20px,2.6vw,36px)}
@@ -1411,6 +1414,7 @@
   .program-hero-custom.inner-hero{height:46vw;min-height:150px}
   .program-hero-custom .hero-title{font-size:16px;padding:7px 4vw}
   .program-hero-custom::before{background-size:var(--hf-m,cover);background-position:var(--hp-m,50% 50%);transform:scale(var(--hz-m,1));transform-origin:var(--hp-m,50% 50%)}
+  .program-hero-custom+.prog-band{margin-top:24px}
   .prog-band{padding:12px 5vw}
   .prog-band h2{font-size:16px}
   .prog-band p{font-size:14px;font-weight:600}
@@ -1423,6 +1427,8 @@
   .prog-info-col{max-width:none;font-size:14px}
   .prog-title{font-size:16px;margin-bottom:10px}
   .prog-short{font-size:14.5px}
+  .prog-rule{display:none}
+  .prog-rule+.prog-details{margin-top:14px}
 }
 
 /* Painel — Gerenciar Programação */
