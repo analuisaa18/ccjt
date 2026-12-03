@@ -1686,6 +1686,7 @@
     width:100%;
     height:100vh; /* fallback para navegadores antigos */
     height:100dvh;
+    height:var(--ios-home-viewport-height,100dvh);
     min-height:0;
     margin:0;
     padding:0;
