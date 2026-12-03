@@ -1686,7 +1686,6 @@
     width:100%;
     height:100vh; /* fallback para navegadores antigos */
     height:100dvh;
-    height:var(--ios-home-viewport-height,100dvh);
     min-height:0;
     margin:0;
     padding:0;
@@ -1772,5 +1771,38 @@
   .header.home-header.home-nav-visible .hamb{
     right:13px;
     left:auto;
+  }
+}
+
+/* HOME MOBILE: apresentação + fotografia ocupam exatamente a primeira tela. */
+@media (max-width:760px){
+  main.home-main{
+    display:block;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    margin:0;
+    padding:0 !important;
+  }
+  main.home-main > .home-hero{
+    box-sizing:border-box;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:46% 54%;
+    width:100%;
+    max-width:none;
+    height:100vh;
+    height:100dvh;
+    height:var(--ios-home-height,100dvh);
+    min-height:0;
+    margin:0;
+    padding:0;
+    overflow:hidden;
+  }
+  main.home-main > .home-hero > .home-intro,
+  main.home-main > .home-hero > .home-building{
+    min-height:0;
+    width:100%;
+    margin:0;
   }
 }
