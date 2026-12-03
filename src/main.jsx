@@ -46,31 +46,18 @@ function App(){
  const isAdmin=page==='admin'||location.pathname==='/admin';
  const notify=t=>{setToast(t);setTimeout(()=>setToast(''),4000)};
  useEffect(()=>{const r=document.documentElement;r.style.setProperty('--red',data.theme.primary);r.style.setProperty('--gold',data.theme.gold);r.style.setProperty('--paper',data.theme.paper);r.style.setProperty('--ink',data.theme.ink);r.style.setProperty('--serif',`'${data.theme.headingFont}', Georgia, serif`);r.style.setProperty('--sans',`'${data.theme.bodyFont}', Arial, sans-serif`)},[data.theme]);
- useEffect(()=>{if(page!=='sobre'){setHomeNavVisible(false);return}const onScroll=()=>setHomeNavVisible(window.scrollY>30);window.addEventListener('scroll',onScroll,{passive:true});onScroll();return()=>window.removeEventListener('scroll',onScroll)},[page]);
- useEffect(()=>{
+ useEffect(()=>{if(page!=='sobre'){setHomeNavVisible(false);return}const onScroll=()=>setHomeNavVisible(window.scrollY>30);window.addEventListener('scroll',onScroll,{passive:true});onScroll();return()=>window.removeEventListener('scroll',onScroll)},[page]);useEffect(()=>{
   if(page!=='sobre')return;
-  const ua=navigator.userAgent||'';
-  const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/MacIntel/.test(navigator.platform)&&navigator.maxTouchPoints>1);
   if(!isIOS)return;
-  const viewport=window.visualViewport;
-  const updateViewportHeight=()=>{
-   const height=viewport?.height||window.innerHeight;
-   document.documentElement.style.setProperty('--ios-home-viewport-height',`${height}px`);
-  };
-  updateViewportHeight();
-  window.addEventListener('resize',updateViewportHeight);
-  window.addEventListener('orientationchange',updateViewportHeight);
-  viewport?.addEventListener('resize',updateViewportHeight);
-  viewport?.addEventListener('scroll',updateViewportHeight);
-  return()=>{
-   window.removeEventListener('resize',updateViewportHeight);
-   window.removeEventListener('orientationchange',updateViewportHeight);
-   viewport?.removeEventListener('resize',updateViewportHeight);
-   viewport?.removeEventListener('scroll',updateViewportHeight);
-   document.documentElement.style.removeProperty('--ios-home-viewport-height');
-  };
+  const vv=window.visualViewport;
+  const update=()=>document.documentElement.style.setProperty('--ios-home-height',`${Math.round(vv?.height||window.innerHeight)}px`);
+  update();
+  window.addEventListener('resize',update);
+  window.addEventListener('orientationchange',update);
+  vv?.addEventListener('resize',update);
+  return()=>{window.removeEventListener('resize',update);window.removeEventListener('orientationchange',update);vv?.removeEventListener('resize',update);document.documentElement.style.removeProperty('--ios-home-height')};
  },[page]);
-
  useEffect(()=>{const f=()=>{setPage(location.pathname.replace(/\/$/,'')==='/admin'?'admin':(location.hash.slice(1)||'sobre'));window.scrollTo(0,0)};addEventListener('hashchange',f);addEventListener('popstate',f);return()=>{removeEventListener('hashchange',f);removeEventListener('popstate',f)}},[]);
   useEffect(()=>{
    if(!supabase)return;
@@ -92,7 +79,7 @@ function App(){
  if(isAdmin)return <><main className="admin-shell"><Admin data={data} setData={setData} save={save} session={session} setSession={setSession} events={events} setEvents={setEvents} notify={notify} onViewSite={()=>go('sobre')}/></main>{toast&&<div className="toast">{toast}</div>}</>;
  return <><header className={`header${page==='sobre'?' home-header':''}${page==='sobre'&&homeNavVisible?' home-nav-visible':''}`}><a className="brand official-logo-crop" href="#" aria-label="Casa de Cultura Juarez Teixeira — início" onClick={e=>{e.preventDefault();go('sobre')}}><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira" /></a><nav className="desktop-nav">{data.nav.map(n=><button key={n.id} className={page===n.id?'active':''} onClick={()=>go(n.id)}>{n.label}</button>)}</nav><button className="hamb" onClick={()=>setMenu(!menu)} aria-label="Abrir menu">{menu?<X/>:<Menu/>}</button></header>
  {menu&&<><div className="veil" onClick={()=>setMenu(false)}></div><nav className="mobile-nav">{data.nav.map(n=><button key={n.id} className={page===n.id?'active':''} onClick={()=>go(n.id)}>{n.label}<ArrowRight size={17}/></button>)}</nav></>}
- <main>{page==='sobre'?<Home data={data} go={go} onKnow={() => setHomeNavVisible(true)}/>:page==='acervo'?<Acervo data={data}/>:page==='programacao'?<Programacao data={data} events={events}/>:page==='projetos'?<Projetos data={data}/>:page==='memorias'?<Memorias data={data} memories={memories} notify={notify}/>:<Home data={data} go={go}/>}</main>
+ <main className={page==='sobre'?'home-main':''}>{page==='sobre'?<Home data={data} go={go} onKnow={() => setHomeNavVisible(true)}/>:page==='acervo'?<Acervo data={data}/>:page==='programacao'?<Programacao data={data} events={events}/>:page==='projetos'?<Projetos data={data}/>:page==='memorias'?<Memorias data={data} memories={memories} notify={notify}/>:<Home data={data} go={go}/>}</main>
  <Footer data={data} admin={()=>go('admin')}/>{toast&&<div className="toast">{toast}</div>}</>;
 }
 function merge(base,extra){if(Array.isArray(base))return Array.isArray(extra)?extra:base;if(base&&typeof base==='object')return Object.fromEntries(Object.keys(base).map(k=>[k,merge(base[k],extra?.[k])]));return extra??base}
