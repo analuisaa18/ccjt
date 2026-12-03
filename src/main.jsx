@@ -71,7 +71,12 @@ function App(){
  <Footer data={data} admin={()=>go('admin')}/>{toast&&<div className="toast">{toast}</div>}</>;
 }
 function merge(base,extra){if(Array.isArray(base))return Array.isArray(extra)?extra:base;if(base&&typeof base==='object')return Object.fromEntries(Object.keys(base).map(k=>[k,merge(base[k],extra?.[k])]));return extra??base}
-function Hero({title,image}){return <section className="inner-hero" style={{backgroundImage:`url("${image}")`}}><div className="hero-title">{title}</div></section>}
+/* Banner padronizado: as dimensões vêm do CSS (.page-banner), nunca da imagem. */
+function PageBanner({title,image,variant='inner-hero',titleClass='hero-title',preview,label}){
+ const cls=`page-banner ${variant}${preview?' page-banner-preview'+(preview==='mobile'?' page-banner-preview-m':''):''}`;
+ return <section className={cls} aria-label={label} style={image?{'--hero-img':`url("${image}")`}:undefined}><div className={titleClass}>{title}</div></section>;
+}
+function Hero({title,image}){return <PageBanner title={title} image={image}/>}
 function Home({data:d,go}){return <><section className="home-hero"><div className="home-intro"><div className="big-logo official-logo-crop" aria-label="Casa de Cultura Juarez Teixeira"><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira" /></div><p>{d.home.intro}</p><button className="red-btn" onClick={()=>document.getElementById('historia')?.scrollIntoView({behavior:'smooth'})}>{d.home.button}<ArrowRight size={15}/></button></div><div className="home-building" style={{backgroundImage:`url("${d.home.heroImage}")`}}/></section><section id="historia" className="section-pad history-section"><div className="history-main-photo"><img className="wide-photo" src={d.home.historyImage} alt=""/><div className="history-ribbon">{d.home.historyTitle}</div></div><div className="history-copy history-copy-top"><p>{d.home.history1}</p><p>{d.home.history2}</p></div><div className="photo-story"><img src={d.home.visitImage} alt=""/><p>{d.home.historyCaption}</p></div><div className="history-copy history-copy-bottom"><p>{d.home.history3}</p><p>{d.home.history4}</p></div><div className="red-band">{d.home.callout}</div><section className="team">
  {d.home.teamImage?<img className="team-desktop-photo" src={d.home.teamImage} alt="Equipe atual da Casa"/>:<div className="team-photo-placeholder team-desktop-photo" aria-label="Espaço reservado para fotografia da equipe"/>}
  <div className="team-content team-desktop-content"><h2>{d.home.teamTitle}</h2><div className="team-desktop-grid">{(d.home.teamDesktop||[]).map((p,i)=><article className="team-person" key={i}><h3>{p.name}{p.role?`/${p.role}`:''}</h3>{p.text&&<p>{p.text}</p>}</article>)}</div></div>
@@ -111,7 +116,7 @@ function SpecialCopy({text}){
 }
 function Projetos({data:d}){
  const projects=d.projetos.projects||[];
- return <><section className="projects-hero" aria-label={d.projetos.title} style={d.projetos.heroImage?{backgroundImage:`url("${d.projetos.heroImage}")`}:{}}><div className="projects-hero-title">{d.projetos.title}</div></section><section className="projects-content">
+ return <><PageBanner variant="projects-hero" titleClass="projects-hero-title" title={d.projetos.title} image={d.projetos.heroImage} label={d.projetos.title}/><section className="projects-content">
  {projects.map((project,index)=><article className="special-project" key={project.id||index}>
   <div className="special-wrap">
    <h2>{project.title}</h2>
@@ -359,6 +364,48 @@ function Admin({data,setData,save,session,setSession,events,setEvents,notify,onV
  useEffect(()=>{
   if(projects.some(x=>!x.id))setData(prev=>({...prev,projetos:{...prev.projetos,projects:(prev.projetos.projects||[]).map(x=>x.id?x:{...x,id:newId()})}}));
  },[projects.length,data.projetos?.projects]);
+ /* ---- Banner de cada página (Acervo e Projetos Especiais): referência própria em data[page].heroImage ---- */
+ const [bannerBusy,setBannerBusy]=useState(null);
+ async function uploadPageBanner(page,file){
+  if(!file)return;
+  if(!supabase){notify('Supabase não está configurado neste site.');return;}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){notify('Formato não aceito. Use JPG, PNG ou WebP.');return;}
+  if(file.size>10*1024*1024){notify('A imagem ultrapassa o limite de 10 MB.');return;}
+  setBannerBusy(page);
+  try{
+   const safe=file.name.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9._-]/g,'-');
+   const key=`site/banner-${page}-${Date.now()}-${safe}`;
+   const {error}=await supabase.storage.from('site-media').upload(key,file,{upsert:false,contentType:file.type});
+   if(error)throw error;
+   const url=supabase.storage.from('site-media').getPublicUrl(key).data.publicUrl;
+   updateAt([page,'heroImage'],url);
+   setMediaFiles(items=>[{name:key.split('/').pop(),path:key,url},...items]);
+   notify('Imagem enviada. Confira a prévia e clique em “Salvar banner” para publicar.');
+  }catch(error){notify('Falha no upload: '+(error?.message||'erro inesperado.'));}
+  finally{setBannerBusy(null);}
+ }
+ function removePageBanner(page){
+  if(!data[page]?.heroImage)return;
+  if(!window.confirm('Remover a imagem deste banner? O painel continua com as mesmas dimensões, sem imagem, até você enviar outra.'))return;
+  updateAt([page,'heroImage'],'');
+  notify('Imagem removida. Clique em “Salvar banner” para confirmar.');
+ }
+ const bannerManager=(page,pageLabel,variant,titleClass)=>{
+  const img=data[page]?.heroImage||'',busy=bannerBusy===page,title=data[page]?.title;
+  return <fieldset className="cms-fieldset banner-manager"><legend>Banner da página {pageLabel}</legend>
+   <p className="cms-editor-help">Imagem do painel principal da página pública <b>{pageLabel}</b>. Esta imagem é exclusiva desta página. O tamanho do painel é fixo, definido pelo site: a imagem preenche todo o espaço, sem distorcer (as bordas podem ser cortadas).</p>
+   <div className="banner-preview-grid">
+    <div><h4>Desktop</h4><PageBanner variant={variant} titleClass={titleClass} title={title} image={img} preview="desktop"/></div>
+    <div><h4>Celular</h4><PageBanner variant={variant} titleClass={titleClass} title={title} image={img} preview="mobile"/></div>
+   </div>
+   {!img&&<p className="cms-editor-help">Nenhuma imagem no momento.</p>}
+   <div className="memory-bg-actions">
+    <label className="media-upload-box"><Upload size={20}/><b>{busy?'Enviando imagem…':img?'Substituir imagem':'Enviar imagem'}</b><span>JPG, PNG ou WebP · até 10 MB</span><input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e=>{uploadPageBanner(page,e.target.files?.[0]);e.target.value='';}}/></label>
+    {img&&<button type="button" className="icon-danger" onClick={()=>removePageBanner(page)}><Trash2 size={15}/> Remover imagem</button>}
+   </div>
+   <button type="button" className="red-btn" onClick={save}><Save size={16}/> Salvar banner</button>
+  </fieldset>;
+ };
  const pPath=['projetos','projects'];
  const moveItem=(path,list,from,to)=>{if(from===to||from==null||to<0||to>=list.length)return;const n=[...list];const [it]=n.splice(from,1);n.splice(to,0,it);updateAt(path,n);};
  const addProject=()=>{const id=newId();updateAt(pPath,[...projects,{id,title:'NOVO PROJETO',subtitle:'',gallery:[],textLeft:'',textRight:'',detailsTitle:'',detailsText:'',banner:''}]);setProjOpen(id);notify('Projeto adicionado ao final da lista. Preencha os campos e clique em “Salvar e publicar”.');};
@@ -388,7 +435,8 @@ function Admin({data,setData,save,session,setSession,events,setEvents,notify,onV
  const projectField=(index,key,label,rows)=><label className="cms-field" key={key}><span>{label}</span>{rows?<textarea rows={rows} value={projects[index][key]??''} onChange={e=>updateAt([...pPath,index,key],e.target.value)}/>:<input value={projects[index][key]??''} onChange={e=>updateAt([...pPath,index,key],e.target.value)}/>}</label>;
  const projectsEditor=<><h2>Projetos Especiais</h2>
   <p className="cms-editor-help">Adicione, edite, exclua e reordene os projetos (arraste pelo cabeçalho do cartão ou use ↑ ↓). A ordem desta lista é a ordem exibida no site. Cada imagem aparece na proporção original: as fotos são organizadas em linhas de duas, e fotos verticais ou horizontais se ajustam sozinhas. Nos textos, linhas iniciadas por “•” viram lista. Depois de alterar, clique em <b>Salvar e publicar</b>.</p>
-  <fieldset className="cms-fieldset"><legend>Cabeçalho da página</legend><div className="cms-fields">{editor(data.projetos.title,['projetos','title'],'Título da página')}{editor(data.projetos.heroImage,['projetos','heroImage'],'Imagem do cabeçalho (faixa superior)')}</div></fieldset>
+  <fieldset className="cms-fieldset"><legend>Cabeçalho da página</legend><div className="cms-fields">{editor(data.projetos.title,['projetos','title'],'Título da página')}</div></fieldset>
+  {bannerManager('projetos','Projetos Especiais','projects-hero','projects-hero-title')}
   <div className="cms-array"><div className="cms-array-head"><div><h4>Projetos</h4><small>{projects.length} projeto(s)</small></div><button type="button" onClick={addProject}><Plus size={15}/> Adicionar projeto</button></div>
   {projects.map((project,index)=>{const open=projOpen===project.id;const gallery=Array.isArray(project.gallery)?project.gallery:[];
    return <div className={`cms-project${open?' open':''}${projDrag===index?' dragging':''}`} key={project.id||index} onDragOver={e=>{if(projDrag!=null)e.preventDefault();}} onDrop={e=>{if(projDrag!=null){e.preventDefault();moveItem(pPath,projects,projDrag,index);setProjDrag(null);}}}>
@@ -498,7 +546,7 @@ function Admin({data,setData,save,session,setSession,events,setEvents,notify,onV
   const item=acervoItems[index];if(!window.confirm(`Excluir o objeto “${item?.title||`Objeto ${index+1}`}”?`))return;
   updateAt(['acervo','items'],acervoItems.filter((_,i)=>i!==index));notify('Objeto removido. A fotografia, se houver, permanece na biblioteca de mídia. Salve para publicar.');
  }
- const acervoEditor=<><div className="wp-section-heading"><div><h2>Objetos do acervo</h2><p>Cadastre fotografias, legendas e textos. A ordem abaixo é a mesma da página pública.</p></div><span className="wp-count">{acervoItems.length} objeto(s)</span></div><fieldset className="cms-fieldset"><legend>Apresentação do acervo</legend><div className="cms-fields">{textField(['acervo','intro'],'Texto de apresentação',data.acervo.intro,3)}</div></fieldset><div className="cms-array"><div className="cms-array-head"><div><h4>Objetos cadastrados</h4><small>Adicione, edite, remova ou reorganize os objetos</small></div><button type="button" onClick={()=>updateAt(['acervo','items'],[...acervoItems,{title:'',meta:'',text:'',image:''}])}><Plus size={15}/> Adicionar objeto</button></div>{acervoItems.map((it,i)=><div className="cms-array-item" key={i}><div className="cms-array-title"><b>Objeto {i+1}{it.title?' — '+it.title:''}</b><div className="cms-array-actions"><button type="button" disabled={i===0} onClick={()=>moveIn(['acervo','items'],acervoItems,i,-1)}>↑ Subir</button><button type="button" disabled={i===acervoItems.length-1} onClick={()=>moveIn(['acervo','items'],acervoItems,i,1)}>↓ Descer</button><button type="button" className="icon-danger" onClick={()=>removeAcervoItem(i)}><Trash2 size={15}/> Excluir</button></div></div><div className="cms-fields">{textField(['acervo','items',i,'title'],'Título / legenda',it.title)}{textField(['acervo','items',i,'meta'],'Crédito / informação complementar',it.meta)}</div><label className="cms-field"><span>Fotografia do objeto</span><div className="cms-upload"><input type="file" accept="image/jpeg,image/png,image/webp" disabled={acervoUploadingIndex===i} onChange={e=>{const file=e.target.files?.[0];uploadAcervoImage(file,i);e.target.value="";}}/><Upload size={15}/> {acervoUploadingIndex===i?"Enviando fotografia…":"Selecionar fotografia (JPG, PNG ou WebP · até 10 MB)"}</div>{it.image&&<><img className="cms-image-preview" src={it.image} alt={`Prévia do objeto ${i+1}`}/><button type="button" className="cms-remove-image" onClick={()=>removeAcervoImage(i)}>Remover fotografia</button></>}</label>{textField(['acervo','items',i,'text'],'Texto explicativo',it.text,5)}</div>)}</div><p className="cms-editor-help">As fotografias ficam armazenadas no Supabase Storage. Clique em “Salvar alterações” para publicar títulos, legendas, textos e a ordem dos objetos.</p></>;
+ const acervoEditor=<>{bannerManager('acervo','Acervo','inner-hero','hero-title')}<div className="wp-section-heading"><div><h2>Objetos do acervo</h2><p>Cadastre fotografias, legendas e textos. A ordem abaixo é a mesma da página pública.</p></div><span className="wp-count">{acervoItems.length} objeto(s)</span></div><fieldset className="cms-fieldset"><legend>Apresentação do acervo</legend><div className="cms-fields">{textField(['acervo','intro'],'Texto de apresentação',data.acervo.intro,3)}</div></fieldset><div className="cms-array"><div className="cms-array-head"><div><h4>Objetos cadastrados</h4><small>Adicione, edite, remova ou reorganize os objetos</small></div><button type="button" onClick={()=>updateAt(['acervo','items'],[...acervoItems,{title:'',meta:'',text:'',image:''}])}><Plus size={15}/> Adicionar objeto</button></div>{acervoItems.map((it,i)=><div className="cms-array-item" key={i}><div className="cms-array-title"><b>Objeto {i+1}{it.title?' — '+it.title:''}</b><div className="cms-array-actions"><button type="button" disabled={i===0} onClick={()=>moveIn(['acervo','items'],acervoItems,i,-1)}>↑ Subir</button><button type="button" disabled={i===acervoItems.length-1} onClick={()=>moveIn(['acervo','items'],acervoItems,i,1)}>↓ Descer</button><button type="button" className="icon-danger" onClick={()=>removeAcervoItem(i)}><Trash2 size={15}/> Excluir</button></div></div><div className="cms-fields">{textField(['acervo','items',i,'title'],'Título / legenda',it.title)}{textField(['acervo','items',i,'meta'],'Crédito / informação complementar',it.meta)}</div><label className="cms-field"><span>Fotografia do objeto</span><div className="cms-upload"><input type="file" accept="image/jpeg,image/png,image/webp" disabled={acervoUploadingIndex===i} onChange={e=>{const file=e.target.files?.[0];uploadAcervoImage(file,i);e.target.value="";}}/><Upload size={15}/> {acervoUploadingIndex===i?"Enviando fotografia…":"Selecionar fotografia (JPG, PNG ou WebP · até 10 MB)"}</div>{it.image&&<><img className="cms-image-preview" src={it.image} alt={`Prévia do objeto ${i+1}`}/><button type="button" className="cms-remove-image" onClick={()=>removeAcervoImage(i)}>Remover fotografia</button></>}</label>{textField(['acervo','items',i,'text'],'Texto explicativo',it.text,5)}</div>)}</div><p className="cms-editor-help">As fotografias ficam armazenadas no Supabase Storage. Clique em “Salvar alterações” para publicar títulos, legendas, textos e a ordem dos objetos.</p></>;
 
  const memoryBg=data.memorias.formBackground||{};
  const memoryBackgroundEditor=<><h2>Imagem de fundo do formulário de Memórias</h2>
