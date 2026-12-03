@@ -1521,3 +1521,39 @@
     flex:0 1 auto;
   }
 }
+
+/* Memórias: a estampa acompanha o formulário e toda a lista compartilhada. */
+.memories-page-background{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:transparent;
+}
+.memories-page-background::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:var(--memory-bg-image);
+  background-position:var(--memory-bg-position,center);
+  background-size:var(--memory-bg-fit,cover);
+  background-repeat:no-repeat;
+  transform:scale(var(--memory-bg-zoom,1));
+  transform-origin:center;
+}
+.memory-wrap{
+  background:transparent !important;
+}
+.memory-wrap::before{content:none !important;display:none !important}
+.memories-page-background > .section-pad{
+  position:relative;
+  background:transparent !important;
+}
+@media(max-width:760px){
+  .memories-page-background::before{
+    background-position:var(--memory-bg-mobile-position,var(--memory-bg-position,center));
+    background-size:var(--memory-bg-mobile-fit,var(--memory-bg-fit,cover));
+    transform:scale(var(--memory-bg-mobile-zoom,var(--memory-bg-zoom,1)));
+  }
+}
