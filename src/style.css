@@ -1493,29 +1493,31 @@
 @media(max-width:850px){.banner-manager .banner-preview-grid{grid-template-columns:1fr}}
 
 
-/* ===== Dimensões unificadas dos retângulos de identificação das páginas =====
-   Aplica-se somente aos títulos dos banners públicos; não altera os banners
-   nem as prévias/controles do painel administrativo. */
+/* ===== Retângulos de identificação dos banners públicos =====
+   Títulos curtos ficam centralizados; títulos longos podem ampliar a largura.
+   Não altera as dimensões dos banners nem as prévias/controles do painel. */
 .page-banner:not(.page-banner-preview) > .hero-title,
 .page-banner:not(.page-banner-preview) > .projects-hero-title{
   box-sizing:border-box;
   display:flex;
   align-items:center;
-  width:260px;
+  justify-content:center;
+  text-align:center;
+  white-space:nowrap;
+  width:max-content;
   min-width:260px;
-  max-width:260px;
+  max-width:min(420px,90vw);
   height:55px;
-  padding:13px 30px;
-  flex:0 0 260px;
+  padding:13px 36px;
+  flex:0 1 auto;
 }
 @media(max-width:760px){
   .page-banner:not(.page-banner-preview) > .hero-title,
   .page-banner:not(.page-banner-preview) > .projects-hero-title{
-    width:200px;
     min-width:200px;
-    max-width:200px;
+    max-width:min(300px,90vw);
     height:40px;
-    padding:7px 4vw;
-    flex:0 0 200px;
+    padding:7px 24px;
+    flex:0 1 auto;
   }
 }
