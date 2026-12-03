@@ -1459,3 +1459,35 @@
 
 .prog-band-preview{margin-top:12px}
 .prog-band-preview .prog-band{padding:12px 4%}
+
+/* ===== Padronização dos banners principais (Acervo, Programação, Projetos Especiais) =====
+   Uma única regra de dimensão para as três páginas. A altura vem do layout, nunca da imagem.
+   Desktop: referência do Figma (1440 x 480). Mobile: referência do Figma (390 x ~179). */
+:root{--banner-h:clamp(220px,34vw,480px)}
+@media(max-width:760px){:root{--banner-h:max(150px,46vw)}}
+.inner-hero.page-banner,.projects-hero.page-banner,.program-hero-custom.page-banner{
+  position:relative;display:flex;align-items:flex-end;width:100%;height:var(--banner-h);min-height:0;max-height:none;
+  overflow:hidden;flex:none;background-color:#e6e1df;background-image:none;
+}
+.page-banner::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:var(--hero-img,none);background-repeat:no-repeat;
+  background-size:var(--hf-d,cover);background-position:var(--hp-d,50% 50%);
+  transform:scale(var(--hz-d,1));transform-origin:var(--hp-d,50% 50%);
+}
+.page-banner>.hero-title,.page-banner>.projects-hero-title{z-index:1}
+.page-banner>.hero-title{position:relative;top:auto;left:auto;float:none}
+.page-banner.inner-hero{align-items:flex-end}
+@media(max-width:760px){
+  .page-banner::before{background-size:var(--hf-m,cover);background-position:var(--hp-m,50% 50%);transform:scale(var(--hz-m,1));transform-origin:var(--hp-m,50% 50%)}
+}
+/* Prévia no painel administrativo: mesmas proporções do site, independentes da largura da janela */
+.page-banner.page-banner-preview{height:auto;aspect-ratio:1440/480;min-height:0}
+.page-banner.page-banner-preview-m{aspect-ratio:390/179;max-width:390px}
+.page-banner-preview>.hero-title,.page-banner-preview>.projects-hero-title{min-width:0;padding:6px 4%;font-size:clamp(9px,1.2vw,14px)}
+.page-banner-preview-m>.hero-title,.page-banner-preview-m>.projects-hero-title{font-size:12px;padding:6px 5%}
+.page-banner-preview-m::before{background-size:var(--hf-m,cover);background-position:var(--hp-m,50% 50%);transform:scale(var(--hz-m,1));transform-origin:var(--hp-m,50% 50%)}
+.banner-manager .banner-preview-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start;margin:0 0 14px}
+.banner-manager .banner-preview-grid h4{margin:0 0 6px;font-size:13px}
+.banner-manager .cms-editor-help{margin:0 0 12px}
+@media(max-width:850px){.banner-manager .banner-preview-grid{grid-template-columns:1fr}}
