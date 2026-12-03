@@ -1,1882 +1,637 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lexend:wght@600&family=Playfair+Display:wght@600;700&family=Playfair+Display+SC:wght@600;700&display=swap');
-:root{--red:#c9000b;--darkred:#b80008;--gold:#e9a83e;--paper:#f4f1ef;--ink:#171515;--line:#d8d2d0;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:16px}button,input,textarea{font:inherit}button{cursor:pointer}.header{height:82px;background:rgba(248,246,245,.97);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:30;border-bottom:1px solid #e8e4e2}.brand{width:64px;height:64px;flex:0 0 64px;text-decoration:none;display:block;position:relative}.desktop-nav{display:flex;align-items:center;gap:clamp(24px,5vw,84px)}.desktop-nav button,.mobile-nav button{background:none;border:0;text-transform:uppercase;font:700 14px var(--serif);color:#171515;padding:12px 0}.desktop-nav button.active,.desktop-nav button:hover,.mobile-nav button.active{color:var(--red)}.hamb{display:none;background:none;border:0;color:var(--red)}.home-hero{min-height:550px;display:grid;grid-template-columns:32% 68%;background:#e6e1df}.home-intro{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 12%}.big-logo{width:min(100%,430px);height:216px;flex:0 0 auto;position:relative}.home-intro p{font-size:15px;line-height:1.55;max-width:290px;margin:28px 0}.red-btn{display:inline-flex;gap:12px;align-items:center;justify-content:center;background:var(--red);color:white;border:0;padding:15px 24px;font-weight:700;transition:background .2s,transform .2s}.red-btn:hover{background:#a90008;transform:translateY(-1px)}.home-building{background:url('/assets/fachada-ilustrada.jpg') center/cover no-repeat;min-height:550px}.section-pad{padding:36px max(4%,calc((100% - 1320px)/2)) 55px}.wide-photo{width:100%;height:330px;object-fit:cover;display:block}.ribbon-title{background:#e5e1df;padding:17px 32px;width:max-content;min-width:245px;font:700 20px var(--serif);text-transform:uppercase}.history-copy{padding:26px 0;display:grid;grid-template-columns:1fr 1fr;gap:50px;font-size:14px;line-height:1.6}.photo-story{display:grid;grid-template-columns:65% 35%;align-items:center;gap:22px}.photo-story img{width:100%;height:260px;object-fit:cover}.photo-story p{font-size:14px;line-height:1.6;background:#e8e4e2;padding:24px}.red-band{background:var(--red);color:white;text-align:center;padding:22px 5%;font:700 14px var(--serif);margin:28px 0}.team{display:grid;grid-template-columns:35% 65%;gap:28px;align-items:center}.team>img{width:100%;height:340px;object-fit:cover}.team h2,.section-heading{font:700 20px var(--serif)}.people-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;font-size:14px;line-height:1.5}.people-grid b{color:var(--red)}.section-heading{margin:36px 0 18px}.milestones{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.milestones article{font-size:13px;line-height:1.55}.milestones img{width:100%;height:170px;object-fit:cover}.milestones h3{font:700 16px var(--serif);margin:14px 0 6px}.inner-hero{height:420px;position:relative;background-size:cover;background-position:center;display:flex;align-items:flex-end}.collection-hero{background-image:url('/assets/fundo-acervo.jpg')}.program-hero{background-image:url('/assets/fundo-programacao.jpg')}.projects-hero{background-image:url('/assets/fundo-projetos.jpg')}.memories-hero{background-image:url('/assets/fundo-memorias.jpg');background-position:center 43%}.hero-title{background:#e5e1df;padding:20px 6%;min-width:260px;font:700 24px var(--serif);text-transform:uppercase}.lead{font-size:16px;line-height:1.5;margin:0 0 30px}.collection-grid{display:grid;grid-template-columns:1fr 1fr;gap:5%;}.collection-card{position:relative;display:grid;grid-template-columns:50% 50%;align-items:end}.collection-card>img{width:100%;height:330px;object-fit:cover;grid-row:span 2}.caption-card{background:#e5e1df;padding:22px 16px;min-height:90px;display:flex;flex-direction:column;gap:6px}.caption-card span{color:var(--red);font-size:14px}.collection-card>p{grid-column:1/-1;font-size:14px;line-height:1.55;margin-top:16px}.support{background:var(--gold);padding:28px 4%;display:grid;grid-template-columns:repeat(3,1fr);gap:4%}.support article{padding:0 20px;border-right:1px solid rgba(0,0,0,.45)}.support article:last-child{border:0}.support span{font:700 18px var(--serif)}.support h3{font:700 18px var(--serif);margin:6px 0 10px}.support p{font-size:14px;line-height:1.5;margin:0}.footer{background:var(--red);color:#fff;padding:36px 5%;display:grid;grid-template-columns:1.1fr 1.1fr 1fr .45fr;gap:28px;align-items:center}.footer>div{min-height:95px;border-right:1px solid rgba(255,255,255,.7);display:flex;flex-direction:column;justify-content:center;padding-left:20px}.footer>div:last-child{border:0}.footer span{font:18px var(--serif);margin-bottom:8px}.footer p,.footer a{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:14px;margin:3px 0}.seal{width:70px;height:70px;border:2px dotted white;border-radius:50%;background:#fff;color:#143b70;font:700 10px var(--serif);text-align:center;align-items:center;justify-content:center!important;margin:auto}.credits{text-align:center;padding:12px 25px;font-size:12px;position:relative}.credits button{border:0;background:transparent;color:#aaa;font-size:12px}.program-note{font:700 17px/1.5 var(--serif);margin:0 0 26px}.event{margin:0 auto 45px;max-width:1100px}.event>img{width:100%;height:450px;object-fit:cover}.event .ribbon-title{margin-top:-42px;position:relative}.event-copy{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding:20px 2%;font-size:14px;line-height:1.55}.event-copy p{margin:4px 0}.projects-content .lead{max-width:900px}.project-feature{display:grid;grid-template-columns:55% 45%;align-items:center;gap:30px;margin:30px 0 50px}.project-feature img{width:100%;height:330px;object-fit:cover}.project-feature h2{font:700 28px var(--serif)}.project-feature p,.project-grid p{line-height:1.6}.eyebrow{color:var(--red);font-size:12px;font-weight:700;letter-spacing:1px}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.project-grid img{width:100%;height:190px;object-fit:cover}.project-grid h3{font:700 19px var(--serif)}.memory-wrap{padding:40px 5%;background:#42c5c9 url('/assets/fundo-memorias.jpg') center/cover}.memory-form{max-width:980px;margin:auto;background:#f0f2f1;padding:36px 4%;box-shadow:0 8px 25px #0002}.memory-form h1{text-align:center;text-transform:capitalize;font:700 28px var(--serif);margin:0 0 14px}.form-intro{text-align:center;line-height:1.5;margin:0 0 30px}.memory-form label{display:block;font-size:14px;font-weight:600;margin:14px 0}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:26px}.memory-form input:not([type=file]),.memory-form select,.memory-form textarea,.admin-login input,.event-admin input,.event-admin textarea{display:block;width:100%;border:1px solid #e4e4e4;background:white;padding:15px;margin-top:8px;outline-color:var(--red)}.memory-form textarea{resize:vertical}.type-options{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.type-options button{border:1px solid transparent;background:#fff;padding:26px 10px;font-weight:600}.type-options button.selected{border:2px solid var(--red);color:var(--red)}.type-options small,.muted{display:block;color:#888;font-weight:400;font-size:12px}.filebox{position:relative;display:flex;align-items:center;gap:12px;background:#fff;padding:24px;margin-top:8px;color:#777;font-size:13px}.filebox input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.submit-btn{display:flex;margin:22px 0 0 auto;min-width:220px}.approved h2{font:700 22px var(--serif)}.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.memory-grid article{padding:20px;background:#f4f1ef}.memory-grid span{color:var(--red);font-size:12px}.memory-grid p{font-size:14px;line-height:1.5}.admin-login{min-height:65vh;display:grid;place-items:center;background:#f4f1ef;padding:35px}.admin-login form{width:min(430px,100%);background:white;padding:36px;display:flex;flex-direction:column;gap:12px}.admin-login h1,.admin-heading h1{font:700 28px var(--serif)}.admin-panel{max-width:1050px;margin:auto;padding:50px 5%;min-height:60vh}.admin-heading{display:flex;justify-content:space-between;align-items:center}.admin-heading button,.pending-card button{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:white;padding:10px}.admin-panel h2{font:700 21px var(--serif);margin-top:35px}.pending-card{display:flex;gap:15px;align-items:center;border:1px solid var(--line);padding:15px;margin:12px 0}.pending-card>div{flex:1}.pending-card p{font-size:14px}.event-admin{display:grid;gap:12px;max-width:650px}.event-admin textarea{min-height:100px}.toast{position:fixed;z-index:80;bottom:25px;left:50%;transform:translateX(-50%);background:#211d1d;color:#fff;padding:14px 22px;box-shadow:0 5px 20px #0003;max-width:90vw}.veil{position:fixed;inset:0;background:#0006;z-index:39}.mobile-nav{position:fixed;z-index:40;right:0;top:0;height:100dvh;width:min(82vw,360px);background:var(--paper);padding:90px 28px 30px;display:flex;flex-direction:column}.mobile-nav button{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);text-align:left;padding:20px 0}
-@media(max-width:760px){.header{height:68px;padding:0 18px}.brand{width:48px;height:48px;flex-basis:48px}.desktop-nav{display:none}.hamb{display:block}.home-hero{grid-template-columns:1fr;min-height:0}.home-intro{padding:48px 10%}.big-logo{width:min(100%,360px);height:190px}.home-building{min-height:310px;grid-row:1}.home-intro{grid-row:2}.section-pad{padding:24px 5% 36px}.wide-photo{height:230px}.history-copy,.photo-story,.team,.collection-grid,.event-copy,.project-feature{grid-template-columns:1fr;gap:16px}.photo-story img{height:220px}.photo-story p{margin:0}.team>img{height:260px}.people-grid{grid-template-columns:1fr 1fr}.milestones{grid-template-columns:1fr 1fr;gap:16px}.milestones img{height:120px}.inner-hero{height:260px}.hero-title{min-width:200px;padding:15px 6%;font-size:20px}.collection-card>img{height:230px}.collection-card>p{font-size:13px}.support{grid-template-columns:1fr;padding:24px 6%;gap:18px}.support article{border-right:0;border-bottom:1px solid #0005;padding:0 0 18px}.support article:last-child{border:0}.footer{grid-template-columns:1fr 1fr;padding:26px 5%;gap:15px}.footer>div{padding-left:4px;min-height:85px}.footer>div:nth-child(2){border:0}.footer>div:nth-child(3){border:0}.seal{margin:0 auto}.credits{font-size:10px;line-height:1.5;padding:12px 25px}.event>img{height:240px}.program-note{font-size:14px}.project-feature img{height:230px}.project-feature h2{font-size:24px}.project-grid{grid-template-columns:1fr 1fr;gap:16px}.project-grid img{height:130px}.project-grid article:last-child{grid-column:1/-1}.memory-wrap{padding:20px 3%}.memory-form{padding:25px 5%}.memory-form h1{font-size:22px}.form-row{grid-template-columns:1fr;gap:0}.type-options{gap:7px}.type-options button{font-size:12px;padding:18px 5px}.type-options small{font-size:10px}.submit-btn{width:100%}.memory-grid{grid-template-columns:1fr}.admin-panel{padding:30px 5%}.pending-card{flex-wrap:wrap}.pending-card>div{flex-basis:100%}}
-
-/* CMS editorial: painel inspirado na simplicidade de um gerenciador de conteúdo */
-.cms{min-height:78vh;background:#f4f5f7;display:grid;grid-template-columns:255px minmax(0,1fr);font-family:var(--sans)}
-.cms-sidebar{background:#202040;color:#fff;padding:26px 16px;display:flex;flex-direction:column;gap:5px;min-height:78vh}
-.cms-logo{font:700 16px/1.35 var(--serif);padding:8px 12px 25px;border-bottom:1px solid #ffffff30;margin-bottom:12px}
-.cms-logo small{font:600 10px var(--sans);letter-spacing:1.4px;color:#e7a63e}
-.cms-sidebar>button{display:flex;align-items:center;gap:12px;padding:12px 13px;color:#f4f1ef;border:0;background:transparent;text-align:left;border-radius:4px;font-size:14px}
-.cms-sidebar>button:hover,.cms-sidebar>button.selected{background:#ffffff1b;color:#ffc15d}
-.cms-sidebar .cms-logout{margin-top:auto;color:#ffc6c6}
-.cms-main{padding:34px clamp(20px,4vw,60px);max-width:1500px;width:100%;margin:0 auto}
-.cms-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:26px}
-.cms-top h1{font:700 clamp(24px,3vw,34px) var(--serif);margin:8px 0}
-.cms-top p{color:#666;margin:0;font-size:14px}
-.cms-top .red-btn{white-space:nowrap}
-.cms-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.cms-cards button{background:white;border:1px solid #e4e5e8;border-radius:6px;padding:23px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;color:#202040;min-height:135px}
-.cms-cards button:hover{border-color:var(--red);box-shadow:0 5px 20px #0000000a}
-.cms-cards button b{font:700 17px var(--serif)}
-.cms-cards button span{font-size:12px;color:#777}
-.cms-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-.cms-stats article{background:#fff;border:1px solid #e4e5e8;padding:20px;display:flex;flex-direction:column;gap:6px}
-.cms-stats b{font-size:26px;color:var(--red)}
-.cms-stats span,.cms-tip{font-size:13px;color:#777}
-.cms-tip{background:#fff8e8;padding:15px;border-left:3px solid #e9a83e;margin-top:22px;line-height:1.5}
-.cms-back{display:block;background:none;border:0;color:#777;padding:0 0 12px;font-size:13px}
-.cms-block{background:white;border:1px solid #e2e3e6;border-radius:6px;padding:24px;margin:20px 0}
-.cms-block h2{font:700 22px var(--serif);margin:0 0 20px;color:#202040}
-.cms-fieldset{border:1px solid #e6e6e8;padding:18px;margin:14px 0;border-radius:5px;min-width:0}
-.cms-fieldset legend{font:700 17px var(--serif);padding:0 8px;color:#202040}
-.cms-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
-.cms-field{display:flex;flex-direction:column;gap:7px;margin:10px 0;font-size:13px;font-weight:600;color:#333;min-width:0}
-.cms-field input,.cms-field textarea,.event-admin input,.event-admin textarea{width:100%;border:1px solid #d9dce1;border-radius:4px;background:#fff;padding:11px 12px;font:14px var(--sans);color:#222}
-.cms-field textarea{resize:vertical;line-height:1.5}
-.cms-field input:focus,.cms-field textarea:focus{outline:2px solid #c9000b33;border-color:var(--red)}
-.cms-upload{display:flex;align-items:center;gap:8px;color:var(--red);font-size:12px;font-weight:600;position:relative;border:1px dashed #d5d5d5;padding:10px;width:max-content;max-width:100%}
-.cms-upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.cms-image-preview{display:block;max-width:190px;max-height:110px;object-fit:cover;margin-top:5px;border:1px solid #ddd}
-.cms-array{border:1px solid #e6e6e8;border-radius:5px;padding:15px;margin:16px 0}
-.cms-array-head,.cms-array-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.cms-array-head h4{font:700 17px var(--serif);margin:0}
-.cms-array-head button,.cms-array-title button{display:inline-flex;gap:6px;align-items:center;background:#f4f1ef;border:1px solid #ddd;padding:8px 10px;font-size:12px}
-.cms-array-item{border-top:1px solid #eee;margin-top:12px;padding-top:12px}
-.cms-array-title{margin-bottom:6px;font-size:13px}
-.cms-bottom{display:flex;align-items:center;gap:15px;margin:24px 0}
-.cms-bottom>button:last-child{background:none;border:0;color:#555}
-.cms-event{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #eee}
-.cms-event p{font-size:13px;color:#666;margin:6px 0}
-.cms-event small{font-size:11px;color:#888}
-.cms-event button,.pending-card button{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #ddd;background:#fff;font-size:12px}
-.icon-danger{color:#b9000a!important}
-.cms-block h3{font:700 18px var(--serif);margin:25px 0 10px}
-.event-admin{max-width:700px;display:grid;gap:10px}
-.event-admin textarea{min-height:85px}
-.cms .pending-card{display:flex;align-items:center;gap:12px;border-bottom:1px solid #eee;padding:15px 0}
-.cms .pending-card>div{flex:1}
-.cms .pending-card p{font-size:13px;line-height:1.5}
-@media(max-width:800px){.cms{grid-template-columns:1fr}.cms-sidebar{min-height:0;padding:10px;display:flex;flex-direction:row;overflow-x:auto;align-items:center}.cms-logo{display:none}.cms-sidebar>button{white-space:nowrap;font-size:12px;padding:10px}.cms-sidebar .cms-logout{margin:0}.cms-main{padding:24px 14px}.cms-top{align-items:flex-start;flex-direction:column}.cms-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cms-fields{grid-template-columns:1fr}.cms-block{padding:16px}.cms-stats{grid-template-columns:1fr}}
-
-/* Painel editorial inspirado na experiência do WordPress */
-.admin-shell{min-height:100vh;background:#f0f0f1;color:#1d2327;font-family:Arial,Helvetica,sans-serif}
-.wp-admin{--wp-dark:#1d2327;--wp-dark-hover:#2c3338;--wp-blue:#2271b1;--wp-muted:#646970;min-height:100vh;background:#f0f0f1;display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:32px 1fr;font-family:Arial,Helvetica,sans-serif}
-.wp-admin .wp-adminbar{grid-column:1/-1;height:32px;background:#1d2327;color:#f0f0f1;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:12px;position:sticky;top:0;z-index:50}
-.wp-adminbar-brand{display:flex;align-items:center;gap:8px;font-weight:600}.wp-mark{width:20px;height:20px;border:1px solid #f0f0f1;border-radius:50%;display:inline-grid;place-items:center;font:700 13px Georgia}.wp-adminbar-label{color:#a7aaad;font-weight:400}.wp-admin .wp-adminbar button{border:0;background:transparent;color:#f0f0f1;font-size:12px;padding:6px 10px}.wp-admin .wp-adminbar button:hover{background:#3c434a}
-.wp-admin .cms-sidebar{grid-column:1;grid-row:2;background:#1d2327;color:#f0f0f1;min-height:calc(100vh - 32px);padding:14px 0 18px;gap:2px;position:sticky;top:32px;height:calc(100vh - 32px);overflow:auto}
-.wp-admin .cms-logo{font:700 14px/1.35 Arial,sans-serif;padding:8px 18px 18px;margin:0 0 12px;border-bottom:1px solid #3c434a;color:#fff}.wp-admin .cms-logo small{display:inline-block;margin-top:5px;color:#72aee6;font:600 10px Arial,sans-serif;letter-spacing:1.2px}
-.wp-menu-label{padding:10px 18px 5px;color:#a7aaad;font-size:9px;font-weight:700;letter-spacing:1.2px}.wp-tools-label{margin-top:22px}
-.wp-admin .cms-sidebar>button{border-radius:0;color:#c3c4c7;padding:10px 17px;font-size:13px;gap:11px;border-left:3px solid transparent}.wp-admin .cms-sidebar>button:hover{background:#2c3338;color:#72aee6}.wp-admin .cms-sidebar>button.selected{background:#2271b1;color:white;border-left-color:#72aee6}.wp-admin .cms-sidebar>button svg{width:17px;height:17px}.wp-admin .cms-sidebar .cms-logout{margin-top:auto;color:#f0b8b8}
-.wp-admin .cms-main{grid-column:2;grid-row:2;width:100%;max-width:none;margin:0;padding:34px clamp(22px,3vw,48px) 60px}.wp-admin .cms-top{align-items:center;margin:0 0 25px;padding-bottom:20px;border-bottom:1px solid #dcdcde}.wp-admin .cms-top h1{font:400 23px Arial,sans-serif;color:#1d2327;margin:7px 0}.wp-admin .cms-top p{font-size:13px;color:#646970}.wp-admin .eyebrow{color:#646970;font-size:10px;letter-spacing:1px}.wp-admin .red-btn{background:#2271b1;border-radius:3px;padding:9px 14px;font-size:13px;box-shadow:0 1px 0 #135e96}.wp-admin .red-btn:hover{background:#135e96;transform:none}
-.wp-welcome{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #c3c4c7;border-left:4px solid #2271b1;padding:18px 22px;margin:0 0 22px}.wp-welcome b{font-size:17px;font-weight:600}.wp-welcome p{font-size:13px;color:#646970;line-height:1.5;margin:6px 0 0}.wp-welcome>span{font-size:28px;color:#2271b1;padding:0 14px}
-.wp-admin .cms-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.wp-admin .cms-cards button{border:1px solid #c3c4c7;border-radius:0;min-height:120px;padding:18px;background:#fff;color:#2271b1;gap:10px}.wp-admin .cms-cards button:hover{border-color:#2271b1;box-shadow:0 1px 3px #00000012}.wp-admin .cms-cards button b{font:600 14px Arial,sans-serif;color:#1d2327}.wp-admin .cms-cards button span{font-size:12px;color:#646970}.wp-admin .cms-stats{margin-top:18px}.wp-admin .cms-stats article{border:1px solid #c3c4c7;border-radius:0;padding:17px}.wp-admin .cms-stats b{font-size:26px;color:#2271b1}.wp-admin .cms-stats span{color:#646970}.wp-admin .cms-tip{background:#fff;border:1px solid #c3c4c7;border-left:4px solid #dba617;color:#646970;padding:13px 16px}
-.wp-admin .cms-back{color:#2271b1;text-decoration:underline;font-size:12px}.wp-admin .cms-block{background:#fff;border:1px solid #c3c4c7;border-radius:0;padding:22px;margin:18px 0}.wp-admin .cms-block h2{font:600 18px Arial,sans-serif;color:#1d2327;margin-bottom:16px}.wp-admin .cms-block h3{font:600 15px Arial,sans-serif;color:#1d2327}.wp-admin .cms-fieldset{border:1px solid #dcdcde;border-radius:0}.wp-admin .cms-fieldset legend{font:600 14px Arial,sans-serif;color:#1d2327}.wp-admin .cms-field{font-size:12px;color:#1d2327}.wp-admin .cms-field input,.wp-admin .cms-field textarea,.wp-admin .event-admin input,.wp-admin .event-admin textarea{border:1px solid #8c8f94;border-radius:3px;padding:8px 10px;font:13px Arial,sans-serif}.wp-admin .cms-field input:focus,.wp-admin .cms-field textarea:focus{outline:1px solid #2271b1;border-color:#2271b1}.wp-admin .cms-array{border:1px solid #dcdcde;border-radius:0}.wp-admin .cms-array-head button,.wp-admin .cms-array-title button{border-radius:3px;background:#f6f7f7;border:1px solid #c3c4c7;color:#2271b1}.wp-admin .cms-upload{border-radius:3px;color:#2271b1}.wp-admin .cms-event button,.wp-admin .pending-card button{border-radius:3px;color:#2271b1}.wp-admin .cms-bottom{border-top:1px solid #dcdcde;padding-top:18px}.wp-admin .cms-bottom>button:last-child{color:#2271b1}
-.wp-section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.wp-section-heading h2{margin:5px 0!important;font:600 22px Arial,sans-serif!important}.wp-section-heading p{margin:0;color:#646970;font-size:13px}.wp-count{background:#e5f0fa;color:#135e96;border-radius:20px;padding:6px 11px;font-size:11px;font-weight:700;white-space:nowrap}
-.wp-login{min-height:100vh;background:#f0f0f1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px}.wp-login-brand{font:700 21px Georgia,serif;color:#1d2327;text-align:center;letter-spacing:.4px}.wp-login-brand span{display:block;font:700 10px Arial,sans-serif;letter-spacing:3px;color:#2271b1;margin-top:5px}.wp-login form{width:min(380px,100%);padding:28px 26px;background:#fff;border:1px solid #c3c4c7;box-shadow:0 1px 3px #00000012;gap:13px}.wp-login form>svg{color:#2271b1}.wp-login h1{font:500 21px Arial,sans-serif;margin:2px 0}.wp-login p{font-size:13px;line-height:1.5;color:#646970;margin:0 0 6px}.wp-login input{border:1px solid #8c8f94!important;border-radius:3px!important;padding:10px!important;margin:0!important;font-size:14px}.wp-login .red-btn{width:100%;border-radius:3px;background:#2271b1;padding:10px}.wp-login .red-btn:hover{background:#135e96}
-@media(max-width:850px){.wp-admin{grid-template-columns:1fr;grid-template-rows:32px auto 1fr}.wp-admin .cms-sidebar{grid-column:1;grid-row:2;position:static;height:auto;min-height:0;display:flex;flex-direction:row;overflow-x:auto;align-items:center;padding:5px 8px}.wp-admin .cms-logo,.wp-menu-label{display:none}.wp-admin .cms-sidebar>button{white-space:nowrap;padding:9px 11px;font-size:11px}.wp-admin .cms-sidebar .cms-logout{margin:0}.wp-admin .cms-main{grid-column:1;grid-row:3;padding:22px 14px 45px}.wp-admin .cms-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.wp-admin .cms-fields{grid-template-columns:1fr}.wp-admin .cms-top{align-items:flex-start;flex-direction:column}.wp-admin .cms-top .red-btn{align-self:flex-start}.wp-admin .cms-block{padding:15px}.wp-admin .cms-stats{grid-template-columns:1fr}.wp-admin .cms .pending-card{align-items:flex-start;flex-wrap:wrap}.wp-admin .wp-adminbar{padding:0 10px}.wp-adminbar-label{display:none}}
-@media(max-width:480px){.wp-admin .cms-cards{grid-template-columns:1fr 1fr;gap:8px}.wp-admin .cms-cards button{padding:13px;min-height:105px}.wp-admin .cms-cards button b{font-size:12px}.wp-admin .cms-cards button span{font-size:10px}.wp-welcome{padding:14px}.wp-welcome>span{display:none}.wp-section-heading{align-items:flex-start;flex-direction:column}.wp-admin .cms-event{align-items:flex-start;flex-wrap:wrap}}
-.wp-forgot{background:none;border:0;color:#2271b1;text-decoration:underline;font-size:12px;align-self:center;padding:5px}
-
-/* WordPress-inspired CMS improvements */
-.wp-adminbar-actions{display:flex;align-items:center;gap:6px}
-.wp-adminbar-actions button{cursor:pointer}
-.wp-admin .cms-main{min-width:0}
-.wp-admin .cms-event{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #dcdcde}
-.wp-admin .cms-event>img{width:76px;height:58px;object-fit:cover;border:1px solid #dcdcde}
-.cms-event-info{flex:1;min-width:0}
-.cms-event-info p{margin:5px 0;color:#646970;font-size:13px}
-.cms-event-info small{color:#646970;font-size:11px}
-.wp-section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
-.wp-section-heading h2{margin:0 0 5px!important}
-.wp-section-heading p{margin:0;color:#646970;font-size:13px}
-.wp-count{background:#f0f0f1;border:1px solid #dcdcde;padding:6px 10px;font-size:12px;color:#50575e}
-.cms-array-head small{display:block;color:#646970;font-size:11px;margin-top:4px}
-.cms-array-title button{display:inline-flex;align-items:center;gap:5px}
-.cms-color-input{display:flex;gap:9px;align-items:center}
-.cms-color-input input[type=color]{width:48px;height:38px;padding:3px;cursor:pointer}
-.cms-form-actions{display:flex;align-items:center;gap:12px;margin-top:10px}
-.cms-form-actions>button+button{border:1px solid #c3c4c7;background:#f6f7f7;border-radius:3px;padding:9px 13px;color:#2271b1}
-.event-admin label{display:flex;flex-direction:column;gap:7px;color:#1d2327;font-size:12px;font-weight:600}
-.wp-admin .event-admin textarea{min-height:85px;resize:vertical}
-.wp-admin .pending-card{align-items:flex-start}
-.wp-admin .pending-card>div{min-width:180px}
-.wp-admin .pending-card a{display:block;color:#2271b1;font-size:12px;margin-top:8px}
-.media-upload-box{position:relative;display:flex;align-items:center;gap:12px;padding:20px;border:2px dashed #c3c4c7;background:#f6f7f7;color:#2271b1;cursor:pointer;margin-bottom:22px}
-.media-upload-box span{color:#646970;font-size:12px}
-.media-upload-box input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-.media-library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.media-library-grid article{display:flex;flex-direction:column;gap:7px;border:1px solid #dcdcde;background:#fff;padding:8px;min-width:0}
-.media-library-grid img{width:100%;height:115px;object-fit:cover;background:#f0f0f1}
-.media-library-grid span{font-size:11px;color:#50575e;overflow-wrap:anywhere}
-.media-library-grid button{align-self:flex-start;border:1px solid #c3c4c7;background:#f6f7f7;padding:5px 8px;font-size:11px;color:#2271b1}
-.wp-back-site{display:block;text-align:center;color:#2271b1;font-size:12px;text-decoration:none;margin-top:4px}
-.wp-login .wp-forgot{border:0;background:none;color:#2271b1;font-size:12px;text-align:left;padding:4px 0;cursor:pointer}
-@media(max-width:850px){
- .wp-admin .cms-event{flex-wrap:wrap;align-items:flex-start}
- .wp-admin .cms-event-info{flex-basis:calc(100% - 100px)}
- .wp-admin .cms-event>button{margin-left:0}
- .wp-section-heading{align-items:flex-start;flex-direction:column}
- .cms-form-actions{flex-wrap:wrap}
-}
-.memory-edit-form{display:grid;gap:8px;margin-top:10px;max-width:520px}
-.memory-edit-form input,.memory-edit-form textarea{width:100%;border:1px solid #8c8f94;padding:8px;font:13px Arial,sans-serif}
-.memory-edit-form button{justify-self:start}
-.credits button{margin-left:12px;text-decoration:underline;cursor:pointer}
-.memory-grid img{display:block;width:100%;max-height:260px;object-fit:cover;margin-top:12px}
-.memory-grid audio{display:block;width:100%;margin-top:12px}
-
-
-
-/* Aplicação da marca oficial: PNG original presente em public/assets. */
-.official-logo-crop{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  isolation:isolate;
-}
-.official-logo-crop>img{
-  position:static;
-  display:block;
-  width:100%;
-  height:100%;
-  max-width:100%;
-  max-height:100%;
-  object-fit:contain;
-  object-position:center;
-  transform:none;
-}
-.brand.official-logo-crop{width:64px;height:64px;flex:0 0 64px}
-.big-logo.official-logo-crop{
-  width:min(100%,430px);
-  height:216px;
-  flex:0 0 auto;
-  border:0;
-  padding:0;
-}
-.wp-login-logo{width:126px;height:126px}
-.wp-adminbar-logo{width:27px;height:27px;flex:0 0 27px}
-.cms-logo-mark{width:88px;height:88px;flex:0 0 88px}
-@media(max-width:760px){
-  .brand.official-logo-crop{width:48px;height:48px;flex-basis:48px}
-  .big-logo.official-logo-crop{width:min(100%,360px);height:190px}
-}
-
-/* Nossa História — composição desktop Figma + sequência própria mobile */
-.history-section{padding-top:20px}
-.history-main-photo{position:relative;width:100%;margin:0}
-.history-main-photo .wide-photo{height:clamp(260px,28vw,390px);object-fit:cover;object-position:center}
-.history-ribbon{position:absolute;left:0;bottom:0;background:#e5e1df;padding:17px 32px;min-width:245px;max-width:80%;font:700 20px var(--serif);text-transform:uppercase;line-height:1.2}
-.history-copy{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5.5%;padding:26px 0;font-size:14px;line-height:1.6}
-.history-copy p{margin:0}
-.photo-story{grid-template-columns:minmax(0,65%) minmax(0,35%);gap:0;align-items:end}
-.photo-story img{width:100%;height:clamp(190px,20vw,270px);object-fit:cover;display:block}
-.photo-story p{align-self:end;margin:0;background:#e5e1df;padding:18px 16px;font-size:12px;line-height:1.4}
-.history-copy-bottom{padding-top:26px;padding-bottom:26px}
-.history-section>.red-band{margin:20px 0 28px;padding:17px 5%;font-size:14px;line-height:1.45}
-.cms-editor-help{font-size:13px;line-height:1.55;color:#646970;margin:-5px 0 18px}
-.cms-remove-image{display:block;margin-top:8px;border:1px solid #c3c4c7;background:#f6f7f7;color:#b32d2e;border-radius:3px;padding:7px 10px;font-size:12px}
-@media(max-width:760px){
- .history-section{padding:0 0 36px}
- .history-main-photo .wide-photo{height:auto;aspect-ratio:1.72/1;object-fit:cover}
- .history-ribbon{min-width:0;max-width:78%;padding:11px 18px;font-size:16px}
- .history-copy{display:grid;grid-template-columns:1fr;gap:17px;padding:19px 5%;font-size:14px;line-height:1.48}
- .photo-story{display:grid;grid-template-columns:1fr;gap:0;align-items:stretch;padding:0 5%}
- .photo-story img{width:100%;height:auto;aspect-ratio:1.9/1;object-fit:cover}
- .photo-story p{width:100%;margin:0;padding:10px 12px;font-size:11px;line-height:1.4;min-height:0}
- .history-copy-bottom{padding-top:18px;padding-bottom:20px}
- .history-section>.red-band{margin:0;padding:13px 5%;font-size:12px;line-height:1.4;width:100%;}
-}
-
-/* Ajuste de enquadramento da seção Nossa História para corresponder ao protótipo Figma */
-.history-main-photo .wide-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2.35 / 1;
-  object-fit: cover;
-  object-position: center 42%;
-}
-.photo-story img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2.4 / 1;
-  object-fit: cover;
-  object-position: center 38%;
-}
-@media (max-width: 760px) {
-  .history-main-photo .wide-photo {
-    aspect-ratio: 1.72 / 1;
-    object-position: center 40%;
-  }
-  .photo-story img {
-    aspect-ratio: 1.9 / 1;
-    object-position: center 38%;
-  }
-}
-
-/* Equipe, galeria e linha do tempo — composição editorial Figma */
-.team{grid-template-columns:minmax(0,35%) minmax(0,65%);gap:clamp(22px,3vw,42px);align-items:center}
-.team>img{width:100%;height:clamp(300px,31vw,430px);object-fit:cover;object-position:center}
-.team-content{min-width:0}
-.team h2{margin:0 0 34px}
-.people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 34px;font-size:15px}
-.people-grid p{margin:0}
-.section-heading{margin:44px 0 22px}
-.milestone-gallery{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:clamp(150px,17vw,230px) clamp(150px,17vw,230px);gap:8px;margin:0 0 30px}
-.milestone-gallery-item{min-width:0;min-height:0;overflow:hidden;background:#eee9e6}
-.milestone-gallery-item img{width:100%;height:100%;display:block;object-fit:cover}
-.milestone-gallery-placeholder{width:100%;height:100%;background:#eee9e6}
-.milestone-gallery-1{grid-column:1;grid-row:1}
-.milestone-gallery-2{grid-column:2;grid-row:1}
-.milestone-gallery-3{grid-column:1;grid-row:2}
-.milestone-gallery-4{grid-column:2;grid-row:2}
-.milestones{display:flex;flex-direction:column;gap:24px}
-.milestones article{display:grid;grid-template-columns:76px minmax(0,1fr);gap:20px;align-items:start;font-size:14px;line-height:1.55}
-.milestone-year{display:inline-block;background:var(--red);color:#fff;padding:5px 9px;font:700 13px var(--serif);text-align:center}
-.milestone-detail h3{font:700 17px var(--serif);margin:0 0 8px;text-transform:uppercase}
-.milestone-detail p{margin:0 0 8px}
-.milestone-detail ul{margin:8px 0 0;padding-left:19px}
-.red-band{width:100vw;max-width:100vw;position:relative;left:50%;transform:translateX(-50%);margin:28px 0;padding:20px max(5%,calc((100vw - 1320px)/2));}
-@media(max-width:760px){
- .team{grid-template-columns:minmax(0,1fr);gap:18px}
- .team>img{height:auto;aspect-ratio:1.12/1;object-fit:cover}
- .team h2{margin:0 0 16px;font-size:18px}
- .people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;font-size:12px;line-height:1.4}
- .section-heading{margin:30px 0 14px}
- .milestone-gallery{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,clamp(105px,34vw,170px));gap:5px;margin-bottom:22px}
- .milestones{gap:20px}
- .milestones article{grid-template-columns:52px minmax(0,1fr);gap:10px;font-size:13px}
- .milestone-year{font-size:11px;padding:5px 4px}
- .milestone-detail h3{font-size:14px}
- .red-band{width:100vw;max-width:100vw;padding:16px 5%;margin:20px 0;font-size:12px;line-height:1.45;white-space:normal}
-}
-
-/* Correção fiel da composição editorial de Equipe e Principais Marcos */
-.team {
-  display: grid;
-  grid-template-columns: minmax(0, 35%) minmax(0, 65%);
-  gap: clamp(22px, 3vw, 42px);
-  align-items: center;
-}
-.team > img {
-  width: 100%;
-  height: clamp(300px, 31vw, 430px);
-  object-fit: cover;
-  object-position: center;
-}
-.team-content { min-width: 0; }
-.people-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  font-size: 14px;
-  line-height: 1.45;
-}
-.people-grid p { margin: 0; }
-.people-grid b { color: var(--red); }
-.milestones {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-.milestones article {
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  gap: 22px;
-  align-items: start;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.milestone-year-wrap { display: flex; justify-content: flex-start; }
-.milestone-year {
-  display: inline-flex;
-  min-width: 76px;
-  min-height: 25px;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 9px;
-  background: var(--red);
-  color: #fff;
-  font: 700 13px var(--serif);
-  text-align: center;
-  line-height: 1.1;
-}
-.milestone-detail {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(20px, 4vw, 60px);
-  min-width: 0;
-}
-.milestone-copy h3 {
-  margin: 0 0 10px;
-  font: 700 17px var(--serif);
-  text-transform: uppercase;
-}
-.milestone-copy p { margin: 0; }
-.milestone-items {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 13px;
-  line-height: 1.45;
-}
-.milestone-items li { margin: 0 0 3px; }
-@media (max-width: 760px) {
-  .team {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-  .team > img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1.12 / 1;
-    object-fit: cover;
-  }
-  .team h2 { margin: 0 0 16px; font-size: 18px; }
-  .people-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    font-size: 11px;
-    line-height: 1.35;
-  }
-  .section-heading { margin: 30px 0 14px; }
-  .milestones { gap: 22px; }
-  .milestones article {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    font-size: 13px;
-    line-height: 1.5;
-  }
-  .milestone-year { min-width: 54px; min-height: 23px; font-size: 11px; }
-  .milestone-detail {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-  }
-  .milestone-copy h3 { font-size: 14px; margin-bottom: 6px; }
-  .milestone-items { font-size: 12px; padding-left: 17px; }
-}
-
-
-/* Página Sobre Nós — composição desktop conforme referência Figma.
-   Todas as regras ficam restritas a desktop (min-width:761px) para preservar o mobile. */
-@media (min-width: 761px) {
-  /* --w = largura útil do conteúdo (mesma regra do .section-pad) */
-  .team {
-    --w: min(1320px, 92vw);
-    display: grid;
-    grid-template-columns: 35% minmax(0, 1fr);
-    column-gap: 14px;
-    align-items: start;
-    margin-top: 34px;
-    margin-bottom: 0;
-  }
-  .team > img,
-  .team > .team-photo-placeholder {
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    max-height: none;
-    aspect-ratio: 350 / 522;
-    object-fit: cover;
-    background: #eee9e6;
-  }
-  .team-mobile-content { display: none !important; }
-  .team-desktop-content {
-    display: block !important;
-    min-width: 0;
-    padding: calc(var(--w) * .078) 0 0 clamp(4px, .6vw, 8px);
-  }
-  .team-desktop-content h2 {
-    margin: 0 0 calc(var(--w) * .066);
-    max-width: 12.5em;
-    font: 700 clamp(19px, 1.95vw, 26px)/1.2 var(--serif);
-    font-variant: small-caps;
-    text-transform: none;
-  }
-  .team-desktop-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 5%;
-    grid-auto-rows: minmax(calc(var(--w) * .16), auto);
-    row-gap: 0;
-  }
-  .team-person { min-width: 0; }
-  .team-person h3 {
-    margin: 0 0 calc(var(--w) * .0125);
-    color: var(--red);
-    font: 400 clamp(14px, 1.3vw, 17px)/1.25 var(--sans);
-  }
-  .team-person p {
-    margin: 0;
-    color: #111;
-    font: 400 clamp(12px, 1.1vw, 14.5px)/1.4 var(--sans);
-  }
-
-  .section-heading {
-    margin: 40px 0 22px;
-    font: 700 clamp(19px, 1.7vw, 23px)/1.2 var(--serif);
-    text-transform: uppercase;
-  }
-
-  /* Galeria assimétrica (PRINT 4): linha 1 = 453:313, linha 2 = 267:488 */
-  .milestone-gallery {
-    --w: min(1320px, 92vw);
-    display: grid;
-    grid-template-columns: repeat(100, minmax(0, 1fr));
-    grid-template-rows: calc(var(--w) * .351) calc(var(--w) * .46);
-    row-gap: calc(var(--w) * .022);
-    column-gap: 0;
-    margin: 0 0 44px;
-  }
-  .milestone-gallery-1 { grid-column: 1 / 58;  grid-row: 1; }
-  .milestone-gallery-2 { grid-column: 61 / 101; grid-row: 1; }
-  .milestone-gallery-3 { grid-column: 1 / 35;  grid-row: 2; }
-  .milestone-gallery-4 { grid-column: 38 / 101; grid-row: 2; }
-  .milestone-gallery-item { position: relative; min-width: 0; min-height: 0; background: #eee9e6; overflow: hidden; }
-  .milestone-gallery-item img,
-  .milestone-gallery-placeholder {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* Linha do tempo (PRINTS 5 e 6): faixa do ano, título, depois texto | lista */
-  .milestones-desktop {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(20px, 2vw, 28px);
-    margin-bottom: 20px;
-  }
-  .milestones-desktop .milestone-block {
-    display: block;
-    font: 400 clamp(13px, 1.05vw, 14.5px)/1.45 var(--sans);
-  }
-  .milestones-desktop .milestone-year-wrap { display: block; padding: 0; }
-  .milestones-desktop .milestone-year {
-    display: inline-block;
-    width: auto;
-    min-width: 92px;
-    min-height: 0;
-    padding: 3px 16px 4px;
-    background: var(--red);
-    color: #fff;
-    text-align: center;
-    font: 700 clamp(17px, 1.5vw, 21px)/1.2 var(--serif);
-  }
-  .milestones-desktop .milestone-content {
-    min-width: 0;
-    padding-left: clamp(20px, 2.4vw, 36px);
-  }
-  .milestones-desktop .milestone-content > h3 {
-    margin: clamp(14px, 1.4vw, 20px) 0 clamp(16px, 1.6vw, 24px);
-    font: 700 clamp(16px, 1.45vw, 20px)/1.2 var(--serif);
-    font-variant: small-caps;
-    text-transform: none;
-  }
-  .milestones-desktop .milestone-two-columns {
-    display: grid;
-    grid-template-columns: 45fr 49fr;
-    column-gap: 6%;
-    align-items: start;
-  }
-  .milestones-desktop .milestone-two-columns > p,
-  .milestones-desktop .milestone-intro-full { margin: 0; }
-  .milestones-desktop .milestone-intro-full { margin-bottom: 14px; }
-  .milestones-desktop .milestone-two-columns > ul {
-    margin: 0;
-    padding-left: 16px;
-    list-style: disc;
-  }
-  .milestones-desktop .milestone-two-columns > ul li { margin: 0; padding-left: 2px; }
-  .milestones-desktop .milestone-columns {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: clamp(20px, 2.6vw, 38px);
-    align-items: start;
-  }
-  .milestones-desktop .milestone-columns p { margin: 0; text-align: center; }
-}
-
-/* Variação exclusiva para separar a composição desktop sem alterar o fluxo mobile atual. */
-@media (min-width: 761px) {
-  .team-desktop-content { display: block !important; }
-  .milestones-desktop { display: flex !important; }
-}
-
-.cms-array-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.cms-array-actions button{font-size:12px;padding:5px 8px}
-.cms-array-actions button:disabled{opacity:.35;cursor:not-allowed}
-
-@media (min-width: 761px) {
-  .team-mobile-photo { display: none !important; }
-  .team-desktop-photo { display: block !important; }
-}
-
-/* Painel — blocos por ano da linha do tempo */
-.cms-year{border:1px solid #dcdcde;background:#fff;margin:0 0 10px;border-radius:4px}
-.cms-year>summary{cursor:pointer;padding:12px 14px;font-weight:700;background:#f6f7f7}
-.cms-year[open]>summary{border-bottom:1px solid #dcdcde}
-.cms-year-body{padding:14px;display:grid;gap:14px}
-.cms-array-item>textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid #8c8f94;border-radius:4px}
-
-/* ===== MOBILE — Equipe, Galeria e Linha do tempo (referência Figma) =====
-   Usa os MESMOS dados do desktop (teamDesktop, milestoneGallery, milestonesDesktop).
-   Regras restritas a até 760px; o desktop não é afetado. */
-@media (max-width: 760px) {
-  .history-section { --m: 6%; --wm: calc(100vw * .88); }
-
-  /* Equipe */
-  .history-section > .team {
-    display: block;
-    margin: 30px var(--m) 0;
-  }
-  .history-section > .team > .team-desktop-photo,
-  .history-section > .team > img.team-desktop-photo {
-    display: block !important;
-    width: 53%;
-    height: auto;
-    aspect-ratio: 156 / 239;
-    margin: 0 auto;
-    object-fit: cover;
-    background: #eee9e6;
-  }
-  .team-desktop-content { display: block !important; padding: 0; }
-  .team-desktop-content h2 {
-    order: -1;
-    margin: 0 0 16px;
-    max-width: none;
-    text-align: center;
-    font: 700 clamp(15px, 4.6vw, 19px)/1.2 var(--serif);
-    text-transform: uppercase;
-    font-variant: normal;
-  }
-  /* título acima da foto */
-  .history-section > .team { display: flex; flex-direction: column; }
-  .history-section > .team > .team-desktop-content { display: contents !important; }
-  .history-section > .team > .team-desktop-content > h2 { order: 0; }
-  .history-section > .team > .team-desktop-photo { order: 1; }
-  .history-section > .team > .team-desktop-content > .team-desktop-grid { order: 2; }
-  .team-desktop-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 4%;
-    row-gap: 26px;
-    grid-auto-rows: auto;
-    margin-top: 22px;
-  }
-  .team-person h3 {
-    margin: 0 0 6px;
-    color: var(--red);
-    font: 400 clamp(10px, 2.9vw, 12px)/1.25 var(--sans);
-    overflow-wrap: anywhere;
-  }
-  .team-person p {
-    margin: 0;
-    color: #111;
-    font: 400 clamp(9.5px, 2.7vw, 11.5px)/1.4 var(--sans);
-    overflow-wrap: break-word;
-  }
-
-  /* Principais marcos — título */
-  .history-section > .section-heading {
-    margin: 40px var(--m) 14px;
-    font: 700 clamp(16px, 4.8vw, 20px)/1.2 var(--serif);
-    text-transform: uppercase;
-    text-align: left;
-  }
-
-  /* Galeria assimétrica: linha 1 = 57/40, linha 2 = 34/63 (mesmas proporções do desktop) */
-  .milestone-gallery {
-    --w: var(--wm);
-    display: grid;
-    grid-template-columns: repeat(100, minmax(0, 1fr));
-    grid-template-rows: calc(var(--w) * .351) calc(var(--w) * .46);
-    row-gap: calc(var(--w) * .022);
-    column-gap: 0;
-    margin: 0 var(--m) 34px;
-  }
-  .milestone-gallery-1 { grid-column: 1 / 58;  grid-row: 1; }
-  .milestone-gallery-2 { grid-column: 61 / 101; grid-row: 1; }
-  .milestone-gallery-3 { grid-column: 1 / 35;  grid-row: 2; }
-  .milestone-gallery-4 { grid-column: 38 / 101; grid-row: 2; }
-  .milestone-gallery-item { position: relative; min-width: 0; min-height: 0; background: #eee9e6; overflow: hidden; }
-  .milestone-gallery-item img,
-  .milestone-gallery-placeholder {
-    position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover;
-  }
-
-  /* Linha do tempo: tudo em uma coluna */
-  .milestones-desktop {
-    display: flex !important;
-    flex-direction: column;
-    gap: 22px;
-    margin: 0 var(--m) 0;
-  }
-  .milestones-desktop .milestone-block {
-    display: block;
-    font: 400 13px/1.5 var(--sans);
-  }
-  .milestones-desktop .milestone-year-wrap { display: block; padding: 0; }
-  .milestones-desktop .milestone-year {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    padding: 2px 0 2px 8px;
-    background: var(--red);
-    color: #fff;
-    text-align: left;
-    font: 700 12px/1.3 var(--serif);
-  }
-  .milestones-desktop .milestone-content { padding: 0; min-width: 0; }
-  .milestones-desktop .milestone-content > h3 {
-    margin: 14px 0 12px;
-    font: 700 15px/1.25 var(--serif);
-    font-variant: small-caps;
-    text-transform: none;
-  }
-  .milestones-desktop .milestone-two-columns {
-    display: block;
-  }
-  .milestones-desktop .milestone-two-columns > p,
-  .milestones-desktop .milestone-intro-full { margin: 0 0 12px; }
-  .milestones-desktop .milestone-two-columns > ul {
-    margin: 0;
-    padding-left: 22px;
-    list-style: disc;
-  }
-  .milestones-desktop .milestone-two-columns > ul li { margin: 0; padding-left: 2px; }
-  .milestones-desktop .milestone-columns {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .milestones-desktop .milestone-columns p { margin: 0; text-align: left; }
-}
-
-/* Hero da página inicial em tela cheia (primeira tela = apresentação institucional) */
-:root{--header-h:82px}
-.home-hero{min-height:calc(100vh - var(--header-h));min-height:calc(100svh - var(--header-h))}
-.home-hero .home-building{min-height:0}
-#historia{scroll-margin-top:var(--header-h)}
-@media(max-width:760px){
-  :root{--header-h:68px}
-  .home-hero{grid-template-columns:1fr;grid-template-rows:minmax(150px,1fr) auto;min-height:calc(100vh - var(--header-h));min-height:calc(100svh - var(--header-h))}
-  .home-hero .home-building{grid-row:1;min-height:0;background-position:center 40%}
-  .home-hero .home-intro{grid-row:2;padding:clamp(18px,3.4svh,34px) 10% clamp(22px,4svh,40px)}
-  .home-hero .big-logo.official-logo-crop{width:min(100%,360px);height:clamp(110px,21svh,190px)}
-  .home-hero .home-intro p{margin:clamp(12px,2.2svh,22px) 0;font-size:clamp(13.5px,2svh,15px)}
-}
-
-/* Selo oficial de Ponto de Cultura no rodapé (PNG original) */
-.footer>.seal{width:auto;height:auto;border:0;border-radius:0;background:none;margin:0;padding:0 0 0 20px;align-items:flex-end;justify-content:center}
-.footer>.seal img{display:block;width:100px;max-width:100%;height:auto}
-@media(max-width:760px){.footer>.seal{padding-left:4px}.footer>.seal img{width:96px}}
-
-/* Ajustes pontuais da linha do tempo: divisores e alinhamento dos textos de 2021 */
-.milestones-desktop {
-  gap: 48px;
-}
-.milestones-desktop .milestone-block {
-  position: relative;
-}
-.milestones-desktop .milestone-block:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -24px;
-  width: 100%;
-  height: 0;
-  min-height: 0;
-  border: 0;
-  border-top: 1px solid #000000;
-  background: transparent;
-  box-shadow: none;
-  transform: none;
-}
-.milestones-desktop .milestone-block:first-child .milestone-columns p {
-  text-align: left;
-}
-
-/* Ajustes exclusivos para a linha do tempo no mobile */
-@media (max-width: 760px) {
-  .milestones-desktop {
-    gap: 32px; /* 16px acima e abaixo de cada divisor */
-  }
-
-  .milestones-desktop .milestone-year {
-    display: inline-block;
-    width: max-content;
-    min-width: 0;
-    padding: 2px 8px;
-  }
-
-  .milestones-desktop .milestone-block:not(:last-child)::after {
-    bottom: -16px;
-  }
-}
-
-
-/* Rodapé: redes sociais oficiais */
-.footer-socials {
-  align-items: flex-start;
-  gap: 8px;
-}
-.footer-socials a {
-  min-height: 22px;
-  gap: 10px;
-}
-.footer-socials a svg {
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-}
-
-/* Composição do rodapé mobile conforme referência do Figma */
-@media (max-width: 760px) {
-  .footer {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 18px 13% 16px;
-    width: 100%;
-    box-sizing: border-box;
-  }
-  .footer > div {
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    box-sizing: border-box;
-    border-right: 0;
-    border-bottom: 1px solid rgba(255,255,255,.85);
-    padding: 14px 0 16px;
-    margin: 0;
-    align-items: flex-start;
-  }
-  .footer > .footer-contact {
-    padding-top: 0;
-  }
-  .footer > .footer-address p {
-    align-items: flex-start;
-  }
-  .footer > .footer-socials {
-    align-items: stretch;
-    gap: 0;
-    padding: 8px 0 12px;
-  }
-  .footer-socials a {
-    justify-content: center;
-    min-height: 42px;
-    margin: 0;
-    gap: 10px;
-    font-size: 14px;
-  }
-  .footer-socials a svg {
-    width: 22px;
-    height: 22px;
-    flex-basis: 22px;
-  }
-  .footer > .seal {
-    border: 0;
-    padding: 18px 0 0;
-    align-items: center;
-    justify-content: center !important;
-  }
-  .footer > .seal img {
-    width: 76px;
-    max-width: 100%;
-    height: auto;
-  }
-}
-
-
-/* Correcoes exclusivas do rodape mobile: divisor visivel antes das redes e alinhamento a esquerda */
-@media (max-width: 760px) {
-  /* Linha horizontal imediatamente acima do Instagram, abaixo do endereco. */
-  .footer > div.footer-socials {
-    border-top: 1px solid rgba(255,255,255,.85);
-    padding-top: 14px;
-    align-items: flex-start;
-  }
-
-  .footer > .footer-socials a {
-    justify-content: flex-start;
-  }
-}
-
-/* Acervo — composição alinhada aos layouts desktop e mobile do Figma.
-   O mural/hero existente permanece intocado. */
-.acervo-section{padding-top:36px}
-.acervo-section>.lead{font-size:16px;line-height:1.5;margin:0 0 28px;max-width:none}
-.collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5.5%;row-gap:44px;align-items:start}
-.collection-card{display:block;min-width:0;position:relative}
-.collection-visual{height:300px;position:relative;width:100%;display:flex;align-items:flex-end}
-.collection-photo-placeholder{width:50%;height:100%;background:transparent;flex:0 0 50%}
-.caption-card{position:absolute;right:0;bottom:0;width:50%;min-height:108px;box-sizing:border-box;background:#e5e1df;padding:18px 16px;display:flex;flex-direction:column;justify-content:center;gap:5px}
-.caption-card b{font-size:15px;line-height:1.25;font-weight:700;color:#171515}
-.caption-card span{font-size:13px;line-height:1.35;color:var(--red)}
-.collection-card>p{font-size:13px;line-height:1.55;margin:12px 0 0;max-width:100%;white-space:pre-line}
-@media(max-width:760px){
- .acervo-section{padding:18px 5% 36px}
- .acervo-section>.lead{font-size:clamp(16px,4.2vw,20px);line-height:1.5;margin:0 0 30px}
- .collection-grid{grid-template-columns:minmax(0,1fr);gap:42px}
- .collection-card{width:100%}
- .collection-visual{height:245px}
- .collection-photo-placeholder{width:50%;flex-basis:50%}
- .caption-card{width:50%;min-height:0;padding:13px 12px;gap:4px}
- .caption-card b{font-size:15px;line-height:1.3}
- .caption-card span{font-size:13px;line-height:1.35}
- .collection-card>p{font-size:14px;line-height:1.55;margin-top:12px;white-space:pre-line}
-}
-
-
-/* ACERVO — estrutura e alinhamento padronizados (desktop e mobile) */
-.acervo-section .collection-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  column-gap:24px;
-  row-gap:24px;
-  align-items:start;
-}
-.acervo-section .collection-card{
-  display:block;
-  position:relative;
-  min-width:0;
-}
-.acervo-section .collection-visual{
-  display:grid;
-  grid-template-columns:49% 51%;
-  align-items:end;
-  width:100%;
-  height:298px;
-  position:relative;
-  overflow:hidden;
-}
-.acervo-section .collection-photo,
-.acervo-section .collection-photo-placeholder{
-  display:block;
-  width:100%;
-  height:298px;
-  min-width:0;
-  min-height:0;
-  margin:0;
-  object-fit:contain;
-  object-position:center center;
-  background:transparent;
-}
-.acervo-section .collection-photo-placeholder{
-  background:transparent;
-}
-.acervo-section .caption-card{
-  position:static;
-  align-self:end;
-  width:100%;
-  height:108px;
-  min-height:108px;
-  margin:0;
-  padding:14px 12px;
-  box-sizing:border-box;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:4px;
-  background:#e2dfe0;
-}
-.acervo-section .collection-card>p{
-  margin:11px 0 0;
-  max-width:100%;
-  white-space:pre-line;
-  font-size:13px;
-  line-height:1.35;
-}
-@media(max-width:760px){
-  .acervo-section .collection-grid{
-    grid-template-columns:minmax(0,1fr);
-    column-gap:0;
-    row-gap:24px;
-  }
-  .acervo-section .collection-visual{
-    grid-template-columns:46% 54%;
-    height:245px;
-  }
-  .acervo-section .collection-photo,
-  .acervo-section .collection-photo-placeholder{
-    width:100%;
-    height:245px;
-  }
-  .acervo-section .caption-card{
-    width:100%;
-    height:auto;
-    min-height:92px;
-    padding:10px 11px;
-  }
-  .acervo-section .collection-card>p{
-    margin-top:10px;
-    font-size:14px;
-    line-height:1.35;
-  }
-}
-
-
-/* ACERVO — correção visual final: foto e legenda compartilham a mesma base */
-.acervo-section .collection-grid{
-  display:grid !important;
-  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  column-gap:24px !important;
-  row-gap:24px !important;
-  align-items:start !important;
-}
-.acervo-section .collection-card{
-  display:block !important;
-  min-width:0 !important;
-}
-.acervo-section .collection-visual{
-  display:flex !important;
-  flex-flow:row nowrap !important;
-  align-items:flex-end !important;
-  justify-content:flex-start !important;
-  gap:0 !important;
-  width:100% !important;
-  height:298px !important;
-  min-height:298px !important;
-  overflow:hidden !important;
-}
-.acervo-section .collection-visual > .collection-photo,
-.acervo-section .collection-visual > .collection-photo-placeholder{
-  position:static !important;
-  display:block !important;
-  flex:0 0 49% !important;
-  width:49% !important;
-  max-width:49% !important;
-  height:298px !important;
-  min-height:298px !important;
-  margin:0 !important;
-  object-fit:cover !important;
-  object-position:center center !important;
-  background:#e2dfe0 !important;
-}
-.acervo-section .collection-visual > .caption-card{
-  position:static !important;
-  flex:0 0 51% !important;
-  width:51% !important;
-  max-width:51% !important;
-  height:108px !important;
-  min-height:108px !important;
-  margin:0 !important;
-  box-sizing:border-box !important;
-  align-self:flex-end !important;
-}
-.acervo-section .collection-card > p{
-  margin:11px 0 0 !important;
-}
-@media(max-width:760px){
-  .acervo-section .collection-grid{
-    grid-template-columns:minmax(0,1fr) !important;
-    row-gap:24px !important;
-  }
-  .acervo-section .collection-visual{
-    height:245px !important;
-    min-height:245px !important;
-  }
-  .acervo-section .collection-visual > .collection-photo,
-  .acervo-section .collection-visual > .collection-photo-placeholder{
-    flex-basis:46% !important;
-    width:46% !important;
-    max-width:46% !important;
-    height:245px !important;
-    min-height:245px !important;
-    object-fit:cover !important;
-  }
-  .acervo-section .collection-visual > .caption-card{
-    flex-basis:54% !important;
-    width:54% !important;
-    max-width:54% !important;
-    height:auto !important;
-    min-height:92px !important;
-  }
-}
-
-/* Fundo configurável somente na área do formulário de Memórias */
-.memory-wrap{position:relative;isolation:isolate;overflow:hidden}
-.memory-wrap::before{
- content:"";position:absolute;inset:0;z-index:-1;
- background-image:var(--memory-bg-image,none);
- background-position:var(--memory-bg-position,center);
- background-size:var(--memory-bg-fit,cover);
- background-repeat:no-repeat;
- transform:scale(var(--memory-bg-zoom,1));
- transform-origin:center;pointer-events:none;
-}
-.memory-bg-admin{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(220px,.7fr);gap:20px;align-items:start;margin:18px 0 28px}
-.memory-bg-preview{min-height:180px;background:#f2efed;border:1px solid #ddd;display:grid;place-items:center;overflow:hidden}
-.memory-bg-preview img{display:block;width:100%;max-height:340px;object-fit:contain}
-.memory-bg-empty{padding:28px;text-align:center;color:#666;font-size:14px}
-.memory-bg-actions{display:grid;gap:12px}
-.memory-bg-controls{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin:24px 0}
-.memory-bg-controls h3{grid-column:1/-1;font:700 17px var(--serif);margin:12px 0 0}
-.memory-bg-controls label{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:14px}
-.memory-bg-controls output{font-size:12px;color:#777}
-.memory-bg-controls input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--red)}
-.memory-bg-controls select{grid-column:1/-1;width:100%;padding:10px;border:1px solid #ddd;background:#fff}
-@media(max-width:760px){
- .memory-wrap::before{background-position:var(--memory-bg-mobile-position,var(--memory-bg-position,center));background-size:var(--memory-bg-mobile-fit,var(--memory-bg-fit,cover));transform:scale(var(--memory-bg-mobile-zoom,var(--memory-bg-zoom,1)))}
- .memory-bg-admin,.memory-bg-controls{grid-template-columns:1fr}
- .memory-bg-controls h3{grid-column:1}
-}
-
-
-/* MEMÓRIAS — composição conforme referência visual enviada */
-.memory-wrap{
-  min-height:calc(100vh - 82px);
-  box-sizing:border-box;
-  padding:13px 0 12px !important;
-  display:flex;
-  align-items:flex-start;
-  justify-content:center;
-  background:#42c5c9 url('/assets/fundo-memorias.jpg') center center/cover no-repeat !important;
-}
-.memory-wrap::before{
-  background-image:var(--memory-bg-image,none);
-  background-position:var(--memory-bg-position,center);
-  background-size:var(--memory-bg-fit,cover);
-  transform:scale(var(--memory-bg-zoom,1));
-}
-.memory-form{
-  width:65vw;
-  max-width:900px;
-  min-width:540px;
-  box-sizing:border-box;
-  margin:0 auto !important;
-  padding:17px 19px 16px !important;
-  background:#f0f2f1 !important;
-  box-shadow:none !important;
-  color:#111;
-}
-.memory-form h1{
-  margin:0 0 17px !important;
-  text-align:center;
-  font-family:Georgia,'Times New Roman',serif;
-  font-variant:small-caps;
-  font-size:19px;
-  line-height:1.25;
-  font-weight:700;
-}
-.memory-form .form-intro{
-  max-width:420px;
-  margin:0 auto 19px !important;
-  text-align:center;
-  font-size:11px;
-  line-height:1.25;
-}
-.memory-form label{
-  display:block;
-  margin:0;
-  font-size:10px;
-  line-height:1.2;
-  font-weight:500;
-}
-.memory-form .form-row{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
-  margin-bottom:15px;
-}
-.memory-form input:not([type="file"]):not([type="range"]),
-.memory-form select,
-.memory-form textarea{
-  display:block;
-  width:100%;
-  min-width:0;
-  box-sizing:border-box;
-  margin-top:4px;
-  padding:0 7px;
-  border:0;
-  border-radius:0;
-  background:#fff;
-  color:#222;
-  font-family:inherit;
-  font-size:9px;
-  outline-offset:2px;
-}
-.memory-form .form-row input{
-  height:38px;
-}
-.memory-type-field{
-  min-width:0;
-  padding:0;
-  margin:0 0 14px;
-  border:0;
-}
-.memory-type-field legend{
-  padding:0;
-  margin:0 0 6px;
-  font-size:10px;
-  line-height:1.2;
-}
-.memory-form .type-options{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:13px;
-}
-.memory-form .memory-type-card{
-  min-width:0;
-  height:78px;
-  margin:0;
-  padding:8px;
-  border:0;
-  border-radius:0;
-  background:#fff;
-  color:#111;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:1px;
-  text-align:center;
-  font-family:inherit;
-  cursor:pointer;
-}
-.memory-form .memory-type-card strong{
-  font-size:10px;
-  line-height:1.25;
-  font-weight:500;
-}
-.memory-form .memory-type-card span{
-  color:#777;
-  font-size:9px;
-  line-height:1.2;
-}
-.memory-form .memory-type-card.selected{
-  outline:0;
-  background:#fff;
-  box-shadow:inset 0 0 0 1px #e7e7e7;
-}
-.memory-form .memory-body-label{
-  margin-bottom:13px;
-}
-.memory-form textarea{
-  min-height:88px;
-  height:88px;
-  padding:9px 8px;
-  resize:vertical;
-  line-height:1.35;
-}
-.memory-form .memory-upload-label{
-  margin:0;
-}
-.memory-form .memory-upload-label small{
-  display:block;
-  color:#777;
-  font-size:9px;
-  line-height:1.3;
-}
-.memory-form .filebox{
-  height:136px;
-  box-sizing:border-box;
-  position:relative;
-  display:block;
-  margin-top:5px;
-  padding:12px 8px;
-  background:#fff;
-  color:#777;
-  font-size:9px;
-  line-height:1.35;
-}
-.memory-form .filebox svg{display:none}
-.memory-form .filebox input[type="file"]{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  opacity:0;
-  cursor:pointer;
-}
-.memory-form .submit-btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:171px;
-  min-width:0;
-  height:42px;
-  margin:14px 0 0 auto !important;
-  padding:0 12px;
-  border:0;
-  border-radius:0;
-  background:#d00008;
-  color:#fff;
-  font-size:11px;
-  font-weight:700;
-}
-@media(max-width:760px){
-  .memory-wrap{
-    min-height:calc(100vh - 70px);
-    padding:12px 0 18px !important;
-    background-position:center center !important;
-  }
-  .memory-form{
-    width:92vw;
-    min-width:0;
-    max-width:560px;
-    padding:18px 15px 16px !important;
-  }
-  .memory-form h1{font-size:18px;margin-bottom:14px !important}
-  .memory-form .form-intro{font-size:11px;margin-bottom:17px !important}
-  .memory-form .form-row{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}
-  .memory-form .type-options{gap:7px}
-  .memory-form .memory-type-card{height:72px;padding:5px}
-  .memory-form .memory-type-card strong{font-size:9px}
-  .memory-form .memory-type-card span{font-size:8px}
-  .memory-form textarea{height:90px;min-height:90px}
-  .memory-form .filebox{height:118px}
-  .memory-form .submit-btn{width:171px;height:42px}
-}
-@media(max-width:390px){
-  .memory-form{width:94vw;padding:16px 12px !important}
-  .memory-form .form-row{grid-template-columns:1fr;gap:10px}
-  .memory-form .memory-type-card{height:68px}
-}
-
-
-/* Projetos Especiais — composição conforme Figma (desktop e mobile) */
-.projects-hero{
-  position:relative;display:block;
-  height:clamp(220px,34vw,480px);min-height:0;
-  background:#e6ed8c center/cover no-repeat;background-image:none;
-}
-.projects-hero-title{
-  position:absolute;left:0;bottom:0;
-  background:#e3dee2;color:#171515;
-  padding:13px 30px 13px calc(max(4%,(100% - 1320px)/2) + 1.4%);
-  font:700 clamp(17px,1.7vw,24px)/1.2 var(--serif);text-transform:uppercase;
-}
-.projects-content{width:100%;margin:0;padding:26px 0 0;min-width:0}
-.special-project{min-width:0;margin:0 0 30px}
-.special-wrap{width:min(1320px,92%);margin:0 auto;min-width:0}
-.special-project>.special-wrap>h2{
-  font:700 20px/1.25 var(--serif);text-transform:uppercase;
-  margin:0 0 14px;padding-left:3.2%;
-}
-.special-project-subtitle{
-  font:400 14px/1.35 var(--serif);text-transform:uppercase;
-  margin:-6px 0 14px;padding-left:3.2%;
-}
-.special-gallery{--special-gap:10px;width:min(83%,1000px);margin:0 0 18px;display:flex;flex-direction:column;gap:var(--special-gap)}
-.special-row{display:flex;align-items:flex-start;gap:var(--special-gap);width:100%;min-width:0}
-.special-gallery-slot{margin:0;min-width:0}
-.special-gallery-slot img{display:block;width:100%;height:auto}
-.special-project-copy{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3%;
-  padding:0 3.2%;font-size:14px;line-height:1.5;color:#171515;
-}
-.special-project-copy p{margin:0;white-space:pre-line}
-.special-project-copy p+p,.special-project-copy p+ul,.special-project-copy ul+p{margin-top:17px}
-.special-project-copy ul{margin:0;padding-left:20px;list-style:disc}
-.special-project-copy li{margin:0}
-.special-project-copy>div{min-width:0}
-.special-project-copy>div> :last-child{margin-bottom:0}
-.special-project-details-title{font:700 16px/1.3 var(--serif);text-transform:uppercase;margin:0 0 6px}
-.special-project-banner{
-  margin:26px 0 0;padding:12px 4%;background:#c9000b;color:#fff;
-  text-align:center;font:700 13px/1.3 var(--serif);text-transform:uppercase;
-}
-.special-project:last-child{margin-bottom:0}
-.projects-content+.support{margin-top:40px}
-@media(max-width:760px){
-  .projects-hero{height:42vw;min-height:150px}
-  .projects-hero-title{font-size:16px;padding:7px 4% 7px 4%}
-  .projects-content{padding:18px 0 0}
-  .special-wrap{width:100%}
-  .special-project{margin-bottom:22px}
-  .special-project>.special-wrap>h2{font-size:16px;padding:0 4%;margin-bottom:12px}
-  .special-project-subtitle{font-size:12px;padding:0 4%;margin:-4px 0 12px}
-  .special-gallery{--special-gap:6px;width:92%;margin-bottom:16px}
-  .special-project-copy{grid-template-columns:minmax(0,1fr);row-gap:12px;padding:0 5%;font-size:14px;line-height:1.5}
-  .special-project-details-title{font-size:14px}
-  .special-project-banner{margin-top:18px;padding:10px 5%;font-size:12px}
-}
-
-/* Painel — Projetos Especiais */
-.cms-project{border:1px solid #dcdcde;background:#fff;margin:0 0 10px;border-radius:4px}
-.cms-project.dragging{opacity:.5}
-.cms-project-head{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f6f7f7;flex-wrap:wrap}
-.cms-project.open .cms-project-head{border-bottom:1px solid #dcdcde}
-.cms-drag{cursor:grab;font-size:20px;color:#787c82;user-select:none}
-.cms-project-title{flex:1;min-width:180px;text-align:left;background:none;border:0;cursor:pointer;display:grid;gap:2px;padding:0;font:inherit}
-.cms-project-title small{color:#646970}
-.cms-project-body{padding:14px;display:grid;gap:16px}
-.cms-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.cms-thumb{border:1px solid #dcdcde;padding:8px;display:grid;gap:6px;background:#fafafa;cursor:grab}
-.cms-thumb.dragging{opacity:.4}
-.cms-thumb-img{height:120px;display:flex;align-items:center;justify-content:center;background:#eee;overflow:hidden}
-.cms-thumb-img img{max-width:100%;max-height:100%;object-fit:contain}
-.cms-thumb input:not([type=file]){width:100%;box-sizing:border-box;padding:5px;font-size:12px}
-.cms-thumb-actions{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-.cms-thumb-actions .cms-upload{padding:4px 8px;font-size:12px}
-.cms-upload-inline{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
-.cms-thumbs{margin-top:10px}
-
-/* ===== DESKTOP APENAS (min-width:761px) — ajustes de alinhamento e tamanho =====
-   1) Sobre Nós · Principais Marcos: imagens com o mesmo tamanho das de Projetos Especiais
-      (largura da galeria = min(83%,1000px) e altura = 42% dessa largura, igual a .special-gallery).
-   2) Projetos Especiais: títulos e textos começam na mesma margem esquerda das imagens,
-      como na página Sobre Nós. O mobile (max-width:760px) não é afetado. */
-@media (min-width: 761px) {
-  .milestone-gallery {
-    width: min(83%, 1000px);
-    grid-template-rows: auto auto;
-    row-gap: 10px;
-  }
-  .milestone-gallery-1 { aspect-ratio: 57 / 42; }
-  .milestone-gallery-2 { aspect-ratio: 40 / 42; }
-  .milestone-gallery-3 { aspect-ratio: 34 / 42; }
-  .milestone-gallery-4 { aspect-ratio: 63 / 42; }
-
-  .special-project > .special-wrap > h2,
-  .special-project-subtitle { padding-left: 0; }
-  .special-project-copy { padding: 0; column-gap: 5.5%; }
-}
-
-/* ===== MOBILE APENAS (max-width:760px) — Sobre Nós: fotografias rentes à borda esquerda =====
-   Mesma lógica de Projetos Especiais: a imagem começa na borda da tela e mantém a borda direita
-   e as proporções de antes. Textos, títulos e legenda continuam com as margens atuais. */
-@media (max-width: 760px) {
-  .photo-story { grid-template-columns: minmax(0, 1fr); }
-  .photo-story img {
-    width: calc(100% + 5.5556%);
-    max-width: none;
-    margin-left: -5.5556%;
-  }
-  .photo-story p {
-    width: calc(100% + 5.5556%);
-    margin-left: -5.5556%;
-  }
-  .history-section > .milestone-gallery {
-    --w: calc(100vw * .94);
-    width: 94%;
-    margin-left: 0;
-  }
-}
-
-/* ===== Página Programação: banner configurável e modelo único de evento (Figma) ===== */
-.program-hero-custom{position:relative;overflow:hidden;background:#e6e1df}
-.program-hero-custom::before{content:"";position:absolute;inset:0;background-image:var(--hero-img,none);background-repeat:no-repeat;background-size:var(--hf-d,cover);background-position:var(--hp-d,50% 50%);transform:scale(var(--hz-d,1));transform-origin:var(--hp-d,50% 50%)}
-.program-hero-custom.inner-hero{height:clamp(220px,34vw,480px)}
-.program-hero-custom .hero-title{position:relative;z-index:1;min-width:0;background:#e3dee2;color:#171515;padding:13px 30px 13px max(4%,calc((100% - 1320px)/2));font:700 clamp(17px,1.7vw,24px)/1.2 var(--serif);text-transform:uppercase}
-
-/* Faixa vermelha de destaque */
-.prog-band{background:#c9000b;color:#fff;text-align:center;padding:14px 4%}
-.prog-band h2{margin:0 0 4px;font:700 clamp(15px,1.5vw,22px)/1.25 var(--serif);text-transform:uppercase;color:#fff}
-.prog-band p{margin:0;font:400 clamp(12px,1.05vw,15px)/1.4 var(--sans);color:#fff}
-.prog-band .prog-band-extra{white-space:pre-line}
-
-/* Espaço entre o painel principal e a faixa (mesmo padrão de topo de seção: .section-pad = 36px) */
-.program-hero-custom+.prog-band{margin-top:36px}
-
-/* Título EVENTOS + lista */
-.prog-heading{display:inline-block;margin:0 0 24px;background:#e3dee2;color:#171515;padding:8px 34px;font:700 clamp(18px,1.9vw,26px)/1.2 var(--serif);text-transform:uppercase}
-.prog-section{padding-top:clamp(20px,2.6vw,36px)}
-.prog-list{display:flex;flex-direction:column}
-.prog-event{min-width:0;padding:0 0 clamp(26px,2.6vw,36px);margin:0 0 clamp(26px,2.8vw,40px);border-bottom:1px solid #8d8886}
-.prog-event:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
-
-/* Data */
-.prog-date{display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;min-height:52px;margin:0 0 10px;background:#e3dee2;color:#171515;font:700 13px/1.15 var(--sans);text-transform:uppercase}
-.prog-date b{font-weight:700}
-
-/* Desktop: imagens à esquerda, informações à direita */
-.prog-body{display:grid;grid-template-columns:minmax(0,52%) minmax(0,1fr);column-gap:3%;align-items:start}
-.prog-event--noimg .prog-body{grid-template-columns:minmax(0,1fr)}
-.prog-media{display:flex;flex-direction:column;min-width:0}
-.prog-slot{margin:0;min-width:0}
-.prog-slot img{display:block;width:100%;height:auto;max-height:min(27vw,380px);object-fit:cover}
-.prog-info-col{min-width:0;max-width:560px;color:#171515;font-size:14px;line-height:1.5;padding-top:2px}
-.prog-title{margin:0 0 12px;font:700 clamp(16px,1.5vw,22px)/1.2 var(--serif);text-transform:uppercase}
-.prog-info-col p{margin:0 0 6px;white-space:pre-line;overflow-wrap:anywhere}
-.prog-short{font-weight:700;font-size:15px}
-.prog-rule{border:0;border-top:1px solid #8d8886;margin:12px 0}
-.prog-details p{margin:0 0 3px}
-.prog-details a{color:var(--red)}
-
-@media(max-width:760px){
-  .program-hero-custom.inner-hero{height:46vw;min-height:150px}
-  .program-hero-custom .hero-title{font-size:16px;padding:7px 4vw}
-  .program-hero-custom::before{background-size:var(--hf-m,cover);background-position:var(--hp-m,50% 50%);transform:scale(var(--hz-m,1));transform-origin:var(--hp-m,50% 50%)}
-  .program-hero-custom+.prog-band{margin-top:24px}
-  .prog-band{padding:12px 5vw}
-  .prog-band h2{font-size:16px}
-  .prog-band p{font-size:14px;font-weight:600}
-  .prog-section{padding-top:18px}
-  .prog-heading{margin-bottom:18px;padding:7px 5vw;font-size:17px}
-  .prog-event{padding-bottom:22px;margin-bottom:26px}
-  .prog-date{width:46px;min-height:50px;margin-bottom:12px}
-  .prog-body{grid-template-columns:minmax(0,1fr);row-gap:16px}
-  .prog-slot img{max-height:62vw}
-  .prog-info-col{max-width:none;font-size:14px}
-  .prog-title{font-size:16px;margin-bottom:10px}
-  .prog-short{font-size:14.5px}
-  .prog-rule{display:none}
-  .prog-rule+.prog-details{margin-top:14px}
-}
-
-/* Painel — Gerenciar Programação */
-.prog-admin-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #c3c4c7;margin:0 0 6px}
-.prog-admin-tabs button{background:#f6f7f7;border:1px solid #c3c4c7;border-bottom:0;padding:9px 16px;font-size:13px;color:#2271b1}
-.prog-admin-tabs button.selected{background:#fff;color:#1d2327;font-weight:600;position:relative;top:1px}
-.prog-admin-event{flex-wrap:wrap}
-.prog-admin-event .cms-event-info{flex:1;min-width:160px;display:flex;flex-direction:column;gap:4px}
-.prog-admin-actions{display:flex;gap:6px;flex-wrap:wrap}
-.prog-admin-actions button:disabled{opacity:.35;cursor:not-allowed}
-.prog-thumb-empty{width:76px;height:58px;border:1px dashed #c3c4c7;display:grid;place-items:center;font-size:10px;color:#8c8f94}
-.prog-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:14px 0}
-.prog-thumb{border:1px solid #dcdcde;background:#fff;padding:6px;display:flex;flex-direction:column;gap:6px}
-.prog-thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eee9e6}
-.prog-thumb-actions{display:flex;gap:4px;flex-wrap:wrap}
-.prog-thumb-actions button,.prog-thumb-replace{border:1px solid #c3c4c7;background:#f6f7f7;border-radius:3px;padding:5px 8px;font-size:12px;color:#2271b1;position:relative;cursor:pointer}
-.prog-thumb-actions button:disabled{opacity:.35;cursor:not-allowed}
-.prog-thumb-replace input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
-.prog-preview{border:1px dashed #c3c4c7;padding:18px;background:#fff;overflow:hidden}
-.prog-banner-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start;margin:8px 0 22px}
-.prog-range output{font-weight:400;color:#646970;margin-left:6px}
-.prog-hero-preview.inner-hero{height:auto;aspect-ratio:1440/480;min-height:0}
-.prog-hero-preview .hero-title{min-width:0;padding:6px 4%;font-size:clamp(9px,1.2vw,14px)}
-.prog-hero-preview-m.inner-hero{aspect-ratio:390/179;max-width:390px}
-.prog-hero-preview-m .hero-title{font-size:12px;padding:6px 5%}
-.prog-hero-preview-m.program-hero-custom::before{background-size:var(--hf-m,cover);background-position:var(--hp-m,50% 50%);transform:scale(var(--hz-m,1));transform-origin:var(--hp-m,50% 50%)}
-@media(max-width:850px){.prog-banner-grid{grid-template-columns:1fr}}
-
-.prog-band-preview{margin-top:12px}
-.prog-band-preview .prog-band{padding:12px 4%}
-
-/* ===== Padronização dos banners principais (Acervo, Programação, Projetos Especiais) =====
-   Uma única regra de dimensão para as três páginas. A altura vem do layout, nunca da imagem.
-   Desktop: referência do Figma (1440 x 480). Mobile: referência do Figma (390 x ~179). */
-:root{--banner-h:clamp(220px,34vw,480px)}
-@media(max-width:760px){:root{--banner-h:max(150px,46vw)}}
-.inner-hero.page-banner,.projects-hero.page-banner,.program-hero-custom.page-banner{
-  position:relative;display:flex;align-items:flex-end;width:100%;height:var(--banner-h);min-height:0;max-height:none;
-  overflow:hidden;flex:none;background-color:#e6e1df;background-image:none;
-}
-.page-banner::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:var(--hero-img,none);background-repeat:no-repeat;
-  background-size:var(--hf-d,cover);background-position:var(--hp-d,50% 50%);
-  transform:scale(var(--hz-d,1));transform-origin:var(--hp-d,50% 50%);
-}
-.page-banner>.hero-title,.page-banner>.projects-hero-title{z-index:1}
-.page-banner>.hero-title{position:relative;top:auto;left:auto;float:none}
-.page-banner.inner-hero{align-items:flex-end}
-@media(max-width:760px){
-  .page-banner::before{background-size:var(--hf-m,cover);background-position:var(--hp-m,50% 50%);transform:scale(var(--hz-m,1));transform-origin:var(--hp-m,50% 50%)}
-}
-/* Prévia no painel administrativo: mesmas proporções do site, independentes da largura da janela */
-.page-banner.page-banner-preview{height:auto;aspect-ratio:1440/480;min-height:0}
-.page-banner.page-banner-preview-m{aspect-ratio:390/179;max-width:390px}
-.page-banner-preview>.hero-title,.page-banner-preview>.projects-hero-title{min-width:0;padding:6px 4%;font-size:clamp(9px,1.2vw,14px)}
-.page-banner-preview-m>.hero-title,.page-banner-preview-m>.projects-hero-title{font-size:12px;padding:6px 5%}
-.page-banner-preview-m::before{background-size:var(--hf-m,cover);background-position:var(--hp-m,50% 50%);transform:scale(var(--hz-m,1));transform-origin:var(--hp-m,50% 50%)}
-.banner-manager .banner-preview-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start;margin:0 0 14px}
-.banner-manager .banner-preview-grid h4{margin:0 0 6px;font-size:13px}
-.banner-manager .cms-editor-help{margin:0 0 12px}
-@media(max-width:850px){.banner-manager .banner-preview-grid{grid-template-columns:1fr}}
-
-
-/* ===== Retângulos de identificação dos banners públicos =====
-   Títulos curtos ficam centralizados; títulos longos podem ampliar a largura.
-   Não altera as dimensões dos banners nem as prévias/controles do painel. */
-.page-banner:not(.page-banner-preview) > .hero-title,
-.page-banner:not(.page-banner-preview) > .projects-hero-title{
-  box-sizing:border-box;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  white-space:nowrap;
-  width:max-content;
-  min-width:260px;
-  max-width:min(420px,90vw);
-  height:55px;
-  padding:13px 36px;
-  flex:0 1 auto;
-}
-@media(max-width:760px){
-  .page-banner:not(.page-banner-preview) > .hero-title,
-  .page-banner:not(.page-banner-preview) > .projects-hero-title{
-    min-width:200px;
-    max-width:min(300px,90vw);
-    height:40px;
-    padding:7px 24px;
-    flex:0 1 auto;
-  }
-}
-
-/* Memórias: a estampa acompanha o formulário e toda a lista compartilhada. */
-.memories-page-background{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  background:transparent;
-}
-.memories-page-background::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background-image:var(--memory-bg-image);
-  background-position:var(--memory-bg-position,center);
-  background-size:var(--memory-bg-fit,cover);
-  background-repeat:no-repeat;
-  transform:scale(var(--memory-bg-zoom,1));
-  transform-origin:center;
-}
-.memory-wrap{
-  background:transparent !important;
-}
-.memory-wrap::before{content:none !important;display:none !important}
-.memories-page-background > .section-pad{
-  position:relative;
-  background:transparent !important;
-}
-@media(max-width:760px){
-  .memories-page-background::before{
-    background-position:var(--memory-bg-mobile-position,var(--memory-bg-position,center));
-    background-size:var(--memory-bg-mobile-fit,var(--memory-bg-fit,cover));
-    transform:scale(var(--memory-bg-mobile-zoom,var(--memory-bg-zoom,1)));
-  }
-}
-
-/* ===== Ajustes pontuais de alinhamento — somente mobile ===== */
-@media (max-width: 760px) {
-  /* Programação: elementos visuais na borda; textos mantêm o recuo editorial. */
-  .prog-section {
-    padding-left: 0;
-    padding-right: 5%;
-  }
-
-  .prog-heading,
-  .prog-date,
-  .prog-media,
-  .prog-slot,
-  .prog-slot img {
-    margin-left: 0;
-  }
-
-  /* Somente a coluna textual recebe a margem interna da página. */
-  .prog-info-col {
-    padding-left: 5vw;
-    padding-right: 0;
-  }
-
-  /* Sobre Nós: desloca apenas a etiqueta do ano até a borda da tela.
-     O conteúdo textual permanece na posição original. */
-  .milestones-desktop .milestone-year-wrap {
-    margin-left: calc(-1 * var(--m));
-    position: relative;
-    left: -0.75vw;
-  }
-}
-
-
-/* Memórias compartilhadas: faixa editorial exclusiva para mobile. */
-@media (max-width: 760px) {
-  .memories-page-background > .section-pad > .memory-shared-title {
-    display: table;
-    width: max-content;
-    max-width: 100vw;
-    margin: 0 0 18px -5vw;
-    padding: 9px 5vw;
-    background: #e5e1df;
-    color: #171515;
-    font-family: 'Playfair Display SC', Georgia, serif;
-    font-size: clamp(14px, 4.2vw, 17px);
-    font-weight: 700;
-    line-height: 1.25;
-    text-transform: uppercase;
-    box-sizing: border-box;
-  }
-}
-
-/* Memórias compartilhadas: título em retângulo exclusivo para desktop. */
-@media (min-width: 761px) {
-  .memories-page-background > .section-pad > .memory-shared-title {
-    display: table;
-    width: max-content;
-    max-width: 100%;
-    min-width: 245px;
-    margin: 0 0 18px 0;
-    padding: 17px 32px;
-    background: #e5e1df;
-    color: #171515;
-    font-family: 'Playfair Display SC', Georgia, serif;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.25;
-    text-transform: uppercase;
-    box-sizing: border-box;
-  }
-}
-
-/* Linha divisória dos eventos: recuo lateral igual ao conteúdo textual — somente mobile. */
-@media (max-width: 760px) {
-  .prog-event {
-    position: relative;
-    border-bottom: 0;
-  }
-
-  .prog-event:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: 5vw;
-    right: 0;
-    bottom: 0;
-    border-bottom: 1px solid #8d8886;
-    pointer-events: none;
-  }
-}
-
-
-/* HOME MOBILE — composição de apresentação em tela cheia.
-   Regras isoladas para não interferir no layout desktop nem nas páginas internas. */
-@media (max-width:760px){
-  .header.home-header{
-    position:absolute;
-    inset:0 0 auto 0;
-    width:100%;
-    height:0;
-    min-height:0;
-    padding:0;
-    border:0;
-    background:transparent;
-    z-index:35;
-    pointer-events:none;
-  }
-  .header.home-header .brand{display:none}
-  .header.home-header .hamb{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:absolute;
-    top:17px;
-    right:13px;
-    left:auto;
-    width:38px;
-    height:38px;
-    padding:4px;
-    color:var(--red);
-    pointer-events:auto;
-  }
-  .header.home-header .hamb svg{width:30px;height:30px;stroke-width:1.25}
-  .home-hero{
-    display:grid;
-    grid-template-columns:minmax(0,1fr);
-    grid-template-rows:46% 54%;
-    width:100%;
-    height:100vh; /* fallback para navegadores antigos */
-    height:100dvh;
-    min-height:0;
-    margin:0;
-    padding:0;
-    overflow:hidden;
-  }
-  .home-hero .home-intro{
-    grid-column:1;
-    grid-row:1;
-    width:100%;
-    min-width:0;
-    min-height:0;
-    padding:clamp(53px,9dvh,72px) 8% clamp(13px,2.5svh,22px);
-    justify-content:center;
-    align-items:center;
-    background:#e6e1df;
-  }
-  .home-hero .big-logo.official-logo-crop{
-    width:min(58%,210px);
-    height:clamp(76px,15dvh,112px);
-    flex:0 0 auto;
-    margin:0 auto;
-  }
-  .home-hero .home-intro p{
-    width:min(100%,300px);
-    max-width:300px;
-    margin:clamp(7px,1.5dvh,13px) 0 clamp(10px,2dvh,17px);
-    font-size:clamp(11px,3.2vw,13px);
-    line-height:1.2;
-    text-align:center;
-  }
-  .home-hero .home-intro .red-btn{
-    min-height:32px;
-    padding:8px 20px;
-    gap:7px;
-    font-size:11px;
-  }
-  .home-hero .home-intro .red-btn svg{width:12px;height:12px}
-  .home-hero .home-building{
-    grid-column:1;
-    grid-row:2;
-    width:100%;
-    height:100%;
-    min-height:0;
-    margin:0;
-    background-position:center 40%;
-    background-size:cover;
-    background-repeat:no-repeat;
-  }
-
-  /* Navbar reaparece sobre o conteúdo depois que a pessoa começa a rolar a HOME. */
-  .header.home-header.home-nav-visible{
-    position:fixed;
-    inset:0 0 auto 0;
-    width:100%;
-    height:68px;
-    min-height:68px;
-    padding:0 18px;
-    background:rgba(248,246,245,.97);
-    border-bottom:1px solid #e8e4e2;
-    pointer-events:auto;
-    z-index:50;
-  }
-  .header.home-header.home-nav-visible .hamb{
-    top:15px;
-    right:13px;
-    left:auto;
-  }
-  #historia{scroll-margin-top:78px}
-}
-
-/* Exibe a marca institucional na navbar recolhida durante a rolagem da HOME mobile. */
-@media (max-width:760px){
-  .header.home-header.home-nav-visible .brand{
-    display:block;
-    position:absolute;
-    left:14px;
-    top:9px;
-    width:50px;
-    height:50px;
-    flex:0 0 50px;
-    pointer-events:auto;
-  }
-  .header.home-header.home-nav-visible .hamb{
-    right:13px;
-    left:auto;
-  }
-}
-
-/* HOME MOBILE: apresentação + fotografia ocupam exatamente a primeira tela. */
-@media (max-width:760px){
-  main.home-main{
-    display:block;
-    width:100%;
-    max-width:none;
-    min-width:0;
-    margin:0;
-    padding:0 !important;
-  }
-  main.home-main > .home-hero{
-    box-sizing:border-box;
-    display:grid;
-    grid-template-columns:minmax(0,1fr);
-    grid-template-rows:46% 54%;
-    width:100%;
-    max-width:none;
-    height:100vh;
-    height:100dvh;
-    height:var(--ios-home-height,100dvh);
-    min-height:0;
-    margin:0;
-    padding:0;
-    overflow:hidden;
-  }
-  main.home-main > .home-hero > .home-intro,
-  main.home-main > .home-hero > .home-building{
-    min-height:0;
-    width:100%;
-    margin:0;
-  }
-}
-
-
-/* HOME — proporções e enquadramento alinhados às referências mobile e desktop */
-.home-hero{
-  grid-template-columns:35% 65%;
-  min-height:calc(100svh - var(--header-h, 0px));
-}
-.home-hero > .home-intro{
-  background:#e6e1df;
-}
-.home-hero > .home-building{
-  min-width:0;
-  min-height:0;
-  background-size:cover;
-  background-position:center center;
-  background-repeat:no-repeat;
-}
-
-@media (max-width:760px){
-  .home-hero{
-    grid-template-columns:minmax(0,1fr) !important;
-    grid-template-rows:47.5% 52.5% !important;
-    height:100vh !important;
-    height:100dvh !important;
-    min-height:0 !important;
-  }
-  .home-hero > .home-intro{
-    grid-column:1 !important;
-    grid-row:1 !important;
-    width:100%;
-    min-height:0;
-    padding:clamp(48px,9dvh,68px) 8% clamp(14px,2.5dvh,22px);
-    justify-content:center;
-    background:#e6e1df;
-  }
-  .home-hero > .home-building{
-    grid-column:1 !important;
-    grid-row:2 !important;
-    width:100%;
-    height:100%;
-    min-height:0;
-    background-position:center center;
-    background-size:cover;
-  }
-}
-
-
-/* Enquadramento configurável da fotografia principal da Home */
-.home-building{position:relative;overflow:hidden;background:#e6e1df}
-.home-building-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--home-desktop-x,50%) var(--home-desktop-y,50%);transform:scale(var(--home-desktop-zoom,1));transform-origin:center;transition:transform .15s ease}
-.home-crop-editor{margin-top:22px}
-.home-crop-device{padding:18px 0;border-top:1px solid #d9dce2;display:grid;grid-template-columns:minmax(220px,320px) minmax(220px,1fr);gap:12px 24px;align-items:center}
-.home-crop-device h4{grid-column:1/-1;margin:0;font-size:15px}
-.home-crop-preview{height:170px;overflow:hidden;background:#e6e1df;position:relative;border:1px solid #c9cbd1}
-.home-crop-preview.is-mobile{width:140px;height:250px;justify-self:center}
-.home-crop-preview img{width:100%;height:100%;display:block;object-fit:cover;transform-origin:center}
-.home-crop-device label{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:13px}
-.home-crop-device label input{grid-column:1/-1;width:100%;accent-color:var(--red)}
-.cms-secondary-button{justify-self:start;padding:8px 12px;border:1px solid #c9cbd1;background:#fff;border-radius:4px;font-size:12px}
-@media(max-width:760px){
- .home-building-image{object-position:var(--home-mobile-x,50%) var(--home-mobile-y,50%);transform:scale(var(--home-mobile-zoom,1))}
- .home-crop-device{grid-template-columns:1fr}
- .home-crop-device h4{grid-column:1}
-}
-
-/* Editor visual de corte da fotografia principal da Home */
-.home-building-image{object-position:var(--home-desktop-x,50%) var(--home-desktop-y,50%);transform:scale(var(--home-desktop-zoom,1));}
-.home-crop-preview{width:100%;aspect-ratio:16/9;height:auto;max-height:250px;touch-action:none;cursor:grab;user-select:none;}
-.home-crop-preview:active{cursor:grabbing;}
-.home-crop-preview img{object-fit:cover;pointer-events:none;}
-.home-crop-preview.is-mobile{width:150px;height:auto;aspect-ratio:9/16;max-height:260px;}
-.home-crop-grid{position:absolute;inset:0;pointer-events:none;border:1px solid rgba(255,255,255,.9);background:linear-gradient(to right,transparent 33.15%,rgba(255,255,255,.55) 33.33%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.55) 66.67%,transparent 66.85%),linear-gradient(to bottom,transparent 33.15%,rgba(255,255,255,.55) 33.33%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.55) 66.67%,transparent 66.85%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);}
-.home-crop-hint{position:absolute;left:8px;bottom:8px;padding:5px 8px;background:rgba(0,0,0,.62);color:#fff;font-size:11px;letter-spacing:.02em;pointer-events:none;}
-@media(max-width:760px){.home-building-image{object-position:var(--home-mobile-x,50%) var(--home-mobile-y,50%);transform:scale(var(--home-mobile-zoom,1));}}
+import React,{useEffect,useState} from 'react';
+import{createRoot}from'react-dom/client';
+import{createClient}from'@supabase/supabase-js';
+import{Menu,X,ArrowRight,MapPin,Phone,Mail,Instagram,Youtube,Facebook,LogIn,LogOut,Check,Trash2,Plus,Upload,Image as ImageIcon,Save,LayoutDashboard,CalendarDays,Images,FileText,Settings}from'lucide-react';
+import{ProgramHero,ProgramBand,EventCard,ProgramAdmin,sortEvents}from'./programacao.jsx';
+import'./style.css';
+const URL=import.meta.env.VITE_SUPABASE_URL,KEY=import.meta.env.VITE_SUPABASE_ANON_KEY,supabase=URL&&KEY?createClient(URL,KEY):null;
+const DEFAULT={
+ nav:[{id:'sobre',label:'Sobre nós'},{id:'acervo',label:'Acervo'},{id:'programacao',label:'Programação'},{id:'projetos',label:'Projetos especiais'},{id:'memorias',label:'Memórias'}],
+ brand:'CASA DE CULTURA JUAREZ TEIXEIRA',home:{intro:'Entre, explore e conheça as histórias, exposições e as memórias que fazem parte deste lugar tão especial.',button:'Conhecer',heroImage:'/assets/fachada-ilustrada.jpg',historyTitle:'NOSSA HISTÓRIA',history1:'A Casa de Cultura Juarez Teixeira nasceu de uma coleção, mas nunca foi apenas sobre objetos. Inaugurada em outubro de 2021, em plena pandemia de COVID-19, ela abriu suas portas quando o mundo ainda vivia um tempo de distanciamento. Em um momento em que tantas histórias pareciam suspensas, a Casa surgiu para lembrar que a memória também aproxima, acolhe e cria pertencimento.',history2:'Tudo começou com o acervo reunido ao longo da vida por Juarez da Rosa Teixeira. Com o tempo, esse patrimônio deixou de ser uma coleção particular para se tornar uma construção coletiva. Hoje, reúne quase 3.000 objetos, documentos e fotografias, doados por mais de 300 famílias, que ajudam a preservar a história de Caçapava do Sul e da região.',historyImage:'/assets/equipe-casa.jpg',visitImage:'/assets/equipe-visita.jpg',historyCaption:'Linha fundadora! A nossa primeira equipe: Juarez e Zaira Teixeira, Gisele Teixeira, João Timótheo Esmerio Machado, Luiz Antônio Beck, Luciene Barbiero Machado, André Dalmazzo, Airton Dalmaso e Bruno Saldanha.',history3:'Recebemos estudantes, pesquisadores, artistas, turistas e moradores que encontram aqui um lugar para descobrir histórias, compartilhar conhecimentos e criar novas memórias. Acreditamos que a cultura é mais viva quando é compartilhada. Por isso, a Casa de Cultura Juarez Teixeira é, acima de tudo, um espaço construído por muitas mãos, aberto a todos e em constante transformação.',history4:'Desde o início, porém, a Casa escolheu olhar não apenas para o passado, mas também para o presente. Além de preservar a memória, promove exposições, oficinas, cinema, música, feiras, lançamentos de livros e ações educativas que transformam o espaço em um ponto permanente de encontro entre cultura, educação e comunidade.',callout:'RECONHECIDA COMO PONTO DE CULTURA PELO GOVERNO FEDERAL E DECLARADA PATRIMÔNIO CULTURAL IMATERIAL DE CAÇAPAVA DO SUL.',teamTitle:'CONHEÇA A ATUAL EQUIPE DA CASA',teamImage:'',
+ teamDesktop:[
+ {name:'Juarez da Rosa Teixeira',role:'Diretor',text:'Médico aposentado e pesquisador. Autor dos livros Caçapava, um olhar sobre o século XX e Parando rodeio nas lembranças.'},
+ {name:'Gisele Teixeira',role:'Gestora',text:'Jornalista formada pela Universidade de Santa Maria (UFSM). Especialista em Gestão e Salvaguarda do Patrimônio Cultural Imaterial pela FLACSO (Buenos Aires/Argentina) e em Educação em Museus pela Universidad Abierta Interamericana - UAI (Argentina).'},
+ {name:'Carla Madeira',role:'Arquivista',text:'Arquivista formada pela Universidade Federal do Rio Grande do Sul (UFRGS).'},
+ {name:'Sabryna Sacol de Freitas',role:'Mediadora',text:''}
+ ],
+ milestonesTitle:'PRINCIPAIS MARCOS',milestoneGallery:[{image:''},{image:''},{image:''},{image:''}],
+ milestonesDesktop:[
+ {year:'2021',title:'O COMEÇO DE TUDO',text:'',columns:[
+ 'A primeira doação para a Casa de Cultura foi feita por Ione Dalmazzo, um equipamento que mede a umidade dos grãos.',
+ 'Ainda antes de abrir as portas, a Casa de Cultura promoveu o projeto Serenatas da Casa, que levou música a recuperados de Covid e equipes que trabalharam na emergência sanitária.',
+ 'Transporte do piano do Clube União Caçapavana para a Casa de Cultura, uma força tarefa que contou com a ajuda do grupo Dagoberto Barcellos.',
+ 'Inauguração oficial da Casa, em outubro de 2021, com a presença do prefeito de Caçapava do Sul, Giovanni Amestoy.'
+ ],items:[]},
+ {year:'2022',title:'A CASA GANHA VIDA',text:'Primeiro ano completo de funcionamento, marcado pela ampliação do acervo e pelo início de uma programação cultural permanente.',items:['Ampliação do acervo','Inauguração do projeto **Trama de saberes**','Primeiras visitas escolares','**Início das exposições temporárias** (Tango e Bandoneón e Caçapava do Sul, Noivas e Aias, Geoparque Caçapava, Guaiaca Cheia, Caçapava de Chuteiras, Bombas de Chimarrão, Kuarup)','Realização do primeiro **Brique da Casa**','Visita dos avaliadores da UNESCO (Geoparque Caçapava)','Primeiros recursos de emendas para investimentos em projetos']},
+ {year:'2023',title:'CONSOLIDAÇÃO',text:'A Casa amplia sua atuação e fortalece sua presença como espaço de memória, educação e cultura.',items:['Novas exposições temporárias (Objetos Cotidianos, Prá lá de Marrakesh, Apache)','Primeiro círculo de debates','Primeiro Carnaval da Casa','Crescimento das visitas escolares','Novas edições do Brique da Casa','Primeiras oficinas de gastronomia','Primeiro concerto (Fado e Tango)','Ampliação do acervo','Inauguração do Mural','Primeiros recursos da Lei Paulo Gustavo']},
+ {year:'2024',title:'NOVOS PROJETOS',text:'Ano de expansão das atividades culturais e educativas',items:['Novas exposições temporárias (Foi no Carnaval que passou, Leques do Mundo, Festival de Folclore, Aves de Caçapava do Sul)','Primeiro concerto internacional (Fado e Tango)','Concertos de João Pedro Teixeira e Miquéu Montanaro e de Gabriel Rivano','Inauguração do Cine Lux','CCJT como parceira local do documentário Caçapava e a Revolução de 23','Parceria com o curso de Arquivologia da UFSM para tratamento de documentos','Realização de curso de Educação Patrimonial para Perene Patrimônio (Salvamento da Casa dos Ministérios)','Crescimento das visitas escolares','Novas edições do Brique da Casa','Ampliação do acervo','Primeiros recursos da PNAB']},
+ {year:'2025',title:'CRESCIMENTO INSTITUCIONAL',text:'A Casa fortalece sua atuação, recebe reconhecimentos e amplia parcerias institucionais.',items:['CCJT recebe reconhecimento de Patrimônio Imaterial de Caçapava do Sul','Projeto A Escola vai ao Museu','Organização e digitalização do acervo dos primórdios do Hospital de Caridade','Novas exposições temporárias (Ciclo Não é tralha, é paixão: com Rádios Antigos, A volta ao mundo em 100 souvenirs Miniaturas de Carros; Vinil como patrimônio afetivo, Bolsas: modo de viver)','Equipe se capacita no curso de conservação e restauração de livros (Centro Histórico e Cultura Santa Casa/POA e de oficina de digitalização de documentos/UFSM)','Produção e lançamento do Podcast Nas Ondas da Rádio Caçapava, com Liége Alves.','Sessões de autógrafos de livros','Novas edições do Brique da casa.']},
+ {year:'2026',title:'UM NOVO CAPÍTULO',text:'A Casa amplia seu espaço, recebe novos reconhecimentos, reorganiza o acervo e reforça projetos voltados à preservação da memória e à democratização da cultura.',items:['Oficialmente reconhecida como Ponto de Cultura pelo Governo Federal','Início do projeto Caçapava Tramada (Teto de Crochê)','Ampliação da Casa em cerca de 200m2','Novo espaço para documentação','Reforço nos projetos de oficinas artesanais','Novo site institucional','Projetos de preservação e digitalização do acervo','Novas exposições (Adriano Lopes colore Flash Gordon)','Fortalecimento das parcerias','Continuidade das ações culturais e educativas']}
+ ]},
+ acervo:{title:'ACERVO',heroImage:'/assets/fundo-acervo.jpg',intro:'Um espaço dedicado à preservação da história, da cultura e das memórias que fazem parte da nossa identidade. Conheça os objetos, registros e histórias que compõem o acervo da Casa de Cultura e mantêm vivo o patrimônio da nossa comunidade.',items:[{title:'Marionete de Gaúcho',meta:'Doação: Arquivista Maria Alice, Caçapava do Sul',text:'Esta marionete representa um pouco da tradição e da identidade cultural gaúcha. Preservada como parte do acervo, a peça simboliza a riqueza das manifestações populares, dos costumes e das histórias que atravessam gerações.',image:''},{title:'Memória e tradição',meta:'Acervo da Casa de Cultura',text:'Objetos como este guardam lembranças e ajudam a contar histórias sobre a comunidade, seus costumes e suas expressões culturais.',image:''}]},
+ programacao:{title:'PROGRAMAÇÃO',heroImage:'/assets/fundo-programacao.jpg',heroDesktopX:50,heroDesktopY:50,heroDesktopZoom:100,heroDesktopFit:'cover',heroMobileX:50,heroMobileY:50,heroMobileZoom:100,heroMobileFit:'cover',introTitle:'VISITE A CASA DE CULTURA!',introHours:'De quarta a domingo, das 10h às 12h e das 14h às 17h.',introPrices:'Entradas: R$ 10 (inteira) e R$ 5 (meia).',intro:''},
+ projetos:{title:'PROJETOS ESPECIAIS',heroImage:'',projects:[
+ {title:'A ESCOLA VAI AO MUSEU',gallery:[{image:''},{image:''},{image:''},{image:''}],textLeft:'Este projeto teve como objetivo de receber – gratuitamente – o maior número possível de alunos na Cultura Juarez Teixeira. E, com isso, promover a inclusão e democratizar o acesso à cultura; aproximar a comunidade escolar da Casa e dar manutenção à mesma. Foram recebidos R$ 15 mil para custeio do espaço durante um ano.',textRight:'Ao longo do período de execução, a Casa recebeu 892 alunos de 24 instituições de ensino. O projeto previa somente o atendimento de alunos do ensino fundamental das 13 escolas municipais de Caçapava do Sul (excluindo as de educação infantil), mas expandiu sua abrangência, passando a incluir:\n• Escolas de educação infantil, anteriormente não previstas;\n• Instituições de educação especial (como a APAE);\n• Cursos de qualificação profissional (como o Curso Progredir);\n• Escolas privadas de Caçapava e escolas de outros municípios, como Santa Maria, Jaguarião e Formigueiro.',banner:'PROJETO FINANCIADO PELA POLÍTICA NACIONAL ALDIR BLANC (PNAB)',detailsTitle:'',detailsText:''},
+ {title:'TETO DE CROCHÊ',gallery:[{image:''},{image:''},{image:''},{image:''}],textLeft:'Mais de 50 crocheteiras estão envolvidas na produção dos 1536 quadradinhos de crochê 15x15 que formarão um grande teto tramado entre os dois prédios da Casa de Cultura. O projeto gráfico é do designer industrial André Dalmazzo e será inaugurado em outubro, durante as celebrações dos cinco anos da instituição.',detailsTitle:'O DESENHO DA INSTALAÇÃO',textRight:'Os quadrados serão organizados para formar um grande desenho geométrico colorido.\nO desenho principal será repetido seis vezes, formando um grande teto tramado entre o prédio da Casa de Cultura e o edifício ao lado, onde em breve funcionará a Biblioteca Municipal.\nEsse mosaico têxtil suspenso vai criar sombra, cor e movimento no espaço entre os prédios.',banner:'',detailsText:''},
+ {title:'ACERVO DOCUMENTAL: DO PAPEL AO DIGITAL',subtitle:'CADA DOCUMENTO SALVO É UM PEDAÇO DA MEMÓRIA DO PAMPA QUE NÃO SE PERDE.',gallery:[{image:''}],textLeft:'Por trás das exposições, a Casa guarda um acervo documental importante: fotografias, jornais e registros que contam a história de Caçapava do Sul e do Pampa gaúcho. Em parceria com o curso de Arquivologia da UFSM, esse arquivo está sendo organizado, preservado e digitalizado — peça por peça, página por página.',textRight:'Como uma das guardiãs da memória do território do Geoparque Caçapava, reconhecido pela UNESCO, a Casa garante que essa história continue acessível a quem quiser pesquisar: presencialmente, com agendamento, e cada vez mais também online, à medida que o arquivo digital cresce.',banner:'',detailsTitle:'',detailsText:''}
+ ]},
+ memorias:{title:'MEMÓRIAS',heroImage:'/assets/fundo-memorias.jpg',formBackground:{image:'',desktopPositionX:50,desktopPositionY:50,desktopZoom:100,desktopFit:'cover',mobilePositionX:50,mobilePositionY:50,mobileZoom:100,mobileFit:'cover'},formTitle:'Deixar Meu Registro e Memória',intro:'Um lugar se torna especial pelas histórias que vive. Conte-nos a sua e ajude a manter viva a memória da Casa de Cultura.',nameLabel:'Seu Nome / Autor da Memória',dateLabel:'Data de Registro da memória',categoryLabel:'Tipo e Categoria de Registro',bodyLabel:'Relato da Memória',bodyPlaceholder:'Compartilhe uma lembrança vivida na Casa de Cultura ou algo que tenha despertado uma memória especial em você.',uploadLabel:'Arquivo de Memória (Opcional)',submitLabel:'Enviar para curadoria',approvedTitle:'MEMÓRIAS COMPARTILHADAS'},
+ support:[{title:'ASSOCIE-SE À CASA',text:'Quer ajudar a decidir os próximos passos da Casa, não só sustentá-la? Torne-se sócio e tenha voz ativa nas decisões da instituição.'},{title:'VIRE UM AMIGO DA CASA COM PIX MENSAL',text:'Adote a Casa com um valor mensal, do tamanho que fizer sentido para você: R$10, R$20, R$50, o que puder.'},{title:'FAÇA UMA DOAÇÃO QUANDO PUDER',text:'Sem compromisso mensal, sem burocracia: quando quiser ajudar, é só fazer um pix ou transferência.'}],
+ theme:{primary:'#c9000b',gold:'#e9a83e',paper:'#f4f1ef',ink:'#171515',headingFont:'Playfair Display',bodyFont:'DM Sans'},footer:{instagramUrl:'https://www.instagram.com/ccjuarezteixeira',youtubeUrl:'https://www.youtube.com/@CasadeCulturaJuarezTeixeira',facebookUrl:'https://www.facebook.com/ccjuarezteixeira',contactTitle:'CONTATO',phone:'+55 55 996961582',email:'ccjuarezteixeira@gmail.com',addressTitle:'ENDEREÇO',address:'Rua Osório, 730, Caçapava do Sul - RS',instagram:'@ccjteixeira',youtube:'@CasadeCulturaJuarezTeixeira',facebook:'@ccjuarezteixeira',credits:'Projeto desenvolvido por Ana Bocheneck no Laboratório de Interface — Disciplina de Introdução ao Desenho de Projeto. Ilustrações por André Dalmazzo e Daniela Gomes.'}
+};
+const clone=x=>JSON.parse(JSON.stringify(x));
+const Rich=({text})=>String(text??'').split(/\*\*(.+?)\*\*/g).map((part,i)=>i%2?<b key={i}>{part}</b>:part);
+function App(){
+ const [data,setData]=useState(DEFAULT),[page,setPage]=useState(location.pathname.replace(/\/$/,'')==='/admin'?'admin':(location.hash.slice(1)||'sobre')),[menu,setMenu]=useState(false),[homeNavVisible,setHomeNavVisible]=useState(false),[session,setSession]=useState(null),[events,setEvents]=useState([]),[memories,setMemories]=useState([]),[toast,setToast]=useState('');
+ const isAdmin=page==='admin'||location.pathname==='/admin';
+ const notify=t=>{setToast(t);setTimeout(()=>setToast(''),4000)};
+ useEffect(()=>{const r=document.documentElement;r.style.setProperty('--red',data.theme.primary);r.style.setProperty('--gold',data.theme.gold);r.style.setProperty('--paper',data.theme.paper);r.style.setProperty('--ink',data.theme.ink);r.style.setProperty('--serif',`'${data.theme.headingFont}', Georgia, serif`);r.style.setProperty('--sans',`'${data.theme.bodyFont}', Arial, sans-serif`)},[data.theme]);
+ useEffect(()=>{if(page!=='sobre'){setHomeNavVisible(false);return}const onScroll=()=>setHomeNavVisible(window.scrollY>30);window.addEventListener('scroll',onScroll,{passive:true});onScroll();return()=>window.removeEventListener('scroll',onScroll)},[page]);
+ useEffect(()=>{
+  if(page!=='sobre')return;
+  const ua=navigator.userAgent||'';
+  const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!isIOS)return;
+  const viewport=window.visualViewport;
+  const updateViewportHeight=()=>{
+   const height=viewport?.height||window.innerHeight;
+   document.documentElement.style.setProperty('--ios-home-viewport-height',`${height}px`);
+  };
+  updateViewportHeight();
+  window.addEventListener('resize',updateViewportHeight);
+  window.addEventListener('orientationchange',updateViewportHeight);
+  viewport?.addEventListener('resize',updateViewportHeight);
+  viewport?.addEventListener('scroll',updateViewportHeight);
+  return()=>{
+   window.removeEventListener('resize',updateViewportHeight);
+   window.removeEventListener('orientationchange',updateViewportHeight);
+   viewport?.removeEventListener('resize',updateViewportHeight);
+   viewport?.removeEventListener('scroll',updateViewportHeight);
+   document.documentElement.style.removeProperty('--ios-home-viewport-height');
+  };
+ },[page]);
+
+ useEffect(()=>{const f=()=>{setPage(location.pathname.replace(/\/$/,'')==='/admin'?'admin':(location.hash.slice(1)||'sobre'));window.scrollTo(0,0)};addEventListener('hashchange',f);addEventListener('popstate',f);return()=>{removeEventListener('hashchange',f);removeEventListener('popstate',f)}},[]);
+  useEffect(()=>{
+   if(!supabase)return;
+   supabase.auth.getSession().then(({data})=>setSession(data.session));
+   const {data:authListener}=supabase.auth.onAuthStateChange((_event,session)=>setSession(session));
+   supabase.from('site_content').select('content').eq('id','main').maybeSingle().then(({data:contentRow})=>{
+    if(contentRow?.content){const merged=merge(DEFAULT,contentRow.content);const sp=contentRow.content.programacao;if(sp&&String(sp.intro||'').trim()&&sp.introHours===undefined&&sp.introPrices===undefined){merged.programacao.introHours='';merged.programacao.introPrices='';}merged.acervo.items=(merged.acervo.items||[]).map(item=>({...item,image:String(item.image||'').startsWith('/assets/')?'':item.image}));setData(merged);}
+   });
+   supabase.from('events').select('*').eq('status','published').order('display_order').order('event_date').then(({data:rows,error})=>{
+    if(!error)setEvents(rows||[]);
+    else supabase.from('events').select('*').eq('status','published').order('event_date').then(({data:rows2,error:error2})=>{if(!error2)setEvents(rows2||[])});
+   });
+   supabase.from('memories').select('*').eq('status','approved').order('created_at',{ascending:false}).then(({data:rows})=>setMemories(rows||[]));
+   return ()=>authListener.subscription.unsubscribe();
+  },[]);
+ const go=id=>{setHomeNavVisible(false);setPage(id);if(id==='admin'){history.pushState({},'', '/admin')}else{history.pushState({},'', id==='sobre'?'/':'/#'+id)}setMenu(false);window.scrollTo({top:0,behavior:'smooth'})};
+ const update=(path,value)=>setData(old=>{const n=clone(old);let o=n;path.slice(0,-1).forEach(k=>o=o[k]);o[path.at(-1)]=value;return n});
+ const save=async()=>{if(!supabase){notify('Configure o Supabase para salvar alterações permanentemente.');return}const{error}=await supabase.from('site_content').upsert({id:'main',content:data,updated_at:new Date().toISOString()});notify(error?'Erro ao salvar: '+error.message:'Alterações publicadas no site!')};
+ if(isAdmin)return <><main className="admin-shell"><Admin data={data} setData={setData} save={save} session={session} setSession={setSession} events={events} setEvents={setEvents} notify={notify} onViewSite={()=>go('sobre')}/></main>{toast&&<div className="toast">{toast}</div>}</>;
+ return <><header className={`header${page==='sobre'?' home-header':''}${page==='sobre'&&homeNavVisible?' home-nav-visible':''}`}><a className="brand official-logo-crop" href="#" aria-label="Casa de Cultura Juarez Teixeira — início" onClick={e=>{e.preventDefault();go('sobre')}}><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira" /></a><nav className="desktop-nav">{data.nav.map(n=><button key={n.id} className={page===n.id?'active':''} onClick={()=>go(n.id)}>{n.label}</button>)}</nav><button className="hamb" onClick={()=>setMenu(!menu)} aria-label="Abrir menu">{menu?<X/>:<Menu/>}</button></header>
+ {menu&&<><div className="veil" onClick={()=>setMenu(false)}></div><nav className="mobile-nav">{data.nav.map(n=><button key={n.id} className={page===n.id?'active':''} onClick={()=>go(n.id)}>{n.label}<ArrowRight size={17}/></button>)}</nav></>}
+ <main>{page==='sobre'?<Home data={data} go={go} onKnow={() => setHomeNavVisible(true)}/>:page==='acervo'?<Acervo data={data}/>:page==='programacao'?<Programacao data={data} events={events}/>:page==='projetos'?<Projetos data={data}/>:page==='memorias'?<Memorias data={data} memories={memories} notify={notify}/>:<Home data={data} go={go}/>}</main>
+ <Footer data={data} admin={()=>go('admin')}/>{toast&&<div className="toast">{toast}</div>}</>;
+}
+function merge(base,extra){if(Array.isArray(base))return Array.isArray(extra)?extra:base;if(base&&typeof base==='object')return Object.fromEntries(Object.keys(base).map(k=>[k,merge(base[k],extra?.[k])]));return extra??base}
+/* Banner padronizado: as dimensões vêm do CSS (.page-banner), nunca da imagem. */
+function PageBanner({title,image,variant='inner-hero',titleClass='hero-title',preview,label}){
+ const cls=`page-banner ${variant}${preview?' page-banner-preview'+(preview==='mobile'?' page-banner-preview-m':''):''}`;
+ return <section className={cls} aria-label={label} style={image?{'--hero-img':`url("${image}")`}:undefined}><div className={titleClass}>{title}</div></section>;
+}
+function Hero({title,image}){return <PageBanner title={title} image={image}/>}
+function Home({data:d,go,onKnow}){return <><section className="home-hero"><div className="home-intro"><div className="big-logo official-logo-crop" aria-label="Casa de Cultura Juarez Teixeira"><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira" /></div><p>{d.home.intro}</p><button className="red-btn" onClick={()=>{onKnow?.();document.getElementById('historia')?.scrollIntoView({behavior:'smooth',block:'start'})}}>{d.home.button}<ArrowRight size={15}/></button></div><div className="home-building">
+ <img className="home-building-image" src={d.home.heroImage} alt="" style={{
+  '--home-desktop-x':`${d.home.heroDesktopX??50}%`,'--home-desktop-y':`${d.home.heroDesktopY??50}%`,'--home-desktop-zoom':(d.home.heroDesktopZoom??100)/100,
+  '--home-mobile-x':`${d.home.heroMobileX??50}%`,'--home-mobile-y':`${d.home.heroMobileY??50}%`,'--home-mobile-zoom':(d.home.heroMobileZoom??100)/100
+ }}/>
+ </div></section><section id="historia" className="section-pad history-section"><div className="history-main-photo"><img className="wide-photo" src={d.home.historyImage} alt=""/><div className="history-ribbon">{d.home.historyTitle}</div></div><div className="history-copy history-copy-top"><p>{d.home.history1}</p><p>{d.home.history2}</p></div><div className="photo-story"><img src={d.home.visitImage} alt=""/><p>{d.home.historyCaption}</p></div><div className="history-copy history-copy-bottom"><p>{d.home.history3}</p><p>{d.home.history4}</p></div><div className="red-band">{d.home.callout}</div><section className="team">
+ {d.home.teamImage?<img className="team-desktop-photo" src={d.home.teamImage} alt="Equipe atual da Casa"/>:<div className="team-photo-placeholder team-desktop-photo" aria-label="Espaço reservado para fotografia da equipe"/>}
+ <div className="team-content team-desktop-content"><h2>{d.home.teamTitle}</h2><div className="team-desktop-grid">{(d.home.teamDesktop||[]).map((p,i)=><article className="team-person" key={i}><h3>{p.name}{p.role?`/${p.role}`:''}</h3>{p.text&&<p>{p.text}</p>}</article>)}</div></div>
+ </section><h2 className="section-heading">{d.home.milestonesTitle}</h2>
+ <div className="milestone-gallery">{(d.home.milestoneGallery||[{image:''},{image:''},{image:''},{image:''}]).map((slot,i)=><div className={`milestone-gallery-item milestone-gallery-${i+1}`} key={i}>{slot.image?<img src={slot.image} alt={`Fotografia dos principais marcos ${i+1}`}/>:<div className="milestone-gallery-placeholder" aria-label={`Espaço reservado para fotografia ${i+1}`}/>}</div>)}</div>
+ <div className="milestones milestones-desktop">{(d.home.milestonesDesktop||[]).map((m,i)=>{const cols=Array.isArray(m.columns)?m.columns.filter(c=>String(c||'').trim()):[];const items=Array.isArray(m.items)?m.items.filter(c=>String(c||'').trim()):[];return <article className="milestone-block" key={i}>
+ <div className="milestone-year-wrap"><span className="milestone-year">{m.year}</span></div>
+ <div className="milestone-content"><h3>{m.title}</h3>
+ {cols.length>0?<>{m.text&&<p className="milestone-intro-full"><Rich text={m.text}/></p>}<div className="milestone-columns">{cols.map((item,j)=><p key={j}><Rich text={item}/></p>)}</div></>:<div className="milestone-two-columns"><p><Rich text={m.text}/></p>{items.length>0&&<ul>{items.map((item,j)=><li key={j}><Rich text={item}/></li>)}</ul>}</div>}
+ </div></article>})}</div></section><Support data={d}/></>}
+function Acervo({data:d}){return <><Hero title={d.acervo.title} image={d.acervo.heroImage}/><section className="section-pad acervo-section"><p className="lead">{d.acervo.intro}</p><div className="collection-grid">{(d.acervo.items||[]).map((it,i)=><article className="collection-card" key={it.id||i}><div className="collection-visual">{it.image?<img className="collection-photo" src={it.image} alt={it.title||`Fotografia do objeto ${i+1}`} loading="lazy"/>:<div className="collection-photo-placeholder" role="img" aria-label="Espaço reservado para fotografia do objeto"/>}<div className="caption-card"><b>{it.title}</b>{it.meta&&<span>{it.meta}</span>}</div></div><p>{it.text}</p></article>)}</div></section><Support data={d}/></>}
+function Programacao({data:d,events}){return <><ProgramHero title={d.programacao.title} cfg={d.programacao}/><ProgramBand cfg={d.programacao}/><section className="section-pad prog-section"><h2 className="prog-heading">EVENTOS</h2><div className="prog-list">{sortEvents(events.filter(ev=>(ev.status||'published')==='published')).map(ev=><EventCard ev={ev} key={ev.id}/>)}</div></section><Support data={d}/></>}
+const SPECIAL_ROW_CAP=0.42;
+function SpecialGallery({items,title}){
+ const imgs=(items||[]).filter(i=>i&&i.image);
+ const [ratios,setRatios]=useState({});
+ if(!imgs.length)return null;
+ const measure=(el,url)=>{if(el&&el.naturalWidth&&el.naturalHeight){const r=el.naturalWidth/el.naturalHeight;setRatios(p=>p[url]===r?p:{...p,[url]:r});}};
+ const ratioOf=item=>ratios[item.image]||1.5;
+ const rows=[];for(let k=0;k<imgs.length;k+=2)rows.push(imgs.slice(k,k+2));
+ return <div className="special-gallery">{rows.map((row,r)=>{
+  const sum=row.reduce((t,item)=>t+ratioOf(item),0);
+  return <div className="special-row" key={r} style={{maxWidth:`calc(${(sum*SPECIAL_ROW_CAP*100).toFixed(3)}% + ${row.length-1} * var(--special-gap))`}}>
+   {row.map((item,k)=>{const rt=ratioOf(item),g=(rt*10).toFixed(3);return <figure className="special-gallery-slot" key={`${item.image}-${k}`} style={{flex:`${g} ${g} 0%`}}>
+    <img src={item.image} alt={item.caption||`${title} — imagem ${r*2+k+1}`} ref={el=>measure(el,item.image)} onLoad={e=>measure(e.currentTarget,item.image)}/>
+   </figure>})}
+  </div>})}</div>;
+}
+function SpecialCopy({text}){
+ const blocks=[];
+ String(text||'').split('\n').forEach(line=>{
+  const bullet=/^\s*[•\-–*]\s+/.test(line),last=blocks[blocks.length-1];
+  if(bullet){const t=line.replace(/^\s*[•\-–*]\s+/,'');if(last&&last.type==='ul')last.items.push(t);else blocks.push({type:'ul',items:[t]});}
+  else if(line.trim()!=='')blocks.push({type:'p',text:line.trim()});
+ });
+ return <>{blocks.map((b,k)=>b.type==='ul'?<ul key={k}>{b.items.map((t,n)=><li key={n}>{t}</li>)}</ul>:<p key={k}>{b.text}</p>)}</>;
+}
+function Projetos({data:d}){
+ const projects=d.projetos.projects||[];
+ return <><PageBanner variant="projects-hero" titleClass="projects-hero-title" title={d.projetos.title} image={d.projetos.heroImage} label={d.projetos.title}/><section className="projects-content">
+ {projects.map((project,index)=><article className="special-project" key={project.id||index}>
+  <div className="special-wrap">
+   <h2>{project.title}</h2>
+   {project.subtitle&&<h3 className="special-project-subtitle">{project.subtitle}</h3>}
+   <SpecialGallery items={project.gallery} title={project.title}/>
+   {(project.textLeft||project.textRight||project.detailsTitle||project.detailsText)&&<div className="special-project-copy">
+    <div className="special-project-left-copy">{project.textLeft&&<SpecialCopy text={project.textLeft}/>}</div>
+    <div className="special-project-right-copy">
+     {project.detailsTitle&&<h3 className="special-project-details-title">{project.detailsTitle}</h3>}
+     {project.textRight&&<SpecialCopy text={project.textRight}/>}
+     {project.detailsText&&<SpecialCopy text={project.detailsText}/>}
+    </div>
+   </div>}
+  </div>
+  {project.banner&&<div className="special-project-banner">{project.banner}</div>}
+ </article>)}
+ </section><Support data={d}/></>;
+}
+function Memorias({data:d,memories,notify}){const[mType,setMType]=useState('text'),[file,setFile]=useState(null),[busy,setBusy]=useState(false);async function submit(e){e.preventDefault();setBusy(true);const f=new FormData(e.currentTarget),row={author_name:f.get('name'),category:f.get('category'),content_type:mType,body:f.get('body'),memory_date:f.get('date')||null,status:'pending'};try{if(supabase){if(file){const path=`memories/${Date.now()}-${file.name}`;const{error}=await supabase.storage.from('memories').upload(path,file);if(error)throw error;row.media_url=supabase.storage.from('memories').getPublicUrl(path).data.publicUrl}const{error}=await supabase.from('memories').insert(row);if(error)throw error}else{const l=JSON.parse(localStorage.getItem('cc-memories')||'[]');l.push(row);localStorage.setItem('cc-memories',JSON.stringify(l))}e.target.reset();setFile(null);notify('Memória enviada para curadoria. Obrigado por compartilhar!')}catch(err){notify('Não foi possível enviar. Confira a configuração do site.')}finally{setBusy(false)}}const bg=d.memorias.formBackground||{};const bgStyle={'--memory-bg-image':bg.image?`url("${bg.image}")`:"url('/assets/fundo-memorias.jpg')",'--memory-bg-position':`${bg.desktopPositionX??50}% ${bg.desktopPositionY??50}%`,'--memory-bg-fit':bg.desktopFit||'cover','--memory-bg-zoom':(Number(bg.desktopZoom)||100)/100,'--memory-bg-mobile-position':`${bg.mobilePositionX??50}% ${bg.mobilePositionY??50}%`,'--memory-bg-mobile-fit':bg.mobileFit||'cover','--memory-bg-mobile-zoom':(Number(bg.mobileZoom)||100)/100};const types=[['text','História/Narrativa',''],['audio','Áudio','Compartilhe sua voz'],['image','Foto','Registre em imagens']];const selectedCategory=mType==='text'?'História/Narrativa':mType==='audio'?'Áudio':'Foto';return <><div className="memories-page-background" style={bgStyle}><section className="memory-wrap"><form className="memory-form" onSubmit={submit}><h1>{d.memorias.formTitle}</h1><p className="form-intro">{d.memorias.intro}</p><div className="form-row"><label>{d.memorias.nameLabel}<input name="name" placeholder="Ex: Gisele Teixeira" required/></label><label>{d.memorias.dateLabel}<input name="date" type="date"/></label></div><fieldset className="memory-type-field"><legend>{d.memorias.categoryLabel}</legend><input type="hidden" name="category" value={selectedCategory}/><div className="type-options">{types.map(([v,t,sub])=><button type="button" className={`memory-type-card ${mType===v?'selected':''}`} aria-pressed={mType===v} onClick={()=>setMType(v)} key={v}><strong>{t}</strong>{sub&&<span>{sub}</span>}</button>)}</div></fieldset><label className="memory-body-label">{d.memorias.bodyLabel}<textarea name="body" placeholder={d.memorias.bodyPlaceholder} rows="4" required/></label><label className="memory-upload-label">{d.memorias.uploadLabel}<small>Arraste e solte ou clique para enviar — Foto ou Áudio.</small><div className="filebox"><span>{file?.name||'Adicione registros que ajudem a contar sua história: fotografias ou áudios que guardem essa lembrança.'}</span><input type="file" accept={mType==='audio'?'audio/*':'image/*'} onChange={e=>setFile(e.target.files[0])}/></div></label><button className="red-btn submit-btn" disabled={busy}>{busy?'Enviando…':d.memorias.submitLabel}</button></form></section>{memories.length>0&&<section className="section-pad"><h2 className="memory-shared-title">{d.memorias.approvedTitle}</h2><div className="memory-grid">{memories.map(m=><article key={m.id}><h3>{m.author_name}</h3><p>{m.body}</p>{m.media_url&&(m.content_type==='audio'?<audio controls src={m.media_url}/>:<img src={m.media_url} alt={`Memória enviada por ${m.author_name}`}/> )}</article>)}</div></section>}</div><Support data={d}/></>}
+function Support({data:d}){return <section className="support">{d.support.map((x,i)=><article key={i}><span>0{i+1}</span><h3>{x.title}</h3><p>{x.text}</p></article>)}</section>}
+function Footer({data:d,admin}){return <><footer className="footer"><div className="footer-contact"><span>{d.footer.contactTitle}</span><p><Phone size={15}/>{d.footer.phone}</p><p><Mail size={15}/>{d.footer.email}</p></div><div className="footer-address"><span>{d.footer.addressTitle}</span><p><MapPin size={15}/>{d.footer.address}</p></div><div className="footer-socials"><a href={d.footer.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram da Casa de Cultura"><Instagram/>{d.footer.instagram}</a><a href={d.footer.youtubeUrl} target="_blank" rel="noopener noreferrer" aria-label="YouTube da Casa de Cultura"><Youtube/>{d.footer.youtube}</a><a href={d.footer.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook da Casa de Cultura"><Facebook/>{d.footer.facebook}</a></div><div className="seal"><img src="/assets/selo-ponto-de-cultura.png" alt="Ponto de Cultura — Certificado pelo Ministério da Cultura"/></div></footer><div className="credits">{d.footer.credits}<button onClick={admin} title="Área administrativa">Área administrativa</button></div></>}
+
+function Admin({data,setData,save,session,setSession,events,setEvents,notify,onViewSite}){
+ const [tab,setTab]=useState('dashboard');
+ const [email,setEmail]=useState('');
+ const [password,setPassword]=useState('');
+ const [pending,setPending]=useState([]);
+ const [published,setPublished]=useState([]);
+ const [allEvents,setAllEvents]=useState(events||[]);
+ const [editingId,setEditingId]=useState(null);
+ const [draft,setDraft]=useState({title:'',description:'',event_date:'',location:'Casa de Cultura',price:'',image_url:'',category:'',additional_info:'',status:'published'});
+ const [savingEvent,setSavingEvent]=useState(false);
+ const [mediaFiles,setMediaFiles]=useState([]);
+ const [mediaBusy,setMediaBusy]=useState(false);
+ const [acervoUploadingIndex,setAcervoUploadingIndex]=useState(null);
+ const [memoryBgBusy,setMemoryBgBusy]=useState(false);
+ const [memoryEditing,setMemoryEditing]=useState(null);
+ const [memoryDraft,setMemoryDraft]=useState({author_name:'',category:'',body:''});
+ useEffect(()=>{
+  const g=data.home.milestoneGallery;
+  if(!Array.isArray(g)||g.length<4){
+   const fixed=Array.isArray(g)?[...g]:[];
+   while(fixed.length<4)fixed.push({image:''});
+   setData(prev=>({...prev,home:{...prev.home,milestoneGallery:fixed}}));
+  }
+ },[data.home.milestoneGallery]);
+ const emptyDraft={title:'',description:'',event_date:'',location:'Casa de Cultura',price:'',image_url:'',category:'',additional_info:'',status:'published'};
+
+ useEffect(()=>{
+  if(!session||!supabase)return;
+  let active=true;
+  (async()=>{
+   const {data:authorized,error:roleError}=await supabase.rpc('is_site_admin');
+   if(!active)return;
+   if(roleError||!authorized){await supabase.auth.signOut();setSession(null);notify(roleError?'A configuração de administradores do Supabase está incompleta.':'Esta conta não possui permissão administrativa.');return;}
+   const [p,a,e]=await Promise.all([
+   supabase.from('memories').select('*').eq('status','pending').order('created_at',{ascending:false}),
+   supabase.from('memories').select('*').eq('status','approved').order('created_at',{ascending:false}),
+   supabase.from('events').select('*').order('event_date',{ascending:true})
+  ]);
+   if(!active)return;
+   if(p.error)notify('Erro ao carregar memórias pendentes: '+p.error.message); else setPending(p.data||[]);
+   if(a.error)notify('Erro ao carregar memórias publicadas: '+a.error.message); else setPublished(a.data||[]);
+   if(e.error)notify('Erro ao carregar eventos: '+e.error.message); else {setAllEvents(e.data||[]);setEvents((e.data||[]).filter(x=>(x.status||'published')==='published'));}
+   const {data:files,error:filesError}=await supabase.storage.from('site-media').list('site',{limit:100,sortBy:{column:'created_at',order:'desc'}});
+   if(active&&!filesError)setMediaFiles((files||[]).map(f=>({name:f.name,path:`site/${f.name}`,url:supabase.storage.from('site-media').getPublicUrl(`site/${f.name}`).data.publicUrl})));
+  })();
+  return()=>{active=false};
+ },[session]);
+
+ async function login(e){
+  e.preventDefault();
+  if(!supabase){notify('As variáveis VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY não foram carregadas neste deployment.');return;}
+  const {data:result,error}=await supabase.auth.signInWithPassword({email,password});
+  if(error){notify('Não foi possível entrar: '+error.message);return;}
+  const {data:authorized,error:roleError}=await supabase.rpc('is_site_admin');
+  if(roleError||!authorized){await supabase.auth.signOut();setSession(null);notify(roleError?'Execute a migração SQL de administração no Supabase antes de acessar o painel.':'Esta conta ainda não foi autorizada como administradora.');return;}
+  setSession(result.session);notify('Acesso autorizado. Carregando painel…');
+ }
+ async function recoverPassword(){
+  if(!supabase){notify('Supabase não está configurado.');return;}
+  if(!email){notify('Digite seu e-mail para receber o link de recuperação.');return;}
+  const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/admin'});
+  notify(error?'Não foi possível enviar: '+error.message:'Link de recuperação enviado para seu e-mail.');
+ }
+ async function review(memory,status){
+  const {error}=await supabase.from('memories').update({status}).eq('id',memory.id);
+  if(error){notify('Erro ao atualizar memória: '+error.message);return;}
+  setPending(items=>items.filter(x=>x.id!==memory.id));
+  if(status==='approved')setPublished(items=>[memory,...items]);
+  notify(status==='approved'?'Memória aprovada e publicada.':'Memória rejeitada.');
+ }
+ async function saveMemoryEdit(memory){
+  const {error}=await supabase.from('memories').update(memoryDraft).eq('id',memory.id);
+  if(error){notify('Erro ao editar memória: '+error.message);return;}
+  const updated={...memory,...memoryDraft};
+  setPending(items=>items.map(x=>x.id===memory.id?updated:x));
+  setPublished(items=>items.map(x=>x.id===memory.id?updated:x));
+  setMemoryEditing(null);notify('Memória atualizada.');
+ }
+ async function removePublished(memory){
+  if(!window.confirm('Excluir esta memória publicada?'))return;
+  const {error}=await supabase.from('memories').delete().eq('id',memory.id);
+  if(error){notify('Erro ao excluir memória: '+error.message);return;}
+  setPublished(items=>items.filter(x=>x.id!==memory.id));notify('Memória excluída.');
+ }
+ async function saveEvent(e){
+  e.preventDefault();
+  if(!supabase){notify('Supabase não está configurado.');return;}
+  setSavingEvent(true);
+  const payload={...draft,event_date:new Date(draft.event_date).toISOString(),status:draft.status||'published'};
+  const result=editingId
+   ? await supabase.from('events').update(payload).eq('id',editingId).select().single()
+   : await supabase.from('events').insert(payload).select().single();
+  setSavingEvent(false);
+  if(result.error){notify('Erro ao salvar evento: '+result.error.message);return;}
+  const updated=editingId?allEvents.map(x=>x.id===editingId?result.data:x):[...allEvents,result.data];
+  setAllEvents(updated);setEvents(updated.filter(x=>(x.status||'published')==='published'));
+  setDraft(emptyDraft);setEditingId(null);notify(editingId?'Evento atualizado.':'Evento cadastrado.');
+ }
+ async function deleteEvent(event){
+  if(!window.confirm(`Excluir o evento “${event.title}”?`))return;
+  const {error}=await supabase.from('events').delete().eq('id',event.id);
+  if(error){notify('Erro ao excluir evento: '+error.message);return;}
+  const updated=allEvents.filter(x=>x.id!==event.id);setAllEvents(updated);setEvents(updated.filter(x=>(x.status||'published')==='published'));notify('Evento excluído.');
+ }
+ async function uploadImage(path,file){
+  if(!file)return;
+  if(!supabase){notify('Supabase não está configurado.');return;}
+  const safe=file.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'-');
+  const key=`site/${Date.now()}-${safe}`;
+  const {error}=await supabase.storage.from('site-media').upload(key,file,{upsert:false,contentType:file.type});
+  if(error){notify('Erro no upload: '+error.message);return;}
+  const url=supabase.storage.from('site-media').getPublicUrl(key).data.publicUrl;
+  updateAt(path,url);
+  setMediaFiles(items=>[{name:key.split('/').pop(),path:key,url},...items]);
+  notify('Imagem enviada. Salve a página para publicar a alteração.');
+ }
+ async function uploadEventImage(file){
+  if(!file)return;
+  if(!supabase){notify('Supabase não está configurado.');return;}
+  const safe=file.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'-');
+  const key=`site/${Date.now()}-${safe}`;
+  const {error}=await supabase.storage.from('site-media').upload(key,file,{upsert:false,contentType:file.type});
+  if(error){notify('Erro no upload: '+error.message);return;}
+  const url=supabase.storage.from('site-media').getPublicUrl(key).data.publicUrl;
+  setDraft(current=>({...current,image_url:url}));
+  setMediaFiles(items=>[{name:key.split('/').pop(),path:key,url},...items]);
+  notify('Imagem do evento enviada.');
+ }
+ async function deleteMediaFile(file){
+  if(!window.confirm(`Excluir o arquivo ${file.name} da biblioteca?`))return;
+  const {error}=await supabase.storage.from('site-media').remove([file.path]);
+  if(error){notify('Erro ao excluir arquivo: '+error.message);return;}
+  setMediaFiles(items=>items.filter(x=>x.path!==file.path));notify('Arquivo excluído da biblioteca.');
+ }
+ async function uploadLibraryFile(file){
+  if(!file)return;
+  setMediaBusy(true);
+  const safe=file.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'-');
+  const key=`site/${Date.now()}-${safe}`;
+  const {error}=await supabase.storage.from('site-media').upload(key,file,{upsert:false,contentType:file.type});
+  setMediaBusy(false);
+  if(error){notify('Erro no upload: '+error.message);return;}
+  const url=supabase.storage.from('site-media').getPublicUrl(key).data.publicUrl;
+  setMediaFiles(items=>[{name:key.split('/').pop(),path:key,url},...items]);notify('Arquivo adicionado à biblioteca de mídia.');
+ }
+ const updateAt=(path,value)=>setData(prev=>{const next=JSON.parse(JSON.stringify(prev));let target=next;path.slice(0,-1).forEach(k=>target=target[k]);target[path[path.length-1]]=value;return next;});
+ async function uploadMemoryFormBackground(file){
+  if(!file)return;
+  if(!supabase){notify('Configure o Supabase para enviar a imagem.');return;}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){notify('Formato inválido. Use JPG, JPEG, PNG ou WEBP.');return;}
+  if(file.size>10*1024*1024){notify('A imagem deve ter no máximo 10 MB.');return;}
+  setMemoryBgBusy(true);
+  try{
+   const safe=file.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'-');
+   const key=`site/memorias-form-${Date.now()}-${safe}`;
+   const {error}=await supabase.storage.from('site-media').upload(key,file,{upsert:false,contentType:file.type});
+   if(error)throw error;
+   const url=supabase.storage.from('site-media').getPublicUrl(key).data.publicUrl;
+   const current=data.memorias.formBackground||{};
+   updateAt(['memorias','formBackground'],{...current,image:url});
+   notify('Imagem enviada. Clique em “Salvar e publicar” para aplicar no site.');
+  }catch(error){notify('Falha no upload: '+error.message);}
+  finally{setMemoryBgBusy(false);}
+ }
+ async function removeMemoryFormBackground(){
+  const current=data.memorias.formBackground||{};
+  updateAt(['memorias','formBackground'],{...current,image:''});
+  notify('Imagem removida da configuração. Clique em “Salvar e publicar” para confirmar.');
+ }
+
+ const imageField=key=>/(image|photo|logo|imagem|foto|capa)/i.test(String(key));
+ const makeNewItem=(value,path=[])=>{
+  if(Array.isArray(value)){const name=String(path[path.length-1]||'');const templates={projects:{title:'NOVO PROJETO',subtitle:'',gallery:[{image:''}],textLeft:'',textRight:'',detailsTitle:'',detailsText:'',banner:''},gallery:{image:'',caption:''},items:path.includes('acervo')?{title:'',meta:'',text:'',image:''}:{title:'',text:'',image:''},team:{title:'',text:''},teamDesktop:{name:'',role:'',text:''},milestones:{year:'',title:'',text:'',columns:[],items:[]},columns:'',milestoneGallery:{image:''},support:{title:'',text:''},nav:{id:'',label:''}};return templates[name]||'Novo item';}
+  if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,Array.isArray(v)?[]:v&&typeof v==='object'?makeNewItem(v,[...path,k]):typeof v==='number'?0:typeof v==='boolean'?false:'']));
+  return '';
+ };
+ function editor(value,path,label){
+  const key=String(path[path.length-1]??label);
+  if(Array.isArray(value))return <div className="cms-array" key={path.join('.')}>
+   <div className="cms-array-head"><div><h4>{label}</h4><small>{value.length} item(ns)</small></div><button type="button" onClick={()=>updateAt(path,[...value, value.length?makeNewItem(value[0],path):makeNewItem(value,path)])}><Plus size={15}/> Adicionar item</button></div>
+   {value.map((item,index)=><div className="cms-array-item" key={index}><div className="cms-array-title"><b>{label} {index+1}</b><div className="cms-array-actions"><button type="button" disabled={index===0} onClick={()=>{const next=[...value];[next[index-1],next[index]]=[next[index],next[index-1]];updateAt(path,next);}}>↑ Subir</button><button type="button" disabled={index===value.length-1} onClick={()=>{const next=[...value];[next[index+1],next[index]]=[next[index],next[index+1]];updateAt(path,next);}}>↓ Descer</button><button type="button" className="icon-danger" onClick={()=>{if(window.confirm(`Remover ${label.toLowerCase()} ${index+1}?`))updateAt(path,value.filter((_,i)=>i!==index));}}><Trash2 size={15}/> Remover</button></div></div>{editor(item,[...path,index],`${label} ${index+1}`)}</div>)}
+  </div>;
+  if(value&&typeof value==='object')return <fieldset className="cms-fieldset" key={path.join('.')}><legend>{label}</legend><div className="cms-fields">{Object.entries(value).map(([k,v])=>editor(v,[...path,k],({historyTitle:'Título Nossa História',historyImage:'Fotografia principal da história',history1:'1º parágrafo — desktop à esquerda / mobile primeiro',history2:'2º parágrafo — desktop à direita / mobile segundo',visitImage:'Segunda fotografia da história',historyCaption:'Legenda da segunda fotografia',history3:'3º parágrafo — desktop à esquerda / mobile terceiro',history4:'4º parágrafo — desktop à direita / mobile quarto',teamTitle:'Título da equipe',teamImage:'Fotografia principal da equipe',teamDesktop:'Integrantes da equipe (desktop)',name:'Nome do integrante',role:'Cargo/função',columns:'Acontecimentos de 2021 (quatro textos independentes)',milestonesDesktop:'Linha do tempo desktop (2021–2026)',milestoneGallery:'Galeria dos principais marcos (4 imagens)',year:'Ano do marco',items:'Acontecimentos (um item por linha)',callout:'Texto da faixa vermelha de destaque',projects:'Projetos especiais (ordem de exibição)',gallery:'Galeria de imagens do projeto',textLeft:'Texto — coluna esquerda',textRight:'Texto — coluna direita',subtitle:'Subtítulo do projeto',detailsTitle:'Título de seção complementar',detailsText:'Texto complementar',banner:'Texto da faixa vermelha',caption:'Legenda da imagem'}[k]||k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase()))))}</div></fieldset>;
+  if(typeof value==='boolean')return <label className="cms-field" key={path.join('.')}><span>{label}</span><input type="checkbox" checked={value} onChange={e=>updateAt(path,e.target.checked)}/></label>;
+  const long=String(value??'').length>90||/(text|intro|description|body|credits|callout|placeholder|content|texto|descri|relato)/i.test(key);
+  const color=/(color|primary|gold|paper|ink|red)/i.test(key)&&/^#?[0-9a-f]{3,8}$/i.test(String(value||''));
+  return <label className="cms-field" key={path.join('.')}><span>{label}</span>
+   {imageField(key)?<><input value={value||''} onChange={e=>updateAt(path,e.target.value)} placeholder="URL da imagem"/><div className="cms-upload"><input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>uploadImage(path,e.target.files?.[0])}/><Upload size={15}/> Enviar/substituir imagem</div>{value&&<><img className="cms-image-preview" src={value} alt={`Prévia: ${label}`}/><button type="button" className="cms-remove-image" onClick={()=>updateAt(path,'')}>Remover imagem</button></>}</>:
+   color?<div className="cms-color-input"><input type="color" value={String(value).startsWith('#')?value:'#000000'} onChange={e=>updateAt(path,e.target.value)}/><input value={value??''} onChange={e=>updateAt(path,e.target.value)} /></div>:
+   long?<textarea rows={4} value={value??''} onChange={e=>updateAt(path,e.target.value)}/>:<input value={value??''} onChange={e=>updateAt(path,e.target.value)}/>}</label>;
+ }
+ const home=data.home;
+ const moveIn=(path,list,i,dir)=>{const n=[...list];const j=i+dir;if(j<0||j>=n.length)return;[n[i],n[j]]=[n[j],n[i]];updateAt(path,n);};
+ const rowActions=(path,list,i,what)=><div className="cms-array-actions"><button type="button" disabled={i===0} onClick={()=>moveIn(path,list,i,-1)}>↑ Subir</button><button type="button" disabled={i===list.length-1} onClick={()=>moveIn(path,list,i,1)}>↓ Descer</button><button type="button" className="icon-danger" onClick={()=>{if(window.confirm(`Remover ${what}?`))updateAt(path,list.filter((_,k)=>k!==i));}}><Trash2 size={15}/> Remover</button></div>;
+ const textField=(path,label,value,rows)=><label className="cms-field" key={path.join('.')}><span>{label}</span>{rows?<textarea rows={rows} value={value??''} onChange={e=>updateAt(path,e.target.value)}/>:<input value={value??''} onChange={e=>updateAt(path,e.target.value)}/>}</label>;
+ const listEditor=(path,list,label,rows,addLabel)=>{const arr=Array.isArray(list)?list:[];return <div className="cms-array"><div className="cms-array-head"><div><h4>{label}</h4><small>{arr.length} item(ns)</small></div><button type="button" onClick={()=>updateAt(path,[...arr,''])}><Plus size={15}/> {addLabel||'Adicionar'}</button></div>{arr.map((item,i)=><div className="cms-array-item" key={i}><div className="cms-array-title"><b>{label} {i+1}</b>{rowActions(path,arr,i,`${label.toLowerCase()} ${i+1}`)}</div><textarea rows={rows||2} value={item??''} onChange={e=>updateAt([...path,i],e.target.value)}/></div>)}{arr.length===0&&<small>Nenhum item cadastrado.</small>}</div>;};
+ const teamList=Array.isArray(home.teamDesktop)?home.teamDesktop:[];
+ const teamEditor=<><h2>Sobre Nós — Equipe</h2><p className="cms-editor-help">Título, fotografia vertical e integrantes da seção “Conheça a atual equipe da casa” (desktop e mobile). No desktop os integrantes aparecem em duas colunas; no mobile, em três colunas, na ordem abaixo.</p>
+  <fieldset className="cms-fieldset"><legend>Título e fotografia</legend><div className="cms-fields">{textField(['home','teamTitle'],'Título da seção',home.teamTitle)}{editor(home.teamImage,['home','teamImage'],'Fotografia principal da equipe (vertical)')}</div></fieldset>
+  <div className="cms-array"><div className="cms-array-head"><div><h4>Integrantes</h4><small>{teamList.length} integrante(s)</small></div><button type="button" onClick={()=>updateAt(['home','teamDesktop'],[...teamList,{name:'',role:'',text:''}])}><Plus size={15}/> Adicionar integrante</button></div>
+  {teamList.map((p,i)=><div className="cms-array-item" key={i}><div className="cms-array-title"><b>Integrante {i+1}{p.name?` — ${p.name}`:''}</b>{rowActions(['home','teamDesktop'],teamList,i,`o integrante ${i+1}`)}</div><div className="cms-fields">{textField(['home','teamDesktop',i,'name'],'Nome',p.name)}{textField(['home','teamDesktop',i,'role'],'Cargo / função',p.role)}</div>{textField(['home','teamDesktop',i,'text'],'Descrição',p.text,4)}</div>)}</div></>;
+ const galleryLabels=['Primeira fotografia — linha 1, esquerda (larga)','Segunda fotografia — linha 1, direita','Terceira fotografia — linha 2, esquerda (vertical)','Quarta fotografia — linha 2, direita (larga)'];
+ const galleryList=Array.from({length:4},(_,i)=>home.milestoneGallery?.[i]||{image:''});
+ const galleryEditor=<><h2>Sobre Nós — Galeria dos Principais Marcos</h2><p className="cms-editor-help">Quatro espaços de fotografia com proporções fixas (o site recorta a imagem para preencher o espaço, sem distorcer). Envie um arquivo, cole uma URL, substitua ou remova. Sem imagem, o site mostra um espaço cinza neutro.</p>
+  <fieldset className="cms-fieldset"><legend>Título</legend><div className="cms-fields">{textField(['home','milestonesTitle'],'Título da seção',home.milestonesTitle)}</div></fieldset>
+  {galleryList.map((g,i)=><fieldset className="cms-fieldset" key={i}><legend>{galleryLabels[i]}</legend><div className="cms-fields">{editor(g.image,['home','milestoneGallery',i,'image'],`Fotografia ${i+1}`)}</div></fieldset>)}</>;
+ const years=Array.isArray(home.milestonesDesktop)?home.milestonesDesktop:[];
+ const yp=['home','milestonesDesktop'];
+ const timelineEditor=<><h2>Sobre Nós — Linha do tempo</h2><p className="cms-editor-help">Um bloco por ano. Cada ano tem faixa vermelha (ano), título, texto introdutório e lista de acontecimentos. Para destacar uma parte do texto em negrito, coloque-a entre dois asteriscos: **assim**. Para o formato em colunas lado a lado (como em 2021), preencha “Textos em colunas”: nesse caso a lista de acontecimentos não é exibida.</p>
+  {years.map((m,i)=><details className="cms-year" key={i}><summary>{m.year||'Novo ano'} — {m.title||'Sem título'}</summary><div className="cms-year-body">
+   {rowActions(yp,years,i,`o ano ${m.year||i+1}`)}
+   <div className="cms-fields">{textField([...yp,i,'year'],'Ano (faixa vermelha)',m.year)}{textField([...yp,i,'title'],'Título do marco',m.title)}</div>
+   {textField([...yp,i,'text'],'Texto introdutório',m.text,3)}
+   {listEditor([...yp,i,'items'],m.items,'Acontecimento',2,'Adicionar acontecimento')}
+   {listEditor([...yp,i,'columns'],m.columns,'Texto em coluna',3,'Adicionar texto em coluna')}
+  </div></details>)}
+  <div className="cms-array-head"><button type="button" onClick={()=>updateAt(yp,[...years,{year:'',title:'',text:'',columns:[],items:[]}])}><Plus size={15}/> Adicionar ano</button></div></>;
+ const {teamTitle:_a,teamImage:_b,teamDesktop:_c,milestonesTitle:_d,milestoneGallery:_e,milestonesDesktop:_f,heroDesktopX:_gx,heroDesktopY:_gy,heroDesktopZoom:_gz,heroMobileX:_mx,heroMobileY:_my,heroMobileZoom:_mz,...homeRest}=data.home;
+
+ const [projOpen,setProjOpen]=useState(null),[projDrag,setProjDrag]=useState(null),[imgDrag,setImgDrag]=useState(null),[projBusy,setProjBusy]=useState(null);
+ const projects=Array.isArray(data.projetos?.projects)?data.projetos.projects:[];
+ const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ useEffect(()=>{
+  if(projects.some(x=>!x.id))setData(prev=>({...prev,projetos:{...prev.projetos,projects:(prev.projetos.projects||[]).map(x=>x.id?x:{...x,id:newId()})}}));
+ },[projects.length,data.projetos?.projects]);
+ /* ---- Banner de cada página (Acervo e Projetos Especiais): referência própria em data[page].heroImage ---- */
+ const [bannerBusy,setBannerBusy]=useState(null);
+ async function uploadPageBanner(page,file){
+  if(!file)return;
+  if(!supabase){notify('Supabase não está configurado neste site.');return;}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){notify('Formato não aceito. Use JPG, PNG ou WebP.');return;}
+  if(file.size>10*1024*1024){notify('A imagem ultrapassa o limite de 10 MB.');return;}
+  setBannerBusy(page);
+  try{
+   const safe=file.name.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9._-]/g,'-');
+   const key=`site/banner-${page}-${Date.now()}-${safe}`;
+   const {error}=await supabase.storage.from('site-media').upload(key,file,{upsert:false,contentType:file.type});
+   if(error)throw error;
+   const url=supabase.storage.from('site-media').getPublicUrl(key).data.publicUrl;
+   updateAt([page,'heroImage'],url);
+   setMediaFiles(items=>[{name:key.split('/').pop(),path:key,url},...items]);
+   notify('Imagem enviada. Confira a prévia e clique em “Salvar banner” para publicar.');
+  }catch(error){notify('Falha no upload: '+(error?.message||'erro inesperado.'));}
+  finally{setBannerBusy(null);}
+ }
+ function removePageBanner(page){
+  if(!data[page]?.heroImage)return;
+  if(!window.confirm('Remover a imagem deste banner? O painel continua com as mesmas dimensões, sem imagem, até você enviar outra.'))return;
+  updateAt([page,'heroImage'],'');
+  notify('Imagem removida. Clique em “Salvar banner” para confirmar.');
+ }
+ const bannerManager=(page,pageLabel,variant,titleClass)=>{
+  const img=data[page]?.heroImage||'',busy=bannerBusy===page,title=data[page]?.title;
+  return <fieldset className="cms-fieldset banner-manager"><legend>Banner da página {pageLabel}</legend>
+   <p className="cms-editor-help">Imagem do painel principal da página pública <b>{pageLabel}</b>. Esta imagem é exclusiva desta página. O tamanho do painel é fixo, definido pelo site: a imagem preenche todo o espaço, sem distorcer (as bordas podem ser cortadas).</p>
+   <div className="banner-preview-grid">
+    <div><h4>Desktop</h4><PageBanner variant={variant} titleClass={titleClass} title={title} image={img} preview="desktop"/></div>
+    <div><h4>Celular</h4><PageBanner variant={variant} titleClass={titleClass} title={title} image={img} preview="mobile"/></div>
+   </div>
+   {!img&&<p className="cms-editor-help">Nenhuma imagem no momento.</p>}
+   <div className="memory-bg-actions">
+    <label className="media-upload-box"><Upload size={20}/><b>{busy?'Enviando imagem…':img?'Substituir imagem':'Enviar imagem'}</b><span>JPG, PNG ou WebP · até 10 MB</span><input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e=>{uploadPageBanner(page,e.target.files?.[0]);e.target.value='';}}/></label>
+    {img&&<button type="button" className="icon-danger" onClick={()=>removePageBanner(page)}><Trash2 size={15}/> Remover imagem</button>}
+   </div>
+   <button type="button" className="red-btn" onClick={save}><Save size={16}/> Salvar banner</button>
+  </fieldset>;
+ };
+ const pPath=['projetos','projects'];
+ const moveItem=(path,list,from,to)=>{if(from===to||from==null||to<0||to>=list.length)return;const n=[...list];const [it]=n.splice(from,1);n.splice(to,0,it);updateAt(path,n);};
+ const addProject=()=>{const id=newId();updateAt(pPath,[...projects,{id,title:'NOVO PROJETO',subtitle:'',gallery:[],textLeft:'',textRight:'',detailsTitle:'',detailsText:'',banner:''}]);setProjOpen(id);notify('Projeto adicionado ao final da lista. Preencha os campos e clique em “Salvar e publicar”.');};
+ const removeProject=(project,index)=>{if(!window.confirm(`Excluir o projeto “${project.title||'sem título'}”? Ele sairá do site depois de “Salvar e publicar”.`))return;updateAt(pPath,projects.filter((_,k)=>k!==index));notify('Projeto removido da lista. Clique em “Salvar e publicar” para confirmar.');};
+ async function uploadProjectImages(index,files,replaceAt=null){
+  const list=Array.from(files||[]);if(!list.length)return;
+  if(!supabase){notify('Supabase não está configurado.');return;}
+  setProjBusy(`${index}`);
+  const urls=[];
+  for(const file of list){
+   if(!['image/jpeg','image/png','image/webp'].includes(file.type)){notify(`“${file.name}”: formato inválido. Use JPG, PNG ou WEBP.`);continue;}
+   if(file.size>10*1024*1024){notify(`“${file.name}” passa de 10 MB.`);continue;}
+   const safe=file.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'-');
+   const key=`site/projetos-${Date.now()}-${urls.length}-${safe}`;
+   const {error}=await supabase.storage.from('site-media').upload(key,file,{upsert:false,contentType:file.type});
+   if(error){notify('Erro no upload: '+error.message);continue;}
+   const url=supabase.storage.from('site-media').getPublicUrl(key).data.publicUrl;
+   urls.push(url);setMediaFiles(items=>[{name:key.split('/').pop(),path:key,url},...items]);
+  }
+  setProjBusy(null);
+  if(!urls.length)return;
+  setData(prev=>{const next=JSON.parse(JSON.stringify(prev));const g=next.projetos.projects[index].gallery||[];
+   if(replaceAt!=null&&g[replaceAt])g[replaceAt]={...g[replaceAt],image:urls[0]};else urls.forEach(u=>g.push({image:u,caption:''}));
+   next.projetos.projects[index].gallery=g;return next;});
+  notify(`${urls.length} imagem(ns) enviada(s). Clique em “Salvar e publicar” para aplicar no site.`);
+ }
+ const projectField=(index,key,label,rows)=><label className="cms-field" key={key}><span>{label}</span>{rows?<textarea rows={rows} value={projects[index][key]??''} onChange={e=>updateAt([...pPath,index,key],e.target.value)}/>:<input value={projects[index][key]??''} onChange={e=>updateAt([...pPath,index,key],e.target.value)}/>}</label>;
+ const projectsEditor=<><h2>Projetos Especiais</h2>
+  <p className="cms-editor-help">Adicione, edite, exclua e reordene os projetos (arraste pelo cabeçalho do cartão ou use ↑ ↓). A ordem desta lista é a ordem exibida no site. Cada imagem aparece na proporção original: as fotos são organizadas em linhas de duas, e fotos verticais ou horizontais se ajustam sozinhas. Nos textos, linhas iniciadas por “•” viram lista. Depois de alterar, clique em <b>Salvar e publicar</b>.</p>
+  <fieldset className="cms-fieldset"><legend>Cabeçalho da página</legend><div className="cms-fields">{editor(data.projetos.title,['projetos','title'],'Título da página')}</div></fieldset>
+  {bannerManager('projetos','Projetos Especiais','projects-hero','projects-hero-title')}
+  <div className="cms-array"><div className="cms-array-head"><div><h4>Projetos</h4><small>{projects.length} projeto(s)</small></div><button type="button" onClick={addProject}><Plus size={15}/> Adicionar projeto</button></div>
+  {projects.map((project,index)=>{const open=projOpen===project.id;const gallery=Array.isArray(project.gallery)?project.gallery:[];
+   return <div className={`cms-project${open?' open':''}${projDrag===index?' dragging':''}`} key={project.id||index} onDragOver={e=>{if(projDrag!=null)e.preventDefault();}} onDrop={e=>{if(projDrag!=null){e.preventDefault();moveItem(pPath,projects,projDrag,index);setProjDrag(null);}}}>
+    <div className="cms-project-head" draggable onDragStart={()=>setProjDrag(index)} onDragEnd={()=>setProjDrag(null)}>
+     <span className="cms-drag" title="Arraste para reordenar">⠿</span>
+     <button type="button" className="cms-project-title" onClick={()=>setProjOpen(open?null:project.id)}><b>{index+1}. {project.title||'Projeto sem título'}</b><small>{gallery.filter(g=>g.image).length} imagem(ns) {open?'▲':'▼'}</small></button>
+     <div className="cms-array-actions"><button type="button" disabled={index===0} onClick={()=>moveItem(pPath,projects,index,index-1)}>↑ Subir</button><button type="button" disabled={index===projects.length-1} onClick={()=>moveItem(pPath,projects,index,index+1)}>↓ Descer</button><button type="button" className="icon-danger" onClick={()=>removeProject(project,index)}><Trash2 size={15}/> Excluir</button></div>
+    </div>
+    {open&&<div className="cms-project-body">
+     <div className="cms-fields">{projectField(index,'title','Título do projeto')}{projectField(index,'subtitle','Subtítulo (opcional)')}</div>
+     <div className="cms-array"><div className="cms-array-head"><div><h4>Imagens do projeto</h4><small>{gallery.length} imagem(ns) — arraste para reordenar; a ordem define as linhas de duas imagens</small></div>
+      <label className="cms-upload cms-upload-inline"><input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={e=>{uploadProjectImages(index,e.target.files);e.target.value='';}}/><Upload size={15}/> {projBusy===`${index}`?'Enviando…':'Adicionar imagens (uma ou várias)'}</label></div>
+      <div className="cms-thumbs">{gallery.map((g,gi)=><div className={`cms-thumb${imgDrag&&imgDrag.p===index&&imgDrag.i===gi?' dragging':''}`} key={gi} draggable onDragStart={()=>setImgDrag({p:index,i:gi})} onDragEnd={()=>setImgDrag(null)} onDragOver={e=>{if(imgDrag&&imgDrag.p===index)e.preventDefault();}} onDrop={e=>{if(imgDrag&&imgDrag.p===index){e.preventDefault();moveItem([...pPath,index,'gallery'],gallery,imgDrag.i,gi);setImgDrag(null);}}}>
+       <div className="cms-thumb-img">{g.image?<img src={g.image} alt={g.caption||`Imagem ${gi+1}`}/>:<span>Sem imagem</span>}</div>
+       <input value={g.image||''} placeholder="URL da imagem" onChange={e=>updateAt([...pPath,index,'gallery',gi,'image'],e.target.value)}/>
+       <input value={g.caption||''} placeholder="Legenda / texto alternativo" onChange={e=>updateAt([...pPath,index,'gallery',gi,'caption'],e.target.value)}/>
+       <div className="cms-thumb-actions"><label className="cms-upload"><input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{uploadProjectImages(index,e.target.files,gi);e.target.value='';}}/>Trocar</label>
+        <button type="button" disabled={gi===0} onClick={()=>moveItem([...pPath,index,'gallery'],gallery,gi,gi-1)}>←</button><button type="button" disabled={gi===gallery.length-1} onClick={()=>moveItem([...pPath,index,'gallery'],gallery,gi,gi+1)}>→</button>
+        <button type="button" className="icon-danger" onClick={()=>{if(window.confirm(`Remover a imagem ${gi+1}?`))updateAt([...pPath,index,'gallery'],gallery.filter((_,k)=>k!==gi));}}><Trash2 size={14}/></button></div>
+      </div>)}</div>
+      {!gallery.length&&<small>Nenhuma imagem. Use “Adicionar imagens”.</small>}
+     </div>
+     <div className="cms-fields">{projectField(index,'textLeft','Texto — coluna esquerda',6)}{projectField(index,'textRight','Texto — coluna direita (use “•” para listas)',6)}</div>
+     <div className="cms-fields">{projectField(index,'detailsTitle','Título da seção na coluna direita (opcional)')}{projectField(index,'detailsText','Texto complementar na coluna direita (opcional)',3)}</div>
+     {projectField(index,'banner','Faixa vermelha abaixo do projeto (opcional)')}
+    </div>}
+   </div>})}
+  {!projects.length&&<small>Nenhum projeto cadastrado.</small>}
+  <div className="cms-array-head"><button type="button" onClick={addProject}><Plus size={15}/> Adicionar projeto</button></div></div></>;
+ const sections=[['dashboard','Visão geral',LayoutDashboard],['home','Página inicial',FileText],['sobre-equipe','Sobre Nós — Equipe',FileText],['sobre-galeria','Sobre Nós — Galeria',Images],['sobre-timeline','Sobre Nós — Linha do tempo',CalendarDays],['acervo','Acervo',Images],['programacao','Gerenciar Programação',CalendarDays],['projetos','Projetos especiais',FileText],['memorias','Memórias — Moderação',Images],['memorias-fundo','Memórias — Fundo do formulário',ImageIcon],['support','Apoio e rodapé',Settings],['nav','Menu e identidade',Settings],['theme','Aparência e cores',Settings],['media','Biblioteca de mídia',ImageIcon]];
+ const current=tab==='home'?data.home:tab==='acervo'?data.acervo:tab==='programacao'?data.programacao:tab==='projetos'?data.projetos:tab==='memorias'||tab==='memorias-fundo'?data.memorias:tab==='support'?{support:data.support,footer:data.footer}:tab==='nav'?{brand:data.brand,nav:data.nav}:tab==='theme'?{theme:data.theme}:null;
+ if(!session)return <section className="admin-login wp-login"><div className="wp-login-brand"><div className="wp-login-logo official-logo-crop"><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira"/></div><span>PAINEL DE ADMINISTRAÇÃO</span></div><form onSubmit={login}><LogIn/><h1>Acessar o painel</h1><p>Entre com o e-mail e a senha da conta autorizada da Casa de Cultura.</p><input type="email" placeholder="E-mail" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/><input type="password" placeholder="Senha" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/><button className="red-btn" type="submit">Entrar no painel</button><button type="button" className="wp-forgot" onClick={recoverPassword}>Esqueci minha senha</button><a className="wp-back-site" href="/">Voltar ao site</a></form></section>;
+ const acervoItems=Array.isArray(data.acervo.items)?data.acervo.items:[];
+ const storagePathFromUrl=url=>{const marker='/site-media/';const at=String(url||'').indexOf(marker);return at<0?null:decodeURIComponent(String(url).slice(at+marker.length).split('?')[0]);};
+ async function uploadAcervoImage(file,index){
+  if(!file)return;
+  if(!supabase){notify('Não foi possível enviar: o Supabase não está configurado neste site.');return;}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+   notify('Formato não aceito. Escolha uma imagem JPG, PNG ou WebP.');return;
+  }
+  if(file.size>10*1024*1024){
+   notify('A imagem ultrapassa o limite de 10 MB. Reduza o arquivo e tente novamente.');return;
+  }
+  if(!acervoItems[index]){
+   notify('Este objeto não está mais disponível. Atualize o painel e tente novamente.');return;
+  }
+
+  setAcervoUploadingIndex(index);
+  try{
+   const {data:authData,error:authError}=await supabase.auth.getSession();
+   if(authError)throw authError;
+   if(!authData?.session){
+    throw new Error('Sua sessão expirou. Saia do painel, entre novamente e tente enviar a fotografia.');
+   }
+
+   const extension=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+   const unique=typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2)}`;
+   const key=`acervo/${authData.session.user.id}/${unique}.${extension}`;
+   const {error:uploadError}=await supabase.storage.from('site-media').upload(key,file,{
+    cacheControl:'3600',
+    upsert:false,
+    contentType:file.type
+   });
+   if(uploadError){
+    if(uploadError.message?.toLowerCase().includes('bucket not found')){
+     throw new Error('O armazenamento site-media não existe no Supabase. Execute a configuração de Storage indicada no arquivo supabase/admin-migration.sql.');
+    }
+    if(uploadError.message?.toLowerCase().includes('row-level security')||uploadError.message?.toLowerCase().includes('permission')){
+     throw new Error('O Supabase bloqueou o envio por falta de permissão. Execute novamente supabase/admin-migration.sql no SQL Editor e confirme que sua conta está cadastrada como administradora.');
+    }
+    throw uploadError;
+   }
+
+   const {data:publicData}=supabase.storage.from('site-media').getPublicUrl(key);
+   const imageUrl=publicData?.publicUrl;
+   if(!imageUrl)throw new Error('O arquivo foi enviado, mas não foi possível gerar o endereço público da fotografia.');
+
+   // Salva o endereço da imagem no mesmo registro usado pelo site público.
+   const nextData=JSON.parse(JSON.stringify(data));
+   nextData.acervo.items[index]={...nextData.acervo.items[index],image:imageUrl};
+   const {error:saveError}=await supabase.from('site_content').upsert({
+    id:'main',
+    content:nextData,
+    updated_at:new Date().toISOString()
+   });
+   if(saveError){
+    await supabase.storage.from('site-media').remove([key]);
+    throw new Error(`A fotografia foi enviada, mas não foi possível vinculá-la ao objeto: ${saveError.message}. Verifique as permissões da tabela site_content.`);
+   }
+
+   setData(nextData);
+   setMediaFiles(items=>[{name:file.name,path:key,url:imageUrl},...items]);
+   notify('Fotografia enviada e publicada no Acervo com sucesso.');
+  }catch(error){
+   console.error('Falha no upload da fotografia do Acervo:',error);
+   notify('Não foi possível enviar a fotografia: '+(error?.message||'erro inesperado.'));
+  }finally{
+   setAcervoUploadingIndex(null);
+  }
+ }
+ function removeAcervoImage(index){
+  if(!acervoItems[index]?.image)return;
+  if(!window.confirm('Remover a fotografia deste objeto?'))return;
+  updateAt(['acervo','items',index,'image'],'');notify('Fotografia removida da publicação. O arquivo permanece na biblioteca de mídia. Salve para publicar.');
+ }
+ function removeAcervoItem(index){
+  const item=acervoItems[index];if(!window.confirm(`Excluir o objeto “${item?.title||`Objeto ${index+1}`}”?`))return;
+  updateAt(['acervo','items'],acervoItems.filter((_,i)=>i!==index));notify('Objeto removido. A fotografia, se houver, permanece na biblioteca de mídia. Salve para publicar.');
+ }
+ const acervoEditor=<>{bannerManager('acervo','Acervo','inner-hero','hero-title')}<div className="wp-section-heading"><div><h2>Objetos do acervo</h2><p>Cadastre fotografias, legendas e textos. A ordem abaixo é a mesma da página pública.</p></div><span className="wp-count">{acervoItems.length} objeto(s)</span></div><fieldset className="cms-fieldset"><legend>Apresentação do acervo</legend><div className="cms-fields">{textField(['acervo','intro'],'Texto de apresentação',data.acervo.intro,3)}</div></fieldset><div className="cms-array"><div className="cms-array-head"><div><h4>Objetos cadastrados</h4><small>Adicione, edite, remova ou reorganize os objetos</small></div><button type="button" onClick={()=>updateAt(['acervo','items'],[...acervoItems,{title:'',meta:'',text:'',image:''}])}><Plus size={15}/> Adicionar objeto</button></div>{acervoItems.map((it,i)=><div className="cms-array-item" key={i}><div className="cms-array-title"><b>Objeto {i+1}{it.title?' — '+it.title:''}</b><div className="cms-array-actions"><button type="button" disabled={i===0} onClick={()=>moveIn(['acervo','items'],acervoItems,i,-1)}>↑ Subir</button><button type="button" disabled={i===acervoItems.length-1} onClick={()=>moveIn(['acervo','items'],acervoItems,i,1)}>↓ Descer</button><button type="button" className="icon-danger" onClick={()=>removeAcervoItem(i)}><Trash2 size={15}/> Excluir</button></div></div><div className="cms-fields">{textField(['acervo','items',i,'title'],'Título / legenda',it.title)}{textField(['acervo','items',i,'meta'],'Crédito / informação complementar',it.meta)}</div><label className="cms-field"><span>Fotografia do objeto</span><div className="cms-upload"><input type="file" accept="image/jpeg,image/png,image/webp" disabled={acervoUploadingIndex===i} onChange={e=>{const file=e.target.files?.[0];uploadAcervoImage(file,i);e.target.value="";}}/><Upload size={15}/> {acervoUploadingIndex===i?"Enviando fotografia…":"Selecionar fotografia (JPG, PNG ou WebP · até 10 MB)"}</div>{it.image&&<><img className="cms-image-preview" src={it.image} alt={`Prévia do objeto ${i+1}`}/><button type="button" className="cms-remove-image" onClick={()=>removeAcervoImage(i)}>Remover fotografia</button></>}</label>{textField(['acervo','items',i,'text'],'Texto explicativo',it.text,5)}</div>)}</div><p className="cms-editor-help">As fotografias ficam armazenadas no Supabase Storage. Clique em “Salvar alterações” para publicar títulos, legendas, textos e a ordem dos objetos.</p></>;
+
+ const memoryBg=data.memorias.formBackground||{};
+ const memoryBackgroundEditor=<><h2>Imagem de fundo do formulário de Memórias</h2>
+  <p className="cms-editor-help">Altere exclusivamente a imagem atrás do formulário “Deixar Meu Registro e Memória”. A imagem é enviada ao Supabase Storage e a configuração é salva junto ao conteúdo do site.</p>
+  <div className="memory-bg-admin">
+   <div className="memory-bg-preview">{memoryBg.image?<img src={memoryBg.image} alt="Prévia do fundo do formulário de Memórias"/>:<div className="memory-bg-empty">Nenhuma imagem personalizada. O fundo atual do site será mantido.</div>}</div>
+   <div className="memory-bg-actions">
+    <label className="media-upload-box"><Upload size={20}/><b>{memoryBgBusy?'Enviando imagem…':memoryBg.image?'Substituir imagem':'Enviar imagem'}</b><span>JPG, JPEG, PNG ou WEBP · até 10 MB</span><input type="file" accept="image/jpeg,image/png,image/webp" disabled={memoryBgBusy} onChange={e=>{uploadMemoryFormBackground(e.target.files?.[0]);e.target.value='';}}/></label>
+    {memoryBg.image&&<button type="button" className="icon-danger" onClick={removeMemoryFormBackground}>Excluir imagem personalizada</button>}
+   </div>
+  </div>
+  <div className="memory-bg-controls">
+   <h3>Enquadramento — desktop</h3>
+   <label>Posição horizontal <output>{memoryBg.desktopPositionX??50}%</output><input type="range" min="0" max="100" value={memoryBg.desktopPositionX??50} onChange={e=>updateAt(['memorias','formBackground','desktopPositionX'],Number(e.target.value))}/></label>
+   <label>Posição vertical <output>{memoryBg.desktopPositionY??50}%</output><input type="range" min="0" max="100" value={memoryBg.desktopPositionY??50} onChange={e=>updateAt(['memorias','formBackground','desktopPositionY'],Number(e.target.value))}/></label>
+   <label>Zoom <output>{memoryBg.desktopZoom??100}%</output><input type="range" min="100" max="200" step="5" value={memoryBg.desktopZoom??100} onChange={e=>updateAt(['memorias','formBackground','desktopZoom'],Number(e.target.value))}/></label>
+   <label>Preenchimento<select value={memoryBg.desktopFit||'cover'} onChange={e=>updateAt(['memorias','formBackground','desktopFit'],e.target.value)}><option value="cover">Preencher (cover)</option><option value="contain">Mostrar imagem inteira (contain)</option></select></label>
+   <h3>Enquadramento — mobile</h3>
+   <label>Posição horizontal <output>{memoryBg.mobilePositionX??50}%</output><input type="range" min="0" max="100" value={memoryBg.mobilePositionX??50} onChange={e=>updateAt(['memorias','formBackground','mobilePositionX'],Number(e.target.value))}/></label>
+   <label>Posição vertical <output>{memoryBg.mobilePositionY??50}%</output><input type="range" min="0" max="100" value={memoryBg.mobilePositionY??50} onChange={e=>updateAt(['memorias','formBackground','mobilePositionY'],Number(e.target.value))}/></label>
+   <label>Zoom <output>{memoryBg.mobileZoom??100}%</output><input type="range" min="100" max="200" step="5" value={memoryBg.mobileZoom??100} onChange={e=>updateAt(['memorias','formBackground','mobileZoom'],Number(e.target.value))}/></label>
+   <label>Preenchimento<select value={memoryBg.mobileFit||'cover'} onChange={e=>updateAt(['memorias','formBackground','mobileFit'],e.target.value)}><option value="cover">Preencher (cover)</option><option value="contain">Mostrar imagem inteira (contain)</option></select></label>
+  </div>
+  <p className="cms-editor-help">Depois de enviar a imagem e ajustar o enquadramento, clique em “Salvar e publicar”. As configurações de desktop e mobile usam o mesmo arquivo.</p>
+  <button type="button" className="red-btn" onClick={save}><Save size={16}/> Salvar e publicar</button>
+ </>;
+
+ const homeCropEditor=<fieldset className="cms-fieldset home-crop-editor"><legend>Enquadramento da fotografia principal</legend>
+  <p className="cms-editor-help">Ajuste o corte diretamente na prévia: arraste a imagem para posicioná-la e use o zoom para aproximar ou afastar. A área tracejada representa o recorte que será exibido. Desktop e mobile têm enquadramentos independentes; o arquivo original não é alterado.</p>
+  {['desktop','mobile'].map(device=>{
+   const mobile=device==='mobile',x=home[mobile?'heroMobileX':'heroDesktopX']??50,y=home[mobile?'heroMobileY':'heroDesktopY']??50,z=home[mobile?'heroMobileZoom':'heroDesktopZoom']??100;
+   const set=(key,value)=>updateAt(['home',mobile?`heroMobile${key}`:`heroDesktop${key}`],Number(value));
+   return <div className="home-crop-device" key={device}>
+    <h4>{mobile?'Mobile':'Desktop'}</h4>
+    {home.heroImage?<div className={`home-crop-preview ${mobile?'is-mobile':''}`} role="group" aria-label={`Área de corte ${mobile?'mobile':'desktop'}`} title="Arraste a imagem para ajustar o enquadramento" onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);e.currentTarget.dataset.startX=e.clientX;e.currentTarget.dataset.startY=e.clientY;e.currentTarget.dataset.cropX=x;e.currentTarget.dataset.cropY=y;}} onPointerMove={e=>{if(!e.currentTarget.hasPointerCapture(e.pointerId))return;const r=e.currentTarget.getBoundingClientRect(),sx=Number(e.currentTarget.dataset.startX),sy=Number(e.currentTarget.dataset.startY),cx=Number(e.currentTarget.dataset.cropX),cy=Number(e.currentTarget.dataset.cropY);set('X',Math.max(0,Math.min(100,cx-(e.clientX-sx)/r.width*100)));set('Y',Math.max(0,Math.min(100,cy-(e.clientY-sy)/r.height*100)));}} onPointerUp={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);}} onPointerCancel={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);}}><img src={home.heroImage} alt="Prévia do enquadramento" draggable="false" style={{objectPosition:`${x}% ${y}%`,transform:`scale(${z/100})`}}/><span className="home-crop-grid" aria-hidden="true"/><span className="home-crop-hint">Arraste para enquadrar</span></div>:<p>Envie primeiro a fotografia principal.</p>}
+    <label>Posição horizontal <b>{Math.round(x)}%</b><input type="range" min="0" max="100" value={x} onChange={e=>set('X',e.target.value)}/></label>
+    <label>Posição vertical <b>{Math.round(y)}%</b><input type="range" min="0" max="100" value={y} onChange={e=>set('Y',e.target.value)}/></label>
+    <label>Zoom <b>{z}%</b><input type="range" min="100" max="200" step="1" value={z} onChange={e=>set('Zoom',e.target.value)}/></label>
+    <button type="button" className="cms-secondary-button" onClick={()=>{set('X',50);set('Y',50);set('Zoom',100);}}>Restaurar enquadramento</button>
+   </div>
+  })}
+  <p className="cms-editor-help">As alterações são salvas junto com o conteúdo da Página inicial ao clicar em “Salvar alterações”.</p>
+ </fieldset>;
+ const editorContent=tab==='projetos'?projectsEditor:tab==='home'?<><h2>Página inicial e Nossa História</h2><p className="cms-editor-help">Gerencie as imagens, título, quatro parágrafos, legenda e faixa de destaque da seção Nossa História. As mesmas informações são usadas no desktop e no mobile.</p>{editor(homeRest,['home'],'Conteúdo da página inicial')}{homeCropEditor}<p className="cms-editor-help">Equipe, galeria e linha do tempo têm menus próprios: “Sobre Nós — Equipe”, “Galeria” e “Linha do tempo”.</p></>:tab==='sobre-equipe'?teamEditor:tab==='sobre-galeria'?galleryEditor:tab==='sobre-timeline'?timelineEditor:tab==='acervo'?acervoEditor:tab==='memorias-fundo'?memoryBackgroundEditor:tab==='nav'?<><h2>Nome e navegação do site</h2>{editor(data.brand,['brand'],'Nome institucional')}{editor(data.nav,['nav'],'Itens do menu')}</>:tab==='theme'?<><h2>Identidade visual</h2>{editor(data.theme,['theme'],'Cores e tipografia')}</>:tab==='support'?<><h2>Conteúdo de apoio e rodapé</h2>{editor(data.support,['support'],'Blocos de apoio')}{editor(data.footer,['footer'],'Rodapé e contatos')}</>:current?editor(current,[tab],sections.find(x=>x[0]===tab)?.[1]):null;
+ return <div className="cms wp-admin">
+  <div className="wp-adminbar"><div className="wp-adminbar-brand"><div className="wp-adminbar-logo official-logo-crop"><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira"/></div> <span className="wp-adminbar-label">Administração</span></div><div className="wp-adminbar-actions"><button type="button" onClick={onViewSite}>↗ Visualizar site</button><button type="button" onClick={()=>supabase.auth.signOut()}>Sair</button></div></div>
+  <aside className="cms-sidebar"><div className="cms-logo"><div className="cms-logo-mark official-logo-crop"><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira"/></div><small>PAINEL DO SITE</small></div><div className="wp-menu-label">GERENCIAR</div>{sections.map(([id,name,Icon])=><button type="button" className={tab===id?'selected':''} onClick={()=>setTab(id)} key={id}><Icon size={17}/>{name}</button>)}<div className="wp-menu-label wp-tools-label">CONTA</div><button type="button" className="cms-logout" onClick={()=>supabase.auth.signOut()}><LogOut size={17}/> Sair</button></aside>
+  <section className="cms-main">
+   {tab==='dashboard'?<><div className="cms-top"><div><span className="eyebrow">PAINEL DE CONTROLE</span><h1>Bem-vinda à Casa de Cultura</h1><p>Gerencie o conteúdo do site sem precisar editar código.</p></div><button className="red-btn" onClick={save}><Save size={16}/> Salvar alterações</button></div><div className="wp-welcome"><div><b>Olá!</b><p>Escolha uma seção no menu para editar textos, imagens, cores, eventos e conteúdos. As alterações do conteúdo são salvas no Supabase.</p></div><span>✦</span></div><div className="cms-cards">{sections.filter(x=>x[0]!=='dashboard').map(([id,name,Icon])=><button type="button" onClick={()=>setTab(id)} key={id}><Icon size={24}/><b>{name}</b><span>Gerenciar conteúdo</span></button>)}</div><div className="cms-stats"><article><b>{allEvents.length}</b><span>Eventos cadastrados</span></article><article><b>{pending.length}</b><span>Memórias aguardando aprovação</span></article><article><b>{published.length}</b><span>Memórias publicadas</span></article></div><p className="cms-tip">Lembre-se de clicar em “Salvar e publicar” após editar páginas, textos, imagens ou cores.</p></>:
+   tab==='programacao'?<ProgramAdmin supabase={supabase} data={data} setData={setData} updateAt={updateAt} save={save} notify={notify} allEvents={allEvents} setAllEvents={setAllEvents} setEvents={setEvents} onBack={()=>setTab('dashboard')}/>:
+   tab==='memorias'?<><div className="cms-top"><div><button className="cms-back" onClick={()=>setTab('dashboard')}>← Visão geral</button><span className="eyebrow">MODERAÇÃO</span><h1>Memórias</h1><p>Revise os relatos enviados pelos visitantes.</p></div></div><section className="cms-block"><h2>Aguardando aprovação ({pending.length})</h2>{pending.length===0&&<p>Não há memórias pendentes.</p>}{pending.map(m=><article className="pending-card" key={m.id}><div><b>{m.author_name}</b><p>{m.body}</p><small>{m.category} · {m.content_type} · {m.memory_date||''}</small>{m.media_url&&<a href={m.media_url} target="_blank" rel="noreferrer">Visualizar arquivo enviado</a>}{memoryEditing===m.id?<div className="memory-edit-form"><input value={memoryDraft.author_name} onChange={e=>setMemoryDraft({...memoryDraft,author_name:e.target.value})}/><input value={memoryDraft.category} onChange={e=>setMemoryDraft({...memoryDraft,category:e.target.value})}/><textarea value={memoryDraft.body} onChange={e=>setMemoryDraft({...memoryDraft,body:e.target.value})}/><button type="button" onClick={()=>saveMemoryEdit(m)}>Salvar edição</button><button type="button" onClick={()=>setMemoryEditing(null)}>Cancelar</button></div>:<button type="button" onClick={()=>{setMemoryEditing(m.id);setMemoryDraft({author_name:m.author_name||'',category:m.category||'',body:m.body||''});}}>Editar relato</button>}</div><button type="button" onClick={()=>review(m,'approved')}><Check size={16}/> Aprovar</button><button type="button" className="icon-danger" onClick={()=>review(m,'rejected')}><Trash2 size={16}/> Rejeitar</button></article>)}</section><section className="cms-block"><h2>Memórias publicadas ({published.length})</h2>{published.length===0&&<p>Nenhuma memória publicada.</p>}{published.map(m=><article className="pending-card" key={m.id}><div><b>{m.author_name}</b><p>{m.body}</p><small>{m.category}</small>{m.media_url&&<a href={m.media_url} target="_blank" rel="noreferrer">Visualizar arquivo</a>}{memoryEditing===m.id?<div className="memory-edit-form"><input value={memoryDraft.author_name} onChange={e=>setMemoryDraft({...memoryDraft,author_name:e.target.value})}/><input value={memoryDraft.category} onChange={e=>setMemoryDraft({...memoryDraft,category:e.target.value})}/><textarea value={memoryDraft.body} onChange={e=>setMemoryDraft({...memoryDraft,body:e.target.value})}/><button type="button" onClick={()=>saveMemoryEdit(m)}>Salvar edição</button><button type="button" onClick={()=>setMemoryEditing(null)}>Cancelar</button></div>:<button type="button" onClick={()=>{setMemoryEditing(m.id);setMemoryDraft({author_name:m.author_name||'',category:m.category||'',body:m.body||''});}}>Editar relato</button>}</div><button type="button" className="icon-danger" onClick={()=>removePublished(m)}><Trash2 size={16}/> Excluir</button></article>)}</section></>:
+   tab==='media'?<><div className="cms-top"><div><button className="cms-back" onClick={()=>setTab('dashboard')}>← Visão geral</button><span className="eyebrow">ARQUIVOS</span><h1>Biblioteca de mídia</h1><p>Envie imagens para usar nas páginas e nos eventos.</p></div></div><section className="cms-block"><label className="media-upload-box"><Upload size={22}/><b>{mediaBusy?'Enviando arquivo…':'Adicionar mídia'}</b><span>JPG, PNG ou WebP · até 10 MB</span><input type="file" accept="image/jpeg,image/png,image/webp" disabled={mediaBusy} onChange={e=>uploadLibraryFile(e.target.files?.[0])}/></label><div className="media-library-grid">{mediaFiles.map(file=><article key={file.path}><img src={file.url} alt={file.name}/><span>{file.name}</span><button type="button" onClick={()=>{navigator.clipboard?.writeText(file.url);notify('URL copiada.');}}>Copiar URL</button><button type="button" className="icon-danger" onClick={()=>deleteMediaFile(file)}>Excluir arquivo</button></article>)}</div></section></>:
+   <><div className="cms-top"><div><button className="cms-back" onClick={()=>setTab('dashboard')}>← Visão geral</button><span className="eyebrow">EDITOR DE CONTEÚDO</span><h1>{sections.find(x=>x[0]===tab)?.[1]}</h1><p>Edite os campos e itens desta seção. Adicione ou remova itens quando necessário.</p></div><button className="red-btn" onClick={save}><Save size={16}/> Salvar e publicar</button></div><section className="cms-block">{editorContent}</section><div className="cms-bottom"><button className="red-btn" onClick={save}><Save size={16}/> Salvar e publicar</button><button onClick={()=>setTab('dashboard')}>Voltar ao painel</button></div></>}
+  </section>
+ </div>;
+}
+
+createRoot(document.getElementById('root')).render(<App/>);
