@@ -1491,3 +1491,31 @@
 .banner-manager .banner-preview-grid h4{margin:0 0 6px;font-size:13px}
 .banner-manager .cms-editor-help{margin:0 0 12px}
 @media(max-width:850px){.banner-manager .banner-preview-grid{grid-template-columns:1fr}}
+
+
+/* ===== Dimensões unificadas dos retângulos de identificação das páginas =====
+   Aplica-se somente aos títulos dos banners públicos; não altera os banners
+   nem as prévias/controles do painel administrativo. */
+.page-banner:not(.page-banner-preview) > .hero-title,
+.page-banner:not(.page-banner-preview) > .projects-hero-title{
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  width:260px;
+  min-width:260px;
+  max-width:260px;
+  height:55px;
+  padding:13px 30px;
+  flex:0 0 260px;
+}
+@media(max-width:760px){
+  .page-banner:not(.page-banner-preview) > .hero-title,
+  .page-banner:not(.page-banner-preview) > .projects-hero-title{
+    width:200px;
+    min-width:200px;
+    max-width:200px;
+    height:40px;
+    padding:7px 4vw;
+    flex:0 0 200px;
+  }
+}
