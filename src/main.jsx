@@ -3,6 +3,7 @@ import{createRoot}from'react-dom/client';
 import{createClient}from'@supabase/supabase-js';
 import{Menu,X,ArrowRight,MapPin,Phone,Mail,Instagram,Youtube,Facebook,LogIn,LogOut,Check,Trash2,Plus,Upload,Image as ImageIcon,Save,LayoutDashboard,CalendarDays,Images,FileText,Settings}from'lucide-react';
 import{ProgramHero,ProgramBand,EventCard,ProgramAdmin,sortEvents}from'./programacao.jsx';
+import InkRevealImage from'./InkReveal.jsx';
 import'./style.css';
 const URL=import.meta.env.VITE_SUPABASE_URL,KEY=import.meta.env.VITE_SUPABASE_ANON_KEY,supabase=URL&&KEY?createClient(URL,KEY):null;
 const DEFAULT={
@@ -42,7 +43,7 @@ const DEFAULT={
 const clone=x=>JSON.parse(JSON.stringify(x));
 const Rich=({text})=>String(text??'').split(/\*\*(.+?)\*\*/g).map((part,i)=>i%2?<b key={i}>{part}</b>:part);
 function App(){
- const [data,setData]=useState(DEFAULT),[page,setPage]=useState(location.pathname.replace(/\/$/,'')==='/admin'?'admin':(location.hash.slice(1)||'sobre')),[menu,setMenu]=useState(false),[homeNavVisible,setHomeNavVisible]=useState(false),[session,setSession]=useState(null),[events,setEvents]=useState([]),[memories,setMemories]=useState([]),[toast,setToast]=useState('');
+ const [data,setData]=useState(DEFAULT),[page,setPage]=useState(location.pathname.replace(/\/$/,'')==='/admin'?'admin':(location.hash.slice(1)||'sobre')),[menu,setMenu]=useState(false),[homeNavVisible,setHomeNavVisible]=useState(false),[session,setSession]=useState(null),[events,setEvents]=useState([]),[memories,setMemories]=useState([]),[toast,setToast]=useState(''),[heroReady,setHeroReady]=useState(!supabase);
  const isAdmin=page==='admin'||location.pathname==='/admin';
  const notify=t=>{setToast(t);setTimeout(()=>setToast(''),4000)};
  useEffect(()=>{const r=document.documentElement;r.style.setProperty('--red',data.theme.primary);r.style.setProperty('--gold',data.theme.gold);r.style.setProperty('--paper',data.theme.paper);r.style.setProperty('--ink',data.theme.ink);r.style.setProperty('--serif',`'${data.theme.headingFont}', Georgia, serif`);r.style.setProperty('--sans',`'${data.theme.bodyFont}', Arial, sans-serif`)},[data.theme]);
@@ -77,8 +78,9 @@ function App(){
    supabase.auth.getSession().then(({data})=>setSession(data.session));
    const {data:authListener}=supabase.auth.onAuthStateChange((_event,session)=>setSession(session));
    supabase.from('site_content').select('content').eq('id','main').maybeSingle().then(({data:contentRow})=>{
+    setHeroReady(true);
     if(contentRow?.content){const merged=merge(DEFAULT,contentRow.content);const sp=contentRow.content.programacao;if(sp&&String(sp.intro||'').trim()&&sp.introHours===undefined&&sp.introPrices===undefined){merged.programacao.introHours='';merged.programacao.introPrices='';}merged.acervo.items=(merged.acervo.items||[]).map(item=>({...item,image:String(item.image||'').startsWith('/assets/')?'':item.image}));setData(merged);}
-   });
+   }).catch(()=>setHeroReady(true));
    supabase.from('events').select('*').eq('status','published').order('display_order').order('event_date').then(({data:rows,error})=>{
     if(!error)setEvents(rows||[]);
     else supabase.from('events').select('*').eq('status','published').order('event_date').then(({data:rows2,error:error2})=>{if(!error2)setEvents(rows2||[])});
@@ -92,7 +94,7 @@ function App(){
  if(isAdmin)return <><main className="admin-shell"><Admin data={data} setData={setData} save={save} session={session} setSession={setSession} events={events} setEvents={setEvents} notify={notify} onViewSite={()=>go('sobre')}/></main>{toast&&<div className="toast">{toast}</div>}</>;
  return <><header className={`header${page==='sobre'?' home-header':''}${page==='sobre'&&homeNavVisible?' home-nav-visible':''}`}><a className="brand official-logo-crop" href="#" aria-label="Casa de Cultura Juarez Teixeira — início" onClick={e=>{e.preventDefault();go('sobre')}}><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira" /></a><nav className="desktop-nav">{data.nav.map(n=><button key={n.id} className={page===n.id?'active':''} onClick={()=>go(n.id)}>{n.label}</button>)}</nav><button className="hamb" onClick={()=>setMenu(!menu)} aria-label="Abrir menu">{menu?<X/>:<Menu/>}</button></header>
  {menu&&<><div className="veil" onClick={()=>setMenu(false)}></div><nav className="mobile-nav">{data.nav.map(n=><button key={n.id} className={page===n.id?'active':''} onClick={()=>go(n.id)}>{n.label}<ArrowRight size={17}/></button>)}</nav></>}
- <main>{page==='sobre'?<Home data={data} go={go} onKnow={() => setHomeNavVisible(true)}/>:page==='acervo'?<Acervo data={data}/>:page==='programacao'?<Programacao data={data} events={events}/>:page==='projetos'?<Projetos data={data}/>:page==='memorias'?<Memorias data={data} memories={memories} notify={notify}/>:<Home data={data} go={go}/>}</main>
+ <main>{page==='sobre'?<Home data={data} go={go} heroReady={heroReady} onKnow={() => setHomeNavVisible(true)}/>:page==='acervo'?<Acervo data={data}/>:page==='programacao'?<Programacao data={data} events={events}/>:page==='projetos'?<Projetos data={data}/>:page==='memorias'?<Memorias data={data} memories={memories} notify={notify}/>:<Home data={data} go={go}/>}</main>
  <Footer data={data} admin={()=>go('admin')}/>{toast&&<div className="toast">{toast}</div>}</>;
 }
 function merge(base,extra){if(Array.isArray(base))return Array.isArray(extra)?extra:base;if(base&&typeof base==='object')return Object.fromEntries(Object.keys(base).map(k=>[k,merge(base[k],extra?.[k])]));return extra??base}
@@ -102,8 +104,8 @@ function PageBanner({title,image,variant='inner-hero',titleClass='hero-title',pr
  return <section className={cls} aria-label={label} style={image?{'--hero-img':`url("${image}")`}:undefined}><div className={titleClass}>{title}</div></section>;
 }
 function Hero({title,image}){return <PageBanner title={title} image={image}/>}
-function Home({data:d,go,onKnow}){return <><section className="home-hero"><div className="home-intro"><div className="big-logo official-logo-crop" aria-label="Casa de Cultura Juarez Teixeira"><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira" /></div><p>{d.home.intro}</p><button className="red-btn" onClick={()=>{onKnow?.();document.getElementById('historia')?.scrollIntoView({behavior:'smooth',block:'start'})}}>{d.home.button}<ArrowRight size={15}/></button></div><div className="home-building">
- <img className="home-building-image" src={d.home.heroImage} alt="" style={{
+function Home({data:d,go,onKnow,heroReady}){return <><section className="home-hero"><div className="home-intro"><div className="big-logo official-logo-crop" aria-label="Casa de Cultura Juarez Teixeira"><img src="/assets/CCJT_marca.png" alt="Casa de Cultura Juarez Teixeira" /></div><p>{d.home.intro}</p><button className="red-btn" onClick={()=>{onKnow?.();document.getElementById('historia')?.scrollIntoView({behavior:'smooth',block:'start'})}}>{d.home.button}<ArrowRight size={15}/></button></div><div className="home-building">
+ <InkRevealImage src={d.home.heroImage} ready={heroReady!==false} style={{
   '--home-desktop-x':`${d.home.heroDesktopX??50}%`,'--home-desktop-y':`${d.home.heroDesktopY??50}%`,'--home-desktop-zoom':(d.home.heroDesktopZoom??100)/100,
   '--home-mobile-x':`${d.home.heroMobileX??50}%`,'--home-mobile-y':`${d.home.heroMobileY??50}%`,'--home-mobile-zoom':(d.home.heroMobileZoom??100)/100
  }}/>
