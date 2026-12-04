@@ -33,7 +33,7 @@ export default function InkRevealImage({src,ready=true,style}){
   const start=async()=>{
    let p5,ink;
    try{[{default:p5},ink]=await Promise.all([import('p5'),import('./inkSplatter.js')])}
-   catch{if(!cancelled)setHidden(false);return}
+   catch(e){console.error('[InkReveal]',e);if(!cancelled)setHidden(false);return}
    if(cancelled)return;
    p5.disableFriendlyErrors=true;
 
@@ -44,8 +44,9 @@ export default function InkRevealImage({src,ready=true,style}){
    if(!W||!H){setHidden(false);return}
    let splats=ink.buildSplats(W,H,{seed,mobile}),elapsed=0,bwReady=false,fading=false,failed=false,rebuild=null;
 
-   const fail=()=>{failed=true;if(!cancelled){setHidden(false);try{inst?.remove()}catch{}inst=null}};
-   const finish=()=>{played.add(src);try{inst?.remove()}catch{}inst=null;if(!cancelled)setHidden(false)};
+   const fail=e=>{if(e)console.error('[InkReveal]',e);failed=true;if(!cancelled){setHidden(false);try{inst?.remove()}catch{}inst=null}};
+   let finished=false;
+   const finish=()=>{if(finished)return;finished=true;played.add(src);try{inst?.remove()}catch{}inst=null;if(!cancelled)setHidden(false)};
 
    const sketch=p=>{
     /* Camada P&B: mesma fotografia, mesmo enquadramento (object-position + zoom lidos do CSS). */
@@ -74,19 +75,25 @@ export default function InkRevealImage({src,ready=true,style}){
     };
     p.setup=()=>{
      p.pixelDensity(dpr);p.createCanvas(W,H);p.frameRate(60);
-     try{buildBW();bwReady=true;setHidden(false)}catch{fail()}
-    };
-    p.draw=()=>{
-     if(!bwReady||fading||failed)return;
-     elapsed+=Math.min(p.deltaTime||0,50);
-     ink.paintSplats(p.drawingContext,splats,elapsed);
-     if(elapsed>=splats.total){
-      fading=true;host.style.opacity='0';           // dissolve as últimas bordas do P&B
-      timers.push(setTimeout(finish,ink.INK_FADE_MS+60));
-     }
+     p.noLoop();
+     try{buildBW();bwReady=true;setHidden(false);raf=requestAnimationFrame(tick)}catch(e){fail(e)}
     };
    };
-   inst=new p5(sketch,host);
+   let raf=0,last=0;
+   const tick=ts=>{
+    if(cancelled||fading||failed||!inst)return;
+    const dt=last?Math.min(ts-last,50):16;last=ts;elapsed+=dt;
+    try{ink.paintSplats(inst.drawingContext,splats,elapsed)}catch(e){fail(e);return}
+    if(elapsed>=splats.total){
+     fading=true;host.style.opacity='0';           // dissolve as últimas bordas do P&B
+     timers.push(setTimeout(finish,ink.INK_FADE_MS+60));
+     return;
+    }
+    raf=requestAnimationFrame(tick);
+   };
+   /* segurança: aconteça o que acontecer, em poucos segundos a foto colorida fica visível */
+   timers.push(setTimeout(()=>{if(!finished){fading=true;failed=true;finish()}},9000));
+   try{inst=new p5(sketch,host)}catch(e){fail(e);return}
 
    /* mudança de tamanho (girar o celular, redimensionar a janela): refaz a máscara no instante atual */
    let rt=0;
