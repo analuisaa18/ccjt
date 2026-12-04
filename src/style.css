@@ -1884,3 +1884,31 @@
 /* Ink Splatter Reveal — camada p5 sobre a fotografia principal da Home (mesma área da imagem) */
 .ink-reveal-host{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;transition:opacity .52s ease}
 .ink-reveal-host canvas{display:block;position:absolute;inset:0;width:100%!important;height:100%!important}
+
+
+/* Quebras tipográficas solicitadas — exclusivamente na versão mobile. */
+@media (max-width: 760px) {
+  .team-person h3 {
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+  .team-person-name,
+  .team-person-role {
+    display: block;
+    white-space: nowrap;
+  }
+  .team-person-role {
+    margin-top: 1px;
+  }
+
+  .support article:nth-child(2) h3 .support-title-line {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+/* Mantém o separador original entre nome e cargo na apresentação desktop. */
+.team-person-role::before { content: "/"; }
+@media (max-width: 760px) {
+  .team-person-role::before { content: none; }
+}
