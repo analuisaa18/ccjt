@@ -1880,3 +1880,7 @@
 .home-crop-grid{position:absolute;inset:0;pointer-events:none;border:1px solid rgba(255,255,255,.9);background:linear-gradient(to right,transparent 33.15%,rgba(255,255,255,.55) 33.33%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.55) 66.67%,transparent 66.85%),linear-gradient(to bottom,transparent 33.15%,rgba(255,255,255,.55) 33.33%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.55) 66.67%,transparent 66.85%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);}
 .home-crop-hint{position:absolute;left:8px;bottom:8px;padding:5px 8px;background:rgba(0,0,0,.62);color:#fff;font-size:11px;letter-spacing:.02em;pointer-events:none;}
 @media(max-width:760px){.home-building-image{object-position:var(--home-mobile-x,50%) var(--home-mobile-y,50%);transform:scale(var(--home-mobile-zoom,1));}}
+
+/* Ink Splatter Reveal — camada p5 sobre a fotografia principal da Home (mesma área da imagem) */
+.ink-reveal-host{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;transition:opacity .52s ease}
+.ink-reveal-host canvas{display:block;position:absolute;inset:0;width:100%!important;height:100%!important}
