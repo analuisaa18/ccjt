@@ -8,7 +8,16 @@ import React,{useEffect,useRef,useState} from 'react';
      então as duas versões ficam sempre perfeitamente alinhadas, no desktop e no mobile.
    - Se algo falhar (sem CORS, sem canvas, movimento reduzido), a foto colorida aparece normalmente. */
 
-const played=new Set();   // anima uma vez por fotografia a cada carregamento do site
+const played=new Set();
+/* Diagnóstico: abra o site com ?inkdebug=1 no endereço para ver o registro na própria tela. */
+const DEBUG=typeof location!=='undefined'&&/[?&]inkdebug/.test(location.search);
+function log(...a){
+ try{console.info('[InkReveal]',...a)}catch{}
+ if(!DEBUG)return;
+ let el=document.getElementById('ink-debug');
+ if(!el){el=document.createElement('pre');el.id='ink-debug';el.style.cssText='position:fixed;z-index:99999;left:0;right:0;bottom:0;max-height:45vh;overflow:auto;margin:0;padding:8px;background:rgba(0,0,0,.85);color:#7CFC00;font:11px/1.35 monospace;white-space:pre-wrap;pointer-events:none';document.body.appendChild(el)}
+ el.textContent+=a.map(x=>typeof x==='string'?x:(x&&x.stack)||JSON.stringify(x)).join(' ')+'\n';
+}   // anima uma vez por fotografia a cada carregamento do site
 
 export default function InkRevealImage({src,ready=true,style}){
  const imgRef=useRef(null),hostRef=useRef(null);
@@ -33,7 +42,7 @@ export default function InkRevealImage({src,ready=true,style}){
   const start=async()=>{
    let p5,ink;
    try{[{default:p5},ink]=await Promise.all([import('p5'),import('./inkSplatter.js')])}
-   catch(e){console.error('[InkReveal]',e);if(!cancelled)setHidden(false);return}
+   catch(e){log('ERRO',e);if(!cancelled)setHidden(false);return}
    if(cancelled)return;
    p5.disableFriendlyErrors=true;
 
@@ -44,7 +53,7 @@ export default function InkRevealImage({src,ready=true,style}){
    if(!W||!H){setHidden(false);return}
    let splats=ink.buildSplats(W,H,{seed,mobile}),elapsed=0,bwReady=false,fading=false,failed=false,rebuild=null,mainCtx=null;
 
-   const fail=e=>{if(e)console.error('[InkReveal]',e);failed=true;if(!cancelled){setHidden(false);try{inst?.remove()}catch{}inst=null}};
+   const fail=e=>{if(e)log('ERRO',e);failed=true;if(!cancelled){setHidden(false);try{inst?.remove()}catch{}inst=null}};
    let finished=false;
    const finish=()=>{if(finished)return;finished=true;played.add(src);try{inst?.remove()}catch{}inst=null;if(!cancelled)setHidden(false)};
 
@@ -76,16 +85,18 @@ export default function InkRevealImage({src,ready=true,style}){
     p.setup=()=>{
      p.pixelDensity(dpr);p.createCanvas(W,H);p.frameRate(60);
      p.noLoop();mainCtx=p.drawingContext;
-     try{buildBW();bwReady=true;img.style.visibility='visible';setHidden(false);console.info('[InkReveal] iniciado',W+'x'+H,'dpr',dpr,'duração',Math.round(splats.total)+'ms');raf=requestAnimationFrame(tick)}catch(e){fail(e)}
+     try{buildBW();bwReady=true;img.style.visibility='visible';setHidden(false);log('iniciado',W+'x'+H,'dpr',dpr,'duração',Math.round(splats.total)+'ms','| img',img.naturalWidth+'x'+img.naturalHeight,'visibility',getComputedStyle(img).visibility,'| manchas',splats.list.length);raf=requestAnimationFrame(tick)}catch(e){fail(e)}
     };
    };
-   let raf=0,last=0;
+   let raf=0,last=0,frames=0,probed=false;
    const tick=ts=>{
     if(cancelled||fading||failed||!mainCtx)return;
     const dt=last?Math.min(ts-last,50):16;last=ts;elapsed+=dt;
+    frames++;
     try{ink.paintSplats(mainCtx,splats,elapsed)}catch(e){fail(e);return}
+    if(!probed&&elapsed>1600){probed=true;try{const sp=splats.list[0],d=mainCtx.getImageData(Math.round(sp.x*dpr),Math.round(sp.y*dpr),1,1).data;log('teste: alpha no centro da 1ª mancha =',d[3],'(esperado 0) | frames',frames,'elapsed',Math.round(elapsed))}catch(e){log('teste falhou',e)}}
     if(elapsed>=splats.total){
-     console.info('[InkReveal] concluído');
+     log('concluído, frames',frames);
      fading=true;host.style.opacity='0';           // dissolve as últimas bordas do P&B
      timers.push(setTimeout(finish,ink.INK_FADE_MS+60));
      return;
@@ -93,7 +104,7 @@ export default function InkRevealImage({src,ready=true,style}){
     raf=requestAnimationFrame(tick);
    };
    /* segurança: aconteça o que acontecer, em poucos segundos a foto colorida fica visível */
-   timers.push(setTimeout(()=>{if(!finished){console.warn('[InkReveal] tempo esgotado (elapsed '+Math.round(elapsed)+'ms de '+Math.round(splats.total)+'ms, bwReady='+bwReady+')');fading=true;failed=true;finish()}},9000));
+   timers.push(setTimeout(()=>{if(!finished){log('TEMPO ESGOTADO elapsed',Math.round(elapsed),'de',Math.round(splats.total),'bwReady',bwReady,'frames',frames);fading=true;failed=true;finish()}},9000));
    try{inst=new p5(sketch,host)}catch(e){fail(e);return}
 
    /* mudança de tamanho (girar o celular, redimensionar a janela): refaz a máscara no instante atual */
