@@ -2,7 +2,7 @@
    Mantém a mesma API usada por InkReveal.jsx: buildSplats() e paintSplats().
    As formas são geradas proceduralmente para evitar a aparência de carimbos SVG repetidos. */
 
-export const INK_FADE_MS = 620;
+export const INK_FADE_MS = 740;
 
 export function mulberry32(a){
   return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -31,14 +31,14 @@ export function buildSplats(W,H,{seed=1,mobile=false}={}){
     const count=mobile?72:88;
     const rough=Array.from({length:count},()=>R(.76,1.24));
     const fine=Array.from({length:count},()=>R(.88,1.12));
-    const delay=R(0, mobile?480:620)+(row*cols+col)*R(15,55);
-    list.push({x:cx,y:cy,r:base*R(1.02,1.18),rot:R(0,Math.PI*2),rough,fine,delay,dur:R(2350,2850),drops:Array.from({length:mobile?10:15},()=>({
+    const delay=R(0, mobile?575:745)+(row*cols+col)*R(15,55);
+    list.push({x:cx,y:cy,r:base*R(1.02,1.18),rot:R(0,Math.PI*2),rough,fine,delay,dur:R(2820,3420),drops:Array.from({length:mobile?10:15},()=>({
       angle:R(0,Math.PI*2),distance:R(.58,1.18),radius:R(.012,.045),stretch:R(1.2,2.8),delay:R(.08,.48),rough:Array.from({length:18},()=>R(.78,1.22))
     }))});
   }
   /* Entradas em ondas diagonais, como tinta que começa em pontos diferentes e se encontra. */
   list.sort((a,b)=>a.delay-b.delay);
-  return {list,total:Math.max(...list.map(s=>s.delay+s.dur))+180,half:base};
+  return {list,total:Math.max(...list.map(s=>s.delay+s.dur))+215,half:base};
 }
 
 function organicBlob(ctx,cx,cy,r,rough,fine,rotation=0){
