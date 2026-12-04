@@ -97,7 +97,20 @@ function App(){
  <main>{page==='sobre'?<Home data={data} go={go} heroReady={heroReady} onKnow={() => setHomeNavVisible(true)}/>:page==='acervo'?<Acervo data={data}/>:page==='programacao'?<Programacao data={data} events={events}/>:page==='projetos'?<Projetos data={data}/>:page==='memorias'?<Memorias data={data} memories={memories} notify={notify}/>:<Home data={data} go={go}/>}</main>
  <Footer data={data} admin={()=>go('admin')}/>{toast&&<div className="toast">{toast}</div>}</>;
 }
-function merge(base,extra){if(Array.isArray(base))return Array.isArray(extra)?extra:base;if(base&&typeof base==='object')return Object.fromEntries(Object.keys(base).map(k=>[k,merge(base[k],extra?.[k])]));return extra??base}
+function merge(base,extra){
+ if(Array.isArray(base))return Array.isArray(extra)?extra:base;
+ if(base&&typeof base==='object'){
+  const source=extra&&typeof extra==='object'&&!Array.isArray(extra)?extra:{};
+  const result={...base};
+  for(const key of Object.keys(source)){
+   result[key]=Object.prototype.hasOwnProperty.call(base,key)
+    ?merge(base[key],source[key])
+    :source[key];
+  }
+  return result;
+ }
+ return extra??base;
+}
 /* Banner padronizado: as dimensões vêm do CSS (.page-banner), nunca da imagem. */
 function PageBanner({title,image,variant='inner-hero',titleClass='hero-title',preview,label}){
  const cls=`page-banner ${variant}${preview?' page-banner-preview'+(preview==='mobile'?' page-banner-preview-m':''):''}`;
