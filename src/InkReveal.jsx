@@ -8,7 +8,7 @@ import React,{useEffect,useRef,useState} from 'react';
    - O enquadramento (posição/zoom do painel) é lido do CSS da própria <img>: alinhamento exato no desktop e mobile.
    - Se algo falhar (sem CORS, sem canvas, movimento reduzido), a foto colorida aparece normalmente. */
 
-const played=new Set();   // anima uma vez por fotografia a cada carregamento do site
+const played=new Set();   // evita repetir a mesma combinação de foto + enquadramento
 
 /* Diagnóstico: abra o site com ?inkdebug=1 no endereço para ver o registro na própria tela. */
 const DEBUG=typeof location!=='undefined'&&/[?&]inkdebug/.test(location.search);
@@ -24,6 +24,13 @@ const makeCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.m
 
 export default function InkRevealImage({src,ready=true,style}){
  const imgRef=useRef(null),hostRef=useRef(null);
+ // O efeito também precisa reiniciar quando apenas o corte/zoom muda no painel.
+ // Inclui os enquadramentos desktop e mobile para que qualquer ajuste seja reconhecido.
+ const cropKey=[
+  style?.['--home-desktop-x']??'50%',style?.['--home-desktop-y']??'50%',style?.['--home-desktop-zoom']??1,
+  style?.['--home-mobile-x']??'50%',style?.['--home-mobile-y']??'50%',style?.['--home-mobile-zoom']??1
+ ].join('|');
+ const animationKey=`${src||''}::${cropKey}`;
  const [cors,setCors]=useState(true);
  const [hidden,setHidden]=useState(true);
  const [waited,setWaited]=useState(false);
@@ -37,7 +44,7 @@ export default function InkRevealImage({src,ready=true,style}){
   const img=imgRef.current,host=hostRef.current;
   if(!img||!host)return;
   const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||played.has(src)||typeof Path2D==='undefined'){setHidden(false);return}
+  if(reduce||played.has(animationKey)||typeof Path2D==='undefined'){setHidden(false);return}
 
   let cancelled=false,inst=null,ro=null,timers=[],raf=0;
   setHidden(true);
@@ -58,7 +65,7 @@ export default function InkRevealImage({src,ready=true,style}){
    let colorC=null,bwC=null,bwCtx=null,mainEl=null,mainCtx=null,pd=1,frames=0,last=0,probed=false;
 
    const fail=e=>{if(e)log('ERRO',e);failed=true;if(!cancelled){img.style.visibility='visible';setHidden(false);try{inst?.remove()}catch{}inst=null}};
-   const finish=()=>{if(finished)return;finished=true;played.add(src);try{inst?.remove()}catch{}inst=null;if(!cancelled){img.style.visibility='visible';setHidden(false)}};
+   const finish=()=>{if(finished)return;finished=true;played.add(animationKey);try{inst?.remove()}catch{}inst=null;if(!cancelled){img.style.visibility='visible';setHidden(false)}};
 
    /* Constrói as camadas (cor e P&B) com o mesmo enquadramento do CSS da <img>. */
    const buildLayers=()=>{
@@ -144,7 +151,7 @@ export default function InkRevealImage({src,ready=true,style}){
 
   if(img.complete&&img.naturalWidth&&img.currentSrc===img.src)start();else img.addEventListener('load',start,{once:true});
   return()=>{cancelled=true;cancelAnimationFrame(raf);img.removeEventListener('load',start);timers.forEach(clearTimeout);ro?.disconnect();try{inst?.remove()}catch{}inst=null;if(host)host.style.opacity=''};
- },[go,src]);
+ },[go,src,animationKey]);
 
  return <>
   <img ref={imgRef} className="home-building-image" src={src} alt="" style={{...style,visibility:hidden?'hidden':undefined}}
