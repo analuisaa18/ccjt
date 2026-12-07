@@ -176,7 +176,7 @@ function Projetos({data:d}){
     </div>
    </div>}
   </div>
-  {project.banner&&<div className="special-project-banner">{project.banner}</div>}
+  {project.banner&&(/mural|854363/i.test(project.banner)?<a className="special-project-banner" href="https://static.even3.com/anais/854363.pdf" target="_blank" rel="noopener noreferrer">{project.banner.replace(/https?:\/\/\S+/gi,'').replace(/UTM_SOURCE=\S+/gi,'').replace(/[.\s]+$/,'')} — CLIQUE PARA LER O ARTIGO COMPLETO</a>:<div className="special-project-banner">{project.banner}</div>)}
  </article>)}
  </section><Support data={d}/></>;
 }
